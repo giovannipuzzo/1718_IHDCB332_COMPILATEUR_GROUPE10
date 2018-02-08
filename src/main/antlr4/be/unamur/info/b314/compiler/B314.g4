@@ -2,49 +2,49 @@ grammar B314;
 
 import B314Words;
 
-program : 'declare and retain' (VarDecl; | FctDecl)* (Instruction)* ClauseDefault
-        | 'declare and retain' (VarDecl; | FctDecl | ImpDecl)* 'when your turn' (ClauseWhen)*ClauseDefault
+program : DECLARE AND RETAIN (VarDecl SEMICOLON | FctDecl)* (Instruction)* ClauseDefault
+        |DECLARE AND RETAIN (VarDecl SEMICOLON | FctDecl | ImpDecl)* WHEN YOUR TURN (ClauseWhen)*ClauseDefault
         ;
 
-ClauseDefault : 'by default'
-('declare local' (VarDecl;)+)?
-'do' (Instruction)+ 'done';
+ClauseDefault : BY DEFAULT
+(DECLARE LOCAL (VarDecl SEMICOLON)+)?
+DO (Instruction)+ DONE;
 
-ClauseWhen : 'when' ExprD
-('declare local' (VarDecl;)+)?
-'do' (Instruction)+ 'done';
+ClauseWhen : WHEN ExprD
+(DECLARE LOCAL (VarDecl SEMICOLON)+)?
+DO (Instruction)+ DONE;
 
-ClauseDefault : 'by default'
-('declare local' (VarDecl;)+)?
-'do' (Instruction)+ 'done';
 
-Statement : conditionalStmt | VarDecl | FctDecl | FileDecl | Instruction | Action
+Statement : ConditionalStmt | VarDecl | FctDecl | FileDecl | Instruction | Action
 ;
-ConditionalStmt : 'if' expression 'then' statement+ ('else' statement*)? 'done';
+ConditionalStmt : IF ExprD THEN Statement+ (ELSE Statement*)? DONE;
 
 Type : Scalar | Array
 ;
-Scalar : boolean | integer | square
+Scalar : Primitive
 ;
-Array : Scalar[(DIGIT)+ (,(DIGIT)+)?];
+
+Primitive: BOOLEAN | INTEGER | SQUARE;
+
+Array : Scalar[(DIGIT)+ (COMMA (DIGIT)+)?];
 
 VarDecl : ID AS Type;
 
-ExprD : ExprEnt | ExprBool | ExprCase | ExprG | Id((ExprD (,ExprD)*)?) | (ExprD)
+ExprD : ExprEnt | ExprBool | ExprCase | ExprG | ID (LBRACKET ExprD (COMMA ExprD)*)? RBRACKET | LPAREN ExprD RPAREN
 ;
 
 ExprEnt : Entier
-| latitude | longitude | grid size
-| (map | radio | ammo | fruits | soda) count
-| life
+| LATITUDE | LONGITUDE | GRID SIZE
+| (Usable | AMMO) COUNT
+| LIFE
 | ExprD PLUS ExprD
 | ExprD MINUS ExprD
 | ExprD MULTI ExprD | ExprD DIVISION ExprD | ExprD MODULO ExprD
 ;
 
-ExprBool : true | false
-| ennemi IS ( north | south | east | west)
-| graal IS ( north | south | east | west)
+ExprBool : TRUE | FALSE
+| ENNEMI IS ( Direction)
+| GRAAL IS ( Direction)
 | ExprD AND ExprD
 | ExprD OR ExprD
 | NOT ExprD
@@ -53,36 +53,45 @@ ExprBool : true | false
 | ExprD ASSIGN ExprD
 ;
 
-ExprCase : dirt | rock | vines | zombie | player | ennemi | map | radio | ammo | fruits | soda
-| nearby[ExprD,ExprD]
+ExprCase : Content
+| NEARBY LBRACKET ExprD COMMA ExprD RBRACKET
 ;
+
+Content: Case | ZOMBIE | PLAYER | ENNEMI | AMMO | Usable;
+
+Case : DIRT | ROCK | VINES ;
 
 ExprG : ID
-| ID[ExprD(,ExprD)?]
+| ID LBRACKET ExprD(COMMA ExprD)? RBRACKET
 ;
 
-Instruction : skip
-| 'if' ExprD 'then' Instruction+ 'done'
-| 'if' ExprD 'then' Instruction+ 'else' Instruction+ 'done'
-| 'while' ExprD 'do' Instruction+ 'done'
-| 'set' ExprG 'to' ExprD
-| 'compute' ExprD
-| 'next' Action
+Instruction : NOINSTR
+| IF ExprD THEN Instruction+ DONE
+| IF ExprD THEN Instruction+ ELSE Instruction+ DONE
+| WHILE ExprD DO Instruction+ DONE
+| SET ExprG TO ExprD
+| COMPUTE ExprD
+| NEXT Action
 ;
 
-Action : 'move' ( north | south | east | west)
-| 'shoot' ( north | south | east | west)
-| 'use' ( map | radio | fruits | soda)
-| 'do' nothing
+Action : MOVE ( Direction)
+| SHOOT (Direction)
+| USE (Usable)
+| DO NOTHING
 ;
 
-FctDecl : ID 'as function' ((VarDecl (,VarDecl)*)?): (Scalar | void)
-('declare local' (VarDecl;)+) ?
-'do' (Instruction)+ 'done'
+Usable:  MAP | RADIO | FRUITS | SODA;
+
+
+Direction: NORTH | SOUTH | EAST | WEST;
+
+FctDecl : ID AS FUNCTION ((VarDecl (COMMA VarDecl)*)?) COLON (Scalar | VOID )
+(DECLARE LOCAL (VarDecl SEMICOLON)+) ?
+DO (Instruction)+ DONE
 ;
 
-ImpDecl : 'import' FileDecl;
-FileDecl : FileName.wld;
+ImpDecl : IMPORT FileDecl;
+FileDecl : FileName EXTENSION;
 FileName : LETTER (DIGIT | LETTER)*;
 
 root: ID;
