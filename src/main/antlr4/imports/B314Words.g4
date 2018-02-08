@@ -35,7 +35,6 @@ DONE        : 'done';
 IF          : 'if';
 THEN        : 'then';
 ELSE        : 'else';
-EXTENSION   : '.wld';
 FUNCTION    : 'function';
 IMPORT      : 'import';
 MOVE        : 'move';
@@ -107,3 +106,8 @@ COMMENT: '/*' .*? '*/' -> skip;
 
 NEWLINE: '\r'? '\n'  -> skip ;
 WS: [ \t]+ -> skip ;
+
+//EXTENSIONS
+// Maybe removed later
+
+EXTENSION   : '.wld';
