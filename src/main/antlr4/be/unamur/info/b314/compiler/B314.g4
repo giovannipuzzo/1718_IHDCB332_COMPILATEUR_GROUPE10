@@ -5,8 +5,8 @@ import B314Words;
 //Program (cf https://forge.info.unamur.be/scm/index.html#contentPanel;4jQ9W4lJV7;null;src/main/antlr4/be/unamur/info/demo/compiler/DEMO.g4;content)
 
 b314 : DECLARE AND RETAIN (VarDecl SEMICOLON | FctDecl)* (Instruction)* ClauseDefault
-        |DECLARE AND RETAIN (VarDecl SEMICOLON | FctDecl | ImpDecl)* WHEN YOUR TURN (ClauseWhen)*ClauseDefault
-        ;
+|DECLARE AND RETAIN (VarDecl SEMICOLON | FctDecl | ImpDecl)* WHEN YOUR TURN (ClauseWhen)*ClauseDefault
+;
 
 ClauseDefault : BY DEFAULT
 InstrBloc;
@@ -21,22 +21,37 @@ DO (Instruction)+ DONE;
 
 
 
-Statement : ConditionalStmt | VarDecl | FctDecl | FileDecl | Instruction | Action
+Statement : ConditionalStmt
+| VarDecl
+| FctDecl
+| FileDecl
+| Instruction
+| Action
 ;
 ConditionalStmt : IF ExprD THEN Statement+ (ELSE Statement*)? DONE;
 
-Type : Scalar | Array
+Type : Scalar
+| Array
 ;
 Scalar : Primitive
 ;
 
-Primitive: BOOLEAN | INTEGER | SQUARE;
+Primitive: BOOLEAN
+| INTEGER
+| SQUARE
+;
 
 Array : Scalar LBRACKET(DIGIT)+ (COMMA (DIGIT)+)? RBRACKET;
 
 VarDecl : ID AS Type;
 
-ExprD : (ExprEnt | ExprCase | ExprG | ID (LBRACKET ExprD (COMMA ExprD)*)? RBRACKET | LPAREN ExprD RPAREN | ExprBool ) ((Operation | Operator) ExprD)? //
+ExprD : (ExprEnt
+| ExprCase
+| ExprG
+| ID (LBRACKET ExprD (COMMA ExprD)*)? RBRACKET
+| LPAREN ExprD RPAREN
+| ExprBool )
+((Operation | Operator) ExprD)? //
 ;
 
 ExprEnt : Entier
@@ -48,11 +63,18 @@ ExprEnt : Entier
 ;
 
 
-Operation:
-PLUS | MINUS | MULTI | DIVISION | MODULO;
+Operation: PLUS
+| MINUS
+| MULTI
+| DIVISION
+| MODULO
+;
 
-Operator:
-AND | OR | LESSTHAN | GREATERTHAN | ASSIGN
+Operator: AND
+| OR
+| LESSTHAN
+| GREATERTHAN
+| ASSIGN
 ;
 
 ExprBool : TRUE | FALSE
@@ -65,9 +87,18 @@ ExprCase : Content
 | NEARBY LBRACKET ExprD COMMA ExprD RBRACKET
 ;
 
-Content: Case | ZOMBIE | PLAYER | ENNEMI | AMMO | Usable;
+Content: Case
+| ZOMBIE
+| PLAYER
+| ENNEMI
+| AMMO
+| Usable
+;
 
-Case : DIRT | ROCK | VINES ;
+Case : DIRT
+| ROCK
+| VINES
+;
 
 ExprG : ID
 | ID LBRACKET ExprD(COMMA ExprD)? RBRACKET
@@ -88,10 +119,18 @@ Action : MOVE ( Direction)
 | DO NOTHING
 ;
 
-Usable:  MAP | RADIO | FRUITS | SODA;
+Usable:  MAP
+| RADIO
+| FRUITS
+| SODA
+;
 
 
-Direction: NORTH | SOUTH | EAST | WEST;
+Direction: NORTH
+| SOUTH
+| EAST
+| WEST
+;
 
 FctDecl : ID AS FUNCTION ((VarDecl (COMMA VarDecl)*)?) COLON (Scalar | VOID )
 (DECLARE LOCAL (VarDecl SEMICOLON)+) ?
