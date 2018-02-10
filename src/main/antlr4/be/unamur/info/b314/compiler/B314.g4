@@ -4,8 +4,12 @@ import B314Words;
 
 //Program (cf https://forge.info.unamur.be/scm/index.html#contentPanel;4jQ9W4lJV7;null;src/main/antlr4/be/unamur/info/demo/compiler/DEMO.g4;content)
 
-b314 : DECLARE AND RETAIN (VarDecl SEMICOLON | FctDecl)* (Instruction)* ClauseDefault
-|DECLARE AND RETAIN (VarDecl SEMICOLON | FctDecl | ImpDecl)* WHEN YOUR TURN (ClauseWhen)*ClauseDefault
+b314 : B314Strategy | B314World;
+
+B314World : DECLARE AND RETAIN (VarDecl SEMICOLON | FctDecl)* (Instruction)* ClauseDefault
+;
+
+B314Strategy  : DECLARE AND RETAIN (VarDecl SEMICOLON | FctDecl | ImpDecl)* WHEN YOUR TURN (ClauseWhen)*ClauseDefault
 ;
 
 ClauseDefault : BY DEFAULT
