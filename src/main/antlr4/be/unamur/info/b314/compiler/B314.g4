@@ -88,7 +88,7 @@ exprCase : content
 | NEARBY LBRACKET exprD COMMA exprD RBRACKET
 ;
 
-content: case
+content: Case
 | ZOMBIE
 | PLAYER
 | ENNEMI
@@ -96,7 +96,7 @@ content: case
 | usable
 ;
 
-case : DIRT
+Case : DIRT
 | ROCK
 | VINES
 ;
