@@ -4,126 +4,123 @@ import B314Words;
 
 //Program (cf https://forge.info.unamur.be/scm/index.html#contentPanel;4jQ9W4lJV7;null;src/main/antlr4/be/unamur/info/demo/compiler/DEMO.g4;content)
 
-b314 : B314Strategy | B314World;
+b314 : b314Strategy | b314World;
 
-B314World : DECLARE AND RETAIN (VarDecl SEMICOLON | FctDecl)* (Instruction)* ClauseDefault
+b314World : DECLARE AND RETAIN (varDecl SEMICOLON | fctDecl)* (instruction)* clauseDefault
 ;
 
-B314Strategy  : DECLARE AND RETAIN (VarDecl SEMICOLON | FctDecl | ImpDecl)* WHEN YOUR TURN (ClauseWhen)*ClauseDefault
+b314Strategy  : DECLARE AND RETAIN (varDecl SEMICOLON | fctDecl | impDecl)* WHEN YOUR TURN (clauseWhen)*clauseDefault
 ;
 
-ClauseDefault : BY DEFAULT
-InstrBloc;
+clauseDefault : BY DEFAULT instrBloc;
 
-ClauseWhen : WHEN ExprD
-InstrBloc;
+clauseWhen : WHEN exprD instrBloc #When;
 
-InstrBloc:
-(DECLARE LOCAL (VarDecl SEMICOLON)+)?
-DO (Instruction)+ DONE;
-
-
-
-
-Statement : ConditionalStmt
-| VarDecl
-| FctDecl
-| FileDecl
-| Instruction
-| Action
-;
-ConditionalStmt : IF ExprD THEN Statement+ (ELSE Statement*)? DONE;
-
-Type : Scalar
-| Array
-;
-Scalar : Primitive
+instrBloc:
+(DECLARE LOCAL (varDecl SEMICOLON)+)?
+DO (instruction)+ DONE #BlocWorld
 ;
 
-Primitive: BOOLEAN
+statement : conditionalStmt     #ConditStmt
+| varDecl   #Var
+| fctDecl   #Fct
+| fileDecl #File
+| instruction #Instr
+| action #Act
+;
+conditionalStmt : IF exprD THEN statement+ (ELSE statement*)? DONE;
+
+type : scalar
+| array
+;
+scalar : primitive
+;
+
+primitive: BOOLEAN
 | INTEGER
 | SQUARE
 ;
 
-Array : Scalar LBRACKET(DIGIT)+ (COMMA (DIGIT)+)? RBRACKET;
+array : scalar LBRACKET NUMBER (COMMA NUMBER)? RBRACKET;
+//[3, 4, 3, 2]
+//[12, 51, 13 ,555]
+varDecl : ID AS type;
 
-VarDecl : ID AS Type;
-
-ExprD : (ExprEnt
-| ExprCase
-| ExprG
-| ID (LBRACKET ExprD (COMMA ExprD)*)? RBRACKET
-| LPAREN ExprD RPAREN
-| ExprBool )
-((Operation | Operator) ExprD)? //
+exprD : (exprEnt
+| exprCase
+| exprG
+| ID (LBRACKET exprD (COMMA exprD)*)? RBRACKET
+| LPAREN exprD RPAREN
+| exprBool )
+((operation | operator) exprD)? //
 ;
 
-ExprEnt : Entier
+exprEnt : NUMBER
 | LATITUDE
 | LONGITUDE
 | GRID SIZE
-| (Usable | AMMO) COUNT
+| (usable | AMMO) COUNT
 | LIFE
 ;
 
 
-Operation: PLUS
+operation: PLUS
 | MINUS
 | MULTI
 | DIVISION
 | MODULO
 ;
 
-Operator: AND
+operator: AND
 | OR
 | LESSTHAN
 | GREATERTHAN
 | ASSIGN
 ;
 
-ExprBool : TRUE | FALSE
+exprBool : TRUE | FALSE
 | ENNEMI IS ( Direction)
 | GRAAL IS ( Direction)
-| NOT ExprD
+| NOT exprD
 ;
 
-ExprCase : Content
-| NEARBY LBRACKET ExprD COMMA ExprD RBRACKET
+exprCase : content
+| NEARBY LBRACKET exprD COMMA exprD RBRACKET
 ;
 
-Content: Case
+content: case
 | ZOMBIE
 | PLAYER
 | ENNEMI
 | AMMO
-| Usable
+| usable
 ;
 
-Case : DIRT
+case : DIRT
 | ROCK
 | VINES
 ;
 
-ExprG : ID
-| ID LBRACKET ExprD(COMMA ExprD)? RBRACKET
+exprG : ID
+| ID LBRACKET exprD(COMMA exprD)? RBRACKET
 ;
 
-Instruction : NOINSTR
-| IF ExprD THEN Instruction+ DONE
-| IF ExprD THEN Instruction+ ELSE Instruction+ DONE
-| WHILE ExprD DO Instruction+ DONE
-| SET ExprG TO ExprD
-| COMPUTE ExprD
-| NEXT Action
+instruction : NOINSTR
+| IF exprD THEN instruction+ DONE
+| IF exprD THEN instruction+ ELSE instruction+ DONE
+| WHILE exprD DO instruction+ DONE
+| SET exprG TO exprD
+| COMPUTE exprD
+| NEXT action
 ;
 
-Action : MOVE ( Direction)
+action : MOVE ( Direction)
 | SHOOT (Direction)
-| USE (Usable)
+| USE (usable)
 | DO NOTHING
 ;
 
-Usable:  MAP
+usable:  MAP
 | RADIO
 | FRUITS
 | SODA
@@ -136,11 +133,11 @@ Direction: NORTH
 | WEST
 ;
 
-FctDecl : ID AS FUNCTION ((VarDecl (COMMA VarDecl)*)?) COLON (Scalar | VOID )
-(DECLARE LOCAL (VarDecl SEMICOLON)+) ?
-DO (Instruction)+ DONE
+fctDecl : ID AS FUNCTION ((varDecl (COMMA varDecl)*)?) COLON (scalar | VOID )
+(DECLARE LOCAL (varDecl SEMICOLON)+) ?
+DO (instruction)+ DONE
 ;
 
-ImpDecl : IMPORT FileDecl;
-FileDecl : FileName EXTENSION;
+impDecl : IMPORT fileDecl;
+fileDecl : FileName EXTENSION;
 FileName : LETTER (DIGIT | LETTER)*;
