@@ -1,0 +1,4 @@
+declare and retain when your turn by default do
+    if 5 then skip
+    else skip done
+done

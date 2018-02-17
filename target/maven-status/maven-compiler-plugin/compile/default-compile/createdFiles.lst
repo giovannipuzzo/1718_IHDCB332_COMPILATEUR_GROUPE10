@@ -1,6 +1,6 @@
 be/unamur/info/b314/compiler/B314Parser$NameOfUseUsableContext.class
-be/unamur/info/b314/compiler/B314Parser$NameOfAndContext.class
 be/unamur/info/b314/compiler/B314Parser$NameOfIFContext.class
+be/unamur/info/b314/compiler/B314Parser$NameOfAndContext.class
 be/unamur/info/b314/compiler/B314Parser$NameOfFalseContext.class
 be/unamur/info/b314/compiler/B314Parser$ExprGContext.class
 be/unamur/info/b314/compiler/B314Parser$NameOfMultiContext.class
@@ -8,8 +8,8 @@ be/unamur/info/b314/compiler/B314Parser$NameOfExprCaseContext.class
 be/unamur/info/b314/compiler/B314Parser$NameOfShootDirectionContext.class
 be/unamur/info/b314/compiler/B314Parser$NameOfDivionContext.class
 be/unamur/info/b314/compiler/B314Parser$NameOfNoInstrContext.class
-be/unamur/info/b314/compiler/B314Parser$NameOfAssignContext.class
 be/unamur/info/b314/compiler/B314Parser$WorldContext.class
+be/unamur/info/b314/compiler/B314Parser$NameOfAssignContext.class
 be/unamur/info/b314/compiler/B314Parser$End_ifContext.class
 be/unamur/info/b314/compiler/B314Parser$BoolContext.class
 be/unamur/info/b314/compiler/B314Parser$OperatorContext.class
@@ -25,8 +25,8 @@ be/unamur/info/b314/compiler/B314Parser$NameOfEnnemiContext.class
 be/unamur/info/b314/compiler/B314Parser$NameOfRadioContext.class
 be/unamur/info/b314/compiler/B314Visitor.class
 be/unamur/info/b314/compiler/B314Parser$NameOfLongitudeContext.class
-be/unamur/info/b314/compiler/B314Parser$B314StrategyContext.class
 be/unamur/info/b314/compiler/B314Parser$NameOfGridSizeContext.class
+be/unamur/info/b314/compiler/B314Parser$B314StrategyContext.class
 be/unamur/info/b314/compiler/B314Parser$ExprCaseContext.class
 be/unamur/info/b314/compiler/B314Parser$NameOfTrueContext.class
 be/unamur/info/b314/compiler/B314Parser$FileContext.class
@@ -65,8 +65,8 @@ be/unamur/info/b314/compiler/B314Parser$PrimitiveContext.class
 be/unamur/info/b314/compiler/B314Parser$FctDeclContext.class
 be/unamur/info/b314/compiler/B314Parser$NameOfAmmoContext.class
 be/unamur/info/b314/compiler/B314BaseVisitor.class
-be/unamur/info/b314/compiler/B314Parser$InstrBlocContext.class
 be/unamur/info/b314/compiler/B314Parser$UsableContext.class
+be/unamur/info/b314/compiler/B314Parser$InstrBlocContext.class
 be/unamur/info/b314/compiler/B314Parser$ActionContext.class
 be/unamur/info/b314/compiler/B314Parser$NameOfMapContext.class
 be/unamur/info/b314/compiler/B314Parser$NameOfMoveDirectionContext.class

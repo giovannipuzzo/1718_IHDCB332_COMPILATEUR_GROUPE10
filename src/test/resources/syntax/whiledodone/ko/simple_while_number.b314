@@ -1,0 +1,6 @@
+declare and retain by default do
+   Set i to 1
+done
+while i do
+Set i to i + 1
+done
