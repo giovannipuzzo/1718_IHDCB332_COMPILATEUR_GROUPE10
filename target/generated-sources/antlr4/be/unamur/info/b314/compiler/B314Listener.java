@@ -82,88 +82,6 @@ public interface B314Listener extends ParseTreeListener {
 	 */
 	void exitInstrBloc(B314Parser.InstrBlocContext ctx);
 	/**
-	 * Enter a parse tree produced by the {@code NameOfconditionalStmt}
-	 * labeled alternative in {@link B314Parser#statement}.
-	 * @param ctx the parse tree
-	 */
-	void enterNameOfconditionalStmt(B314Parser.NameOfconditionalStmtContext ctx);
-	/**
-	 * Exit a parse tree produced by the {@code NameOfconditionalStmt}
-	 * labeled alternative in {@link B314Parser#statement}.
-	 * @param ctx the parse tree
-	 */
-	void exitNameOfconditionalStmt(B314Parser.NameOfconditionalStmtContext ctx);
-	/**
-	 * Enter a parse tree produced by the {@code Var}
-	 * labeled alternative in {@link B314Parser#statement}.
-	 * @param ctx the parse tree
-	 */
-	void enterVar(B314Parser.VarContext ctx);
-	/**
-	 * Exit a parse tree produced by the {@code Var}
-	 * labeled alternative in {@link B314Parser#statement}.
-	 * @param ctx the parse tree
-	 */
-	void exitVar(B314Parser.VarContext ctx);
-	/**
-	 * Enter a parse tree produced by the {@code Fct}
-	 * labeled alternative in {@link B314Parser#statement}.
-	 * @param ctx the parse tree
-	 */
-	void enterFct(B314Parser.FctContext ctx);
-	/**
-	 * Exit a parse tree produced by the {@code Fct}
-	 * labeled alternative in {@link B314Parser#statement}.
-	 * @param ctx the parse tree
-	 */
-	void exitFct(B314Parser.FctContext ctx);
-	/**
-	 * Enter a parse tree produced by the {@code File}
-	 * labeled alternative in {@link B314Parser#statement}.
-	 * @param ctx the parse tree
-	 */
-	void enterFile(B314Parser.FileContext ctx);
-	/**
-	 * Exit a parse tree produced by the {@code File}
-	 * labeled alternative in {@link B314Parser#statement}.
-	 * @param ctx the parse tree
-	 */
-	void exitFile(B314Parser.FileContext ctx);
-	/**
-	 * Enter a parse tree produced by the {@code Instr}
-	 * labeled alternative in {@link B314Parser#statement}.
-	 * @param ctx the parse tree
-	 */
-	void enterInstr(B314Parser.InstrContext ctx);
-	/**
-	 * Exit a parse tree produced by the {@code Instr}
-	 * labeled alternative in {@link B314Parser#statement}.
-	 * @param ctx the parse tree
-	 */
-	void exitInstr(B314Parser.InstrContext ctx);
-	/**
-	 * Enter a parse tree produced by the {@code Act}
-	 * labeled alternative in {@link B314Parser#statement}.
-	 * @param ctx the parse tree
-	 */
-	void enterAct(B314Parser.ActContext ctx);
-	/**
-	 * Exit a parse tree produced by the {@code Act}
-	 * labeled alternative in {@link B314Parser#statement}.
-	 * @param ctx the parse tree
-	 */
-	void exitAct(B314Parser.ActContext ctx);
-	/**
-	 * Enter a parse tree produced by {@link B314Parser#conditionalStmt}.
-	 * @param ctx the parse tree
-	 */
-	void enterConditionalStmt(B314Parser.ConditionalStmtContext ctx);
-	/**
-	 * Exit a parse tree produced by {@link B314Parser#conditionalStmt}.
-	 * @param ctx the parse tree
-	 */
-	void exitConditionalStmt(B314Parser.ConditionalStmtContext ctx);
-	/**
 	 * Enter a parse tree produced by the {@code NameOfScalar}
 	 * labeled alternative in {@link B314Parser#type}.
 	 * @param ctx the parse tree
@@ -612,6 +530,42 @@ public interface B314Listener extends ParseTreeListener {
 	 */
 	void exitNameOfUsable(B314Parser.NameOfUsableContext ctx);
 	/**
+	 * Enter a parse tree produced by the {@code NameOfDirt}
+	 * labeled alternative in {@link B314Parser#rcase}.
+	 * @param ctx the parse tree
+	 */
+	void enterNameOfDirt(B314Parser.NameOfDirtContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code NameOfDirt}
+	 * labeled alternative in {@link B314Parser#rcase}.
+	 * @param ctx the parse tree
+	 */
+	void exitNameOfDirt(B314Parser.NameOfDirtContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code NameOfRock}
+	 * labeled alternative in {@link B314Parser#rcase}.
+	 * @param ctx the parse tree
+	 */
+	void enterNameOfRock(B314Parser.NameOfRockContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code NameOfRock}
+	 * labeled alternative in {@link B314Parser#rcase}.
+	 * @param ctx the parse tree
+	 */
+	void exitNameOfRock(B314Parser.NameOfRockContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code NameOfVines}
+	 * labeled alternative in {@link B314Parser#rcase}.
+	 * @param ctx the parse tree
+	 */
+	void enterNameOfVines(B314Parser.NameOfVinesContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code NameOfVines}
+	 * labeled alternative in {@link B314Parser#rcase}.
+	 * @param ctx the parse tree
+	 */
+	void exitNameOfVines(B314Parser.NameOfVinesContext ctx);
+	/**
 	 * Enter a parse tree produced by the {@code NameOfID}
 	 * labeled alternative in {@link B314Parser#exprG}.
 	 * @param ctx the parse tree
@@ -828,6 +782,54 @@ public interface B314Listener extends ParseTreeListener {
 	 */
 	void exitNameOfSoda(B314Parser.NameOfSodaContext ctx);
 	/**
+	 * Enter a parse tree produced by the {@code NameOfNorth}
+	 * labeled alternative in {@link B314Parser#direction}.
+	 * @param ctx the parse tree
+	 */
+	void enterNameOfNorth(B314Parser.NameOfNorthContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code NameOfNorth}
+	 * labeled alternative in {@link B314Parser#direction}.
+	 * @param ctx the parse tree
+	 */
+	void exitNameOfNorth(B314Parser.NameOfNorthContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code NameOfSouth}
+	 * labeled alternative in {@link B314Parser#direction}.
+	 * @param ctx the parse tree
+	 */
+	void enterNameOfSouth(B314Parser.NameOfSouthContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code NameOfSouth}
+	 * labeled alternative in {@link B314Parser#direction}.
+	 * @param ctx the parse tree
+	 */
+	void exitNameOfSouth(B314Parser.NameOfSouthContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code NameOfEast}
+	 * labeled alternative in {@link B314Parser#direction}.
+	 * @param ctx the parse tree
+	 */
+	void enterNameOfEast(B314Parser.NameOfEastContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code NameOfEast}
+	 * labeled alternative in {@link B314Parser#direction}.
+	 * @param ctx the parse tree
+	 */
+	void exitNameOfEast(B314Parser.NameOfEastContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code NameOfWest}
+	 * labeled alternative in {@link B314Parser#direction}.
+	 * @param ctx the parse tree
+	 */
+	void enterNameOfWest(B314Parser.NameOfWestContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code NameOfWest}
+	 * labeled alternative in {@link B314Parser#direction}.
+	 * @param ctx the parse tree
+	 */
+	void exitNameOfWest(B314Parser.NameOfWestContext ctx);
+	/**
 	 * Enter a parse tree produced by {@link B314Parser#fctDecl}.
 	 * @param ctx the parse tree
 	 */
@@ -857,4 +859,14 @@ public interface B314Listener extends ParseTreeListener {
 	 * @param ctx the parse tree
 	 */
 	void exitFileDecl(B314Parser.FileDeclContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link B314Parser#fileName}.
+	 * @param ctx the parse tree
+	 */
+	void enterFileName(B314Parser.FileNameContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link B314Parser#fileName}.
+	 * @param ctx the parse tree
+	 */
+	void exitFileName(B314Parser.FileNameContext ctx);
 }

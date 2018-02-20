@@ -23,15 +23,6 @@ instrBloc:
 DO (instruction)+ DONE
 ;
 
-statement : conditionalStmt     #NameOfconditionalStmt
-| varDecl   #Var
-| fctDecl   #Fct
-| fileDecl #File
-| instruction #Instr
-| action #Act
-;
-conditionalStmt : IF exprD THEN statement+ (ELSE statement*)? DONE;
-
 type : scalar #NameOfScalar
 | array       #NameOfArray
 ;
@@ -55,7 +46,7 @@ exprD : (exprEnt
 | ID (LBRACKET exprD (COMMA exprD)*)? RBRACKET
 | LPAREN exprD RPAREN
 | exprBool )
-((operation | operator) exprD)? //
+((operation | operator) exprD)?
 ;
 
 exprEnt : NUMBER #Num
@@ -82,8 +73,8 @@ operator: AND #NameOfAnd
 
 exprBool : TRUE #NameOfTrue
 | FALSE #NameOfFalse
-| ENNEMI IS ( Direction) #NameOfEnnemiIsDirection
-| GRAAL IS ( Direction) #NameOfGraalIsDirection
+| ENNEMI IS ( direction) #NameOfEnnemiIsDirection
+| GRAAL IS ( direction) #NameOfGraalIsDirection
 | NOT exprD #NameOfNotExprD
 ;
 
@@ -91,7 +82,7 @@ exprCase : content #NameOfContent
 | NEARBY LBRACKET exprD COMMA exprD RBRACKET #NameOfExprCase
 ;
 
-content: Case #NameOfCase
+content: rcase #NameOfCase
 | ZOMBIE #NameOfZombie
 | PLAYER #NameOfPlayer
 | ENNEMI #NameOfEnnemi
@@ -99,10 +90,9 @@ content: Case #NameOfCase
 | usable #NameOfUsable
 ;
 
-//sur le case les labels ne fonctionne pas ...
-Case : DIRT
-| ROCK
-| VINES
+rcase : DIRT #NameOfDirt
+| ROCK  #NameOfRock
+| VINES #NameOfVines
 ;
 
 exprG : ID #NameOfID
@@ -120,8 +110,8 @@ instruction : NOINSTR #NameOfNoInstr
 end_if : ELSE instruction+ DONE  #NameOfElseInstructionDone
 | DONE  #NameOfDone
 ;
-action : MOVE ( Direction) #NameOfMoveDirection
-| SHOOT (Direction) #NameOfShootDirection
+action : MOVE ( direction) #NameOfMoveDirection
+| SHOOT (direction) #NameOfShootDirection
 | USE (usable) #NameOfUseUsable
 | DO NOTHING #NameOfDoNothing
 ;
@@ -132,11 +122,10 @@ usable:  MAP #NameOfMap
 | SODA #NameOfSoda
 ;
 
-//idem les labels ne fonctionne pas ici ...
-Direction: NORTH
-| SOUTH
-| EAST
-| WEST
+direction: NORTH #NameOfNorth
+| SOUTH #NameOfSouth
+| EAST #NameOfEast
+| WEST #NameOfWest
 ;
 
 fctDecl : ID AS FUNCTION ((varDecl (COMMA varDecl)*)?) COLON (scalar | VOID )
@@ -146,6 +135,6 @@ DO (instruction)+ DONE
 
 impDecl : IMPORT fileDecl;
 
-fileDecl : FileName EXTENSION;
+fileDecl : fileName EXTENSION;
 
-FileName : LETTER (DIGIT | LETTER)*;
+fileName : ID;

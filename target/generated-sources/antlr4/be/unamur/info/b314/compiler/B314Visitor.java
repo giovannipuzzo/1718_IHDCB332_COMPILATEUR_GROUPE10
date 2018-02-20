@@ -55,54 +55,6 @@ public interface B314Visitor<T> extends ParseTreeVisitor<T> {
 	 */
 	T visitInstrBloc(B314Parser.InstrBlocContext ctx);
 	/**
-	 * Visit a parse tree produced by the {@code NameOfconditionalStmt}
-	 * labeled alternative in {@link B314Parser#statement}.
-	 * @param ctx the parse tree
-	 * @return the visitor result
-	 */
-	T visitNameOfconditionalStmt(B314Parser.NameOfconditionalStmtContext ctx);
-	/**
-	 * Visit a parse tree produced by the {@code Var}
-	 * labeled alternative in {@link B314Parser#statement}.
-	 * @param ctx the parse tree
-	 * @return the visitor result
-	 */
-	T visitVar(B314Parser.VarContext ctx);
-	/**
-	 * Visit a parse tree produced by the {@code Fct}
-	 * labeled alternative in {@link B314Parser#statement}.
-	 * @param ctx the parse tree
-	 * @return the visitor result
-	 */
-	T visitFct(B314Parser.FctContext ctx);
-	/**
-	 * Visit a parse tree produced by the {@code File}
-	 * labeled alternative in {@link B314Parser#statement}.
-	 * @param ctx the parse tree
-	 * @return the visitor result
-	 */
-	T visitFile(B314Parser.FileContext ctx);
-	/**
-	 * Visit a parse tree produced by the {@code Instr}
-	 * labeled alternative in {@link B314Parser#statement}.
-	 * @param ctx the parse tree
-	 * @return the visitor result
-	 */
-	T visitInstr(B314Parser.InstrContext ctx);
-	/**
-	 * Visit a parse tree produced by the {@code Act}
-	 * labeled alternative in {@link B314Parser#statement}.
-	 * @param ctx the parse tree
-	 * @return the visitor result
-	 */
-	T visitAct(B314Parser.ActContext ctx);
-	/**
-	 * Visit a parse tree produced by {@link B314Parser#conditionalStmt}.
-	 * @param ctx the parse tree
-	 * @return the visitor result
-	 */
-	T visitConditionalStmt(B314Parser.ConditionalStmtContext ctx);
-	/**
 	 * Visit a parse tree produced by the {@code NameOfScalar}
 	 * labeled alternative in {@link B314Parser#type}.
 	 * @param ctx the parse tree
@@ -365,6 +317,27 @@ public interface B314Visitor<T> extends ParseTreeVisitor<T> {
 	 */
 	T visitNameOfUsable(B314Parser.NameOfUsableContext ctx);
 	/**
+	 * Visit a parse tree produced by the {@code NameOfDirt}
+	 * labeled alternative in {@link B314Parser#rcase}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitNameOfDirt(B314Parser.NameOfDirtContext ctx);
+	/**
+	 * Visit a parse tree produced by the {@code NameOfRock}
+	 * labeled alternative in {@link B314Parser#rcase}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitNameOfRock(B314Parser.NameOfRockContext ctx);
+	/**
+	 * Visit a parse tree produced by the {@code NameOfVines}
+	 * labeled alternative in {@link B314Parser#rcase}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitNameOfVines(B314Parser.NameOfVinesContext ctx);
+	/**
 	 * Visit a parse tree produced by the {@code NameOfID}
 	 * labeled alternative in {@link B314Parser#exprG}.
 	 * @param ctx the parse tree
@@ -491,6 +464,34 @@ public interface B314Visitor<T> extends ParseTreeVisitor<T> {
 	 */
 	T visitNameOfSoda(B314Parser.NameOfSodaContext ctx);
 	/**
+	 * Visit a parse tree produced by the {@code NameOfNorth}
+	 * labeled alternative in {@link B314Parser#direction}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitNameOfNorth(B314Parser.NameOfNorthContext ctx);
+	/**
+	 * Visit a parse tree produced by the {@code NameOfSouth}
+	 * labeled alternative in {@link B314Parser#direction}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitNameOfSouth(B314Parser.NameOfSouthContext ctx);
+	/**
+	 * Visit a parse tree produced by the {@code NameOfEast}
+	 * labeled alternative in {@link B314Parser#direction}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitNameOfEast(B314Parser.NameOfEastContext ctx);
+	/**
+	 * Visit a parse tree produced by the {@code NameOfWest}
+	 * labeled alternative in {@link B314Parser#direction}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitNameOfWest(B314Parser.NameOfWestContext ctx);
+	/**
 	 * Visit a parse tree produced by {@link B314Parser#fctDecl}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
@@ -508,4 +509,10 @@ public interface B314Visitor<T> extends ParseTreeVisitor<T> {
 	 * @return the visitor result
 	 */
 	T visitFileDecl(B314Parser.FileDeclContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link B314Parser#fileName}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitFileName(B314Parser.FileNameContext ctx);
 }

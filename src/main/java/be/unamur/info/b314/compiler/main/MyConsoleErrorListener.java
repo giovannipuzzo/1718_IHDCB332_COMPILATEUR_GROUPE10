@@ -12,6 +12,7 @@ import org.antlr.v4.runtime.Recognizer;
 public class MyConsoleErrorListener extends ConsoleErrorListener {
 
     private boolean errorReported;
+    private static final MyConsoleErrorListener instance = new MyConsoleErrorListener();
 
     @Override
     public void syntaxError(Recognizer<?, ?> recognizer, Object offendingSymbol, int line, int charPositionInLine, String msg, RecognitionException e) {
@@ -21,5 +22,9 @@ public class MyConsoleErrorListener extends ConsoleErrorListener {
     
     public boolean errorHasBeenReported(){
         return errorReported;
+    }
+
+    public static MyConsoleErrorListener getInstance () {
+        return instance;
     }
 }

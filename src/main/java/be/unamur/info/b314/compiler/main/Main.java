@@ -19,6 +19,11 @@ import org.apache.commons.cli.Options;
 import org.apache.commons.cli.ParseException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import be.unamur.info.b314.compiler.B314BaseVisitor;
+import be.unamur.info.b314.compiler.B314Lexer;
+import be.unamur.info.b314.compiler.B314Parser;
+import org.antlr.v4.runtime.tree.ParseTree;
+import java.io.InputStream;
 
 /**
  *
@@ -58,7 +63,10 @@ public class Main {
                     main.initialise(line);
                     main.compile(); // Call compile method (to be completed)
                     System.err.println("OK"); // Print OK on stderr
-                } catch (Exception e) {
+                }catch (ParseCancellationException pcE) {
+                    System.err.println("KO"); // Print KO on stderr if a problem occured
+                }
+                catch (Exception e) {
                     LOG.error("Exception occured during compilation!", e);
                     System.err.println("KO"); // Print KO on stderr if a problem occured
                 }
@@ -141,12 +149,25 @@ public class Main {
     /**
      * Compiler Methods, this is where the MAGIC happens !!! \o/
      */
-    private void compile() {
+    private void compile() throws IOException, ParseCancellationException{
     
     
        // Put your code here !
-       
-       
+        InputStream inputS = new FileInputStream (this.inputFile);
+        ANTLRInputStream antInputS = new ANTLRInputStream (inputS);
+
+        B314Lexer b314Lexer = new B314Lexer (antInputS);
+        b314Lexer.addErrorListener(MyConsoleErrorListener.getInstance());
+        CommonTokenStream comTokenS = new CommonTokenStream (b314Lexer);
+
+        B314Parser b314Parser = new B314Parser (comTokenS);
+        b314Parser.addErrorListener(MyConsoleErrorListener.getInstance());
+
+        ParseTree tree = b314Parser.b314();
+
+        B314BaseVisitor visitor = new B314BaseVisitor();
+        visitor.visit(tree);
+
     }
 
 }
