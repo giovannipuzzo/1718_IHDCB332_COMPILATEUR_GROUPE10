@@ -1,15 +1,17 @@
 package be.unamur.info.b314.compiler.main;
 
 import static com.google.common.base.Preconditions.checkArgument;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.IOException;
+
+import java.io.*;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.LinkedList;
+import java.util.List;
+
 import org.antlr.v4.runtime.ANTLRInputStream;
 import org.antlr.v4.runtime.CommonTokenStream;
-import org.antlr.v4.runtime.RecognitionException;
+import org.antlr.v4.runtime.Token;
 import org.antlr.v4.runtime.misc.ParseCancellationException;
-import org.antlr.v4.runtime.tree.ParseTreeProperty;
-import org.antlr.v4.runtime.tree.ParseTreeWalker;
 import org.apache.commons.cli.CommandLine;
 import org.apache.commons.cli.CommandLineParser;
 import org.apache.commons.cli.DefaultParser;
@@ -17,13 +19,13 @@ import org.apache.commons.cli.HelpFormatter;
 import org.apache.commons.cli.Option;
 import org.apache.commons.cli.Options;
 import org.apache.commons.cli.ParseException;
+import org.apache.logging.log4j.core.util.Booleans;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import be.unamur.info.b314.compiler.B314BaseVisitor;
 import be.unamur.info.b314.compiler.B314Lexer;
 import be.unamur.info.b314.compiler.B314Parser;
 import org.antlr.v4.runtime.tree.ParseTree;
-import java.io.InputStream;
+import Utilities.PCodePrinter;
 
 /**
  *
@@ -149,15 +151,16 @@ public class Main {
     /**
      * Compiler Methods, this is where the MAGIC happens !!! \o/
      */
-    private void compile() throws IOException, ParseCancellationException{
-    
-    
+    private void compile() throws IOException, ParseCancellationException {
        // Put your code here !
         InputStream inputS = new FileInputStream (this.inputFile);
         ANTLRInputStream antInputS = new ANTLRInputStream (inputS);
 
         B314Lexer b314Lexer = new B314Lexer (antInputS);
         b314Lexer.addErrorListener(MyConsoleErrorListener.getInstance());
+
+        // Get abstract syntax tree
+        LOG.debug("Parsing input");
         CommonTokenStream comTokenS = new CommonTokenStream (b314Lexer);
 
         B314Parser b314Parser = new B314Parser (comTokenS);
@@ -165,9 +168,35 @@ public class Main {
 
         ParseTree tree = b314Parser.b314();
 
-        B314BaseVisitor visitor = new B314BaseVisitor();
-        visitor.visit(tree);
+        LOG.debug("Parsing input: done");
+        LOG.debug("Print tree as text");
+        LOG.debug(tree.toStringTree(b314Parser));
 
+        this.parseTree(tree);
     }
+
+    /**
+     * Print PCode from AST.
+     */
+    private void parseTree(ParseTree tree) throws FileNotFoundException {
+        PCodePrinter printer = new PCodePrinter(outputFile);
+        PCodeVisitor visitor = new PCodeVisitor(printer);
+        tree.accept(visitor);
+//      visitor.visit(tree);
+        printer.flush();
+        printer.close();
+    }
+
+    private boolean ChooseB314(B314Lexer b314Lexer){
+        Object[] st1 = b314Lexer.getAllTokens().toArray();
+        Boolean[] bool= new Boolean[]{false,false,false};
+        for (Object o : st1) {
+            if(o.toString().indexOf("when") > -1) bool[0] = true;
+            if(o.toString().indexOf("your") > -1) bool[1] = true;
+            if(o.toString().indexOf("turn") > -1) bool[2] = true;
+        }
+        return Arrays.asList(bool).contains(true);
+    }
+
 
 }

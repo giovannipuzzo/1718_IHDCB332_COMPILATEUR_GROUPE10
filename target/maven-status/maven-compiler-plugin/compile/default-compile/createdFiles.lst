@@ -34,6 +34,8 @@ be/unamur/info/b314/compiler/B314Parser$ClauseWhenContext.class
 be/unamur/info/b314/compiler/B314Parser$NameOfgreaterthanContext.class
 be/unamur/info/b314/compiler/B314Parser$B314Context.class
 be/unamur/info/b314/compiler/B314Parser$NameOfComputeContext.class
+Utilities/PrinterUtilities.class
+be/unamur/info/b314/compiler/main/PCodeVisitor.class
 be/unamur/info/b314/compiler/B314Parser$TypeContext.class
 be/unamur/info/b314/compiler/B314Parser$NameOfLifeContext.class
 be/unamur/info/b314/compiler/B314Parser$NameOfPlayerContext.class
@@ -72,7 +74,10 @@ be/unamur/info/b314/compiler/B314Parser$ActionContext.class
 be/unamur/info/b314/compiler/B314Parser$NameOfMapContext.class
 be/unamur/info/b314/compiler/B314Parser$NameOfMoveDirectionContext.class
 be/unamur/info/b314/compiler/B314Parser$NameOfIDContext.class
+Utilities/TypeUtilities.class
 be/unamur/info/b314/compiler/B314Parser$NameOfSodaContext.class
+models/BType.class
+Utilities/PCodePrinter$PCodeTypes.class
 be/unamur/info/b314/compiler/B314Parser$NameOfDirtContext.class
 be/unamur/info/b314/compiler/B314Parser$NameOfArrayContext.class
 be/unamur/info/b314/compiler/B314Parser$NameOfSouthContext.class
@@ -80,7 +85,9 @@ be/unamur/info/b314/compiler/B314Parser$ArrayContext.class
 be/unamur/info/b314/compiler/B314Parser$NameOfSquareContext.class
 be/unamur/info/b314/compiler/main/Main.class
 be/unamur/info/b314/compiler/B314Parser$NameOfUsableContext.class
+Utilities/PCodePrinter.class
 be/unamur/info/b314/compiler/B314Parser$NameOfZombieContext.class
+Exception/CompilationException.class
 be/unamur/info/b314/compiler/B314Parser$NameOfPlusContext.class
 be/unamur/info/b314/compiler/B314Parser$ExprBoolContext.class
 be/unamur/info/b314/compiler/B314Parser$ExprDContext.class
