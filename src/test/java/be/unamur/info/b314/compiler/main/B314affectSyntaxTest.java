@@ -50,8 +50,19 @@ public class B314affectSyntaxTest {
     @Test
     public void testaffect_affect_square_ok() throws Exception{
         CompilerTestHelper.launchCompilation("/syntax/affect/ok/affect_square.b314", testFolder.newFile(), true, "affect: affect_square");
-    }@Test
+    }
+
+    @Test
     public void testaffect_affect_boolean_ok() throws Exception{
         CompilerTestHelper.launchCompilation("/syntax/affect/ok/affect_boolean.b314", testFolder.newFile(), true, "affect: affect_boolean");
     }
+
+    //
+    // Serie affect KO
+    //
+    @Test
+    public void testaffect_affect_square_negative_ko() throws Exception{
+        CompilerTestHelper.launchCompilation("/syntax/affect/ko/affect_square_negative.b314", testFolder.newFile(), false, "affect: affect_square_negative");
+    }
+
 }

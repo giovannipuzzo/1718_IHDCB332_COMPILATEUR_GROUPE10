@@ -1,5 +1,6 @@
 declare and retain
 i as integer;
+when your turn
 by default
  do
    set i to 1

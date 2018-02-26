@@ -1,0 +1,6 @@
+declare and retain
+arena as square [27 , 27];
+by default
+ do
+   set arena [-1, 10] to stone
+done

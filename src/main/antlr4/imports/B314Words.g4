@@ -1,5 +1,6 @@
 lexer grammar B314Words;
 
+ARENA       : 'arena';
 // keywords
 AS          : 'as';
 // Operators

@@ -1,6 +1,9 @@
-declare and retain by default do
+declare and retain
+i as integer;
+when your turn
+by default do
    set i to 1
-done
-while i do
-set i to i + 1
+    while i do
+        set i to i + 1
+    done
 done

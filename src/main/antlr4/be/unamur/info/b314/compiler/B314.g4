@@ -8,8 +8,29 @@ b314 : b314Strategy #Strategy
 | b314World         #World
 ;
 
-b314World : DECLARE AND RETAIN (varDecl SEMICOLON | fctDecl)* (instruction)* clauseDefault
+// declare and retain arena as square[x, x];
+b314World : DECLARE AND RETAIN ARENA AS SQUARE LBRACKET POSITIVE COMMA POSITIVE RBRACKET SEMICOLON
+(varDecl SEMICOLON | fctDecl)*  BY DEFAULT DO worldInstruction+ DONE
 ;
+
+worldInstruction: IF exprD THEN worldInstruction+ (ELSE instruction+)? DONE
+    | WHILE exprD DO worldInstruction+ DONE
+    | popWorld
+    | setVariable
+;
+
+instruction : NOINSTR
+| IF exprD THEN instruction+ (ELSE instruction+)? DONE
+| WHILE exprD DO instruction+ DONE
+| setVariable
+| COMPUTE exprD
+| NEXT action
+;
+
+//set arena[x, y] to rock
+popWorld: SET ARENA LBRACKET POSITIVE COMMA POSITIVE RBRACKET TO content #NameOfPopWorld;
+
+setVariable: SET exprG TO exprD #NameOfSet;
 
 b314Strategy  : DECLARE AND RETAIN (varDecl SEMICOLON | fctDecl | impDecl)* WHEN YOUR TURN (clauseWhen)*clauseDefault
 ;
@@ -38,6 +59,8 @@ array : scalar LBRACKET POSITIVE (COMMA POSITIVE)? RBRACKET;
 //[3, 4, 3, 2]
 //[12, 51, 13 ,555]
 varDecl : ID AS type;
+
+
 
 // exprD A faire pour les alternatives of the rules #...
 exprD : (exprEnt
@@ -88,6 +111,7 @@ content: rcase #NameOfCase
 | ENNEMI #NameOfEnnemi
 | AMMO #NameOfAmmo
 | usable #NameOfUsable
+| GRAAL #NameOfGraal
 ;
 
 rcase : DIRT #NameOfDirt
@@ -99,17 +123,9 @@ exprG : ID #NameOfID
 | ID LBRACKET exprD(COMMA exprD)? RBRACKET #NameOfExprG
 ;
 
-instruction : NOINSTR #NameOfNoInstr
-| IF exprD THEN instruction+ end_if #NameOfIF
-| WHILE exprD DO instruction+ DONE #NameOfWhile
-| SET exprG TO exprD #NameOfSet
-| COMPUTE exprD #NameOfCompute
-| NEXT action #NameOfNext
-;
 
-end_if : ELSE instruction+ DONE  #NameOfElseInstructionDone
-| DONE  #NameOfDone
-;
+
+
 action : MOVE ( direction) #NameOfMoveDirection
 | SHOOT (direction) #NameOfShootDirection
 | USE (usable) #NameOfUseUsable
