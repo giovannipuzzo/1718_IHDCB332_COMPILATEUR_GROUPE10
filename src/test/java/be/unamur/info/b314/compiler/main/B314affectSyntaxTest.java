@@ -46,4 +46,12 @@ public class B314affectSyntaxTest {
     public void testaffect_affect_compute_ok() throws Exception{
         CompilerTestHelper.launchCompilation("/syntax/affect/ok/affect_compute.b314", testFolder.newFile(), true, "affect: affect_compute");
     }
+
+    @Test
+    public void testaffect_affect_square_ok() throws Exception{
+        CompilerTestHelper.launchCompilation("/syntax/affect/ok/affect_square.b314", testFolder.newFile(), true, "affect: affect_square");
+    }@Test
+    public void testaffect_affect_boolean_ok() throws Exception{
+        CompilerTestHelper.launchCompilation("/syntax/affect/ok/affect_boolean.b314", testFolder.newFile(), true, "affect: affect_boolean");
+    }
 }

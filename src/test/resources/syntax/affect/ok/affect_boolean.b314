@@ -1,0 +1,9 @@
+declare and retain
+by default
+declare local b as boolean;
+ do
+   set b to true
+   set b to 1 < 2
+   set b to (true or false)
+   set b to (false and false)
+done

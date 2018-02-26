@@ -93,7 +93,6 @@ VINES       : 'vines';
 // Identifiers
 ID: LETTER (LETTER | DIGIT)* ;
 POSITIVE: (DIGIT)+;
-NUMBER : (MINUS)?POSITIVE;
 
 fragment LETTER: 'A'..'Z' | 'a'..'z' ;
 fragment DIGIT: '0'..'9' ;

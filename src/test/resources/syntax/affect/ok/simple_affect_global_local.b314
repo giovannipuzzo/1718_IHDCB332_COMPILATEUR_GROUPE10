@@ -3,6 +3,8 @@ i as integer;
 by default
    declare local j as integer;
  do
-   set i to 1
+   set i to 42
+   set i to 2222
+   set i to 9
    set j to i
 done

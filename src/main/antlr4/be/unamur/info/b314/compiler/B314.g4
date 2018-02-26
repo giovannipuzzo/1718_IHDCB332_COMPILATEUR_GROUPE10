@@ -49,7 +49,7 @@ exprD : (exprEnt
 ((operation | operator) exprD)?
 ;
 
-exprEnt : NUMBER #Num
+exprEnt : (MINUS)? POSITIVE #Num
 | LATITUDE #NameOfLatitude
 | LONGITUDE #NameOfLongitude
 | GRID SIZE #NameOfGridSize
