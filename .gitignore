@@ -1,3 +1,9 @@
+# Workspace
+.idea/workspace.xml
+
+# Target
+target
+
 # Compiled class file
 *.class
 
