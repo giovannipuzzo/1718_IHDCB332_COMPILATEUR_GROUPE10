@@ -3,4 +3,5 @@ by default
    declare local i as integer;
  do
    set i to 1
+   set i to -1
 done

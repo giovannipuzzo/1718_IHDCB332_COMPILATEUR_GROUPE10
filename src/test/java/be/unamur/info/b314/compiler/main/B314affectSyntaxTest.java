@@ -42,5 +42,8 @@ public class B314affectSyntaxTest {
     public void testaffect_simple_affect_global_local_ok() throws Exception{
         CompilerTestHelper.launchCompilation("/syntax/affect/ok/simple_affect_global_local.b314", testFolder.newFile(), true, "affect: simple_affect_global_local");
     }
-
+    @Test
+    public void testaffect_affect_compute_ok() throws Exception{
+        CompilerTestHelper.launchCompilation("/syntax/affect/ok/affect_compute.b314", testFolder.newFile(), true, "affect: affect_compute");
+    }
 }
