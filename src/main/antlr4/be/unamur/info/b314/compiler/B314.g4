@@ -34,7 +34,7 @@ primitive: BOOLEAN #Bool
 | SQUARE    #NameOfSquare
 ;
 
-array : scalar LBRACKET NUMBER (COMMA NUMBER)? RBRACKET;
+array : scalar LBRACKET POSITIVE (COMMA POSITIVE)? RBRACKET;
 //[3, 4, 3, 2]
 //[12, 51, 13 ,555]
 varDecl : ID AS type;
