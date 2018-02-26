@@ -1,6 +1,7 @@
-declare and retain by default do
-   Set i to 1
+declare and retain
+by default do
+   skip
 done
-while i < 17 do
-Set i to i + 1
+while  1 < 17 do
+    skip
 done

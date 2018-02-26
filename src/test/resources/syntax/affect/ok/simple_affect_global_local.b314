@@ -1,0 +1,8 @@
+declare and retain
+i as integer;
+by default
+   declare local j as integer;
+ do
+   set i to 1
+   set j to i
+done
