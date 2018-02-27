@@ -1,7 +1,7 @@
 package be.unamur.info.b314.compiler.main;
 
-import org.junit.Rule;
 import org.junit.Test;
+import org.junit.Rule;
 import org.junit.rules.TemporaryFolder;
 import org.junit.rules.TestRule;
 import org.junit.rules.TestWatcher;
@@ -30,23 +30,26 @@ public class B314declareSyntaxTest {
     // Serie declare OK
     //
     @Test
-    public void testdeclare_array_ok() throws Exception{
+    public void testdeclare_declare_array_ok() throws Exception{
         CompilerTestHelper.launchCompilation("/syntax/declare/ok/declare_array.b314", testFolder.newFile(), true, "declare: declare_array");
     }
+
     @Test
-    public void testdeclare_all_types_ok() throws Exception{
+    public void testdeclare_declare_all_types_ok() throws Exception{
         CompilerTestHelper.launchCompilation("/syntax/declare/ok/declare_all_types.b314", testFolder.newFile(), true, "declare: declare_all_types");
     }
+
     //
     // Serie declare KO
     //
     @Test
-    public void testdeclare_array_without_size_ko() throws Exception {
+    public void testdeclare_declare_array_without_size_ko() throws Exception {
         CompilerTestHelper.launchCompilation("/syntax/declare/ko/declare_array_without_size.b314", testFolder.newFile(), false, "declare: declare_array_without_size");
     }
 
     @Test
-    public void testdeclare_arena_from_strategy_ko() throws Exception {
+    public void testdeclare_declare_arena_from_strategy_ko() throws Exception {
         CompilerTestHelper.launchCompilation("/syntax/declare/ko/declare_arena_from_strategy.b314", testFolder.newFile(), false, "declare: declare_arena_from_strategy");
     }
+
 }

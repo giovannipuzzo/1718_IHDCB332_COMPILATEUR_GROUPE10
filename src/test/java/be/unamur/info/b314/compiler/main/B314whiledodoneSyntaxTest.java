@@ -23,11 +23,17 @@ public class B314whiledodoneSyntaxTest {
             LOG.info(String.format("Starting test: %s()...",
                     description.getMethodName()));
         }
+    ;
     };
 
     //
     // Serie whiledodone OK
     //
+    @Test
+    public void testwhiledodone_simple_while_and_ok() throws Exception{
+        CompilerTestHelper.launchCompilation("/syntax/whiledodone/ok/simple_while_and.b314", testFolder.newFile(), true, "whiledodone: simple_while_and");
+    }
+
     @Test
     public void testwhiledodone_simple_while_init_ok() throws Exception{
         CompilerTestHelper.launchCompilation("/syntax/whiledodone/ok/simple_while_init.b314", testFolder.newFile(), true, "whiledodone: simple_while_init");
@@ -36,11 +42,6 @@ public class B314whiledodoneSyntaxTest {
     @Test
     public void testwhiledodone_simple_while_true_ok() throws Exception{
         CompilerTestHelper.launchCompilation("/syntax/whiledodone/ok/simple_while_true.b314", testFolder.newFile(), true, "whiledodone: simple_while_true");
-    }
-
-    @Test
-    public void testwhiledodone_simple_while_and_ok() throws Exception{
-        CompilerTestHelper.launchCompilation("/syntax/whiledodone/ok/simple_while_and.b314", testFolder.newFile(), true, "whiledodone: simple_while_and");
     }
 
     //

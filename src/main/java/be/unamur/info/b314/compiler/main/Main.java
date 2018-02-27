@@ -1,31 +1,20 @@
 package be.unamur.info.b314.compiler.main;
 
-import static com.google.common.base.Preconditions.checkArgument;
+import Utilities.PCodePrinter;
+import be.unamur.info.b314.compiler.B314Lexer;
+import be.unamur.info.b314.compiler.B314Parser;
+import org.antlr.v4.runtime.ANTLRInputStream;
+import org.antlr.v4.runtime.CommonTokenStream;
+import org.antlr.v4.runtime.misc.ParseCancellationException;
+import org.antlr.v4.runtime.tree.ParseTree;
+import org.apache.commons.cli.*;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.io.*;
 import java.util.Arrays;
-import java.util.Collection;
-import java.util.LinkedList;
-import java.util.List;
 
-import org.antlr.v4.runtime.ANTLRInputStream;
-import org.antlr.v4.runtime.CommonTokenStream;
-import org.antlr.v4.runtime.Token;
-import org.antlr.v4.runtime.misc.ParseCancellationException;
-import org.apache.commons.cli.CommandLine;
-import org.apache.commons.cli.CommandLineParser;
-import org.apache.commons.cli.DefaultParser;
-import org.apache.commons.cli.HelpFormatter;
-import org.apache.commons.cli.Option;
-import org.apache.commons.cli.Options;
-import org.apache.commons.cli.ParseException;
-import org.apache.logging.log4j.core.util.Booleans;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import be.unamur.info.b314.compiler.B314Lexer;
-import be.unamur.info.b314.compiler.B314Parser;
-import org.antlr.v4.runtime.tree.ParseTree;
-import Utilities.PCodePrinter;
+import static com.google.common.base.Preconditions.checkArgument;
 
 /**
  *
