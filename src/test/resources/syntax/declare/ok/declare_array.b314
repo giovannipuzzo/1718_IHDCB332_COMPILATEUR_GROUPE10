@@ -1,0 +1,10 @@
+declare and retain
+table1 as integer[27 , 27];
+table2 as integer[2];
+table3 as boolean [4, 4];
+table4 as boolean [12];
+when your turn
+by default
+ do
+   skip
+done

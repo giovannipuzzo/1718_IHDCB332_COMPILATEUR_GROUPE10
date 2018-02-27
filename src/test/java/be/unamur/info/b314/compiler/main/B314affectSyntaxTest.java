@@ -49,7 +49,7 @@ public class B314affectSyntaxTest {
 
     @Test
     public void testaffect_affect_square_ok() throws Exception{
-        CompilerTestHelper.launchCompilation("/syntax/affect/ok/affect_square.b314", testFolder.newFile(), true, "affect: affect_square");
+        CompilerTestHelper.launchCompilation("/syntax/affect/ok/affect_arena.b314", testFolder.newFile(), true, "affect: affect_square");
     }
 
     @Test
@@ -64,5 +64,12 @@ public class B314affectSyntaxTest {
     public void testaffect_affect_square_negative_ko() throws Exception{
         CompilerTestHelper.launchCompilation("/syntax/affect/ko/affect_square_negative.b314", testFolder.newFile(), false, "affect: affect_square_negative");
     }
-
+    @Test
+    public void testaffect_affect_arena_from_strategy_ko() throws Exception{
+        CompilerTestHelper.launchCompilation("/syntax/affect/ko/affect_arena_from_strategy.b314", testFolder.newFile(), false, "affect: affect_arena_from_strategy");
+    }
+    @Test
+    public void testaffect_affect_array_negative_ko() throws Exception{
+        CompilerTestHelper.launchCompilation("/syntax/affect/ko/affect_array_negative.b314", testFolder.newFile(), false, "affect: affect_array_negative");
+    }
 }

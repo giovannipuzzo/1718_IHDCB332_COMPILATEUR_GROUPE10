@@ -1,0 +1,7 @@
+declare and retain
+arena as square [27 , 27];
+when your turn
+by default
+ do
+ skip
+done
