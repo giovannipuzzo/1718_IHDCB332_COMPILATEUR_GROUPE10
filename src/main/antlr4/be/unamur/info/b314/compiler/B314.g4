@@ -67,7 +67,7 @@ varDecl : ID AS type;
 exprD : (exprEnt
 | exprCase
 | exprG
-| ID (LBRACKET exprD (COMMA exprD)*)? RBRACKET
+| ID LPAREN( exprD (COMMA exprD)*)? RPAREN //Function or Variable, not array
 | LPAREN exprD RPAREN
 | exprBool )
 ((operation | operator) exprD)?
@@ -145,9 +145,9 @@ direction: NORTH #NameOfNorth
 | WEST #NameOfWest
 ;
 
-fctDecl : ID AS FUNCTION ((varDecl (COMMA varDecl)*)?) COLON (scalar | VOID )
+fctDecl : ID AS FUNCTION LPAREN (varDecl (COMMA varDecl)*)? RPAREN COLON (scalar | VOID )
 (DECLARE LOCAL (varDecl SEMICOLON)+) ?
-DO (instruction)+ DONE
+DO (instruction)+ RETURN (exprD | VOID) SEMICOLON DONE //TODO confirm that you  return void or just return
 ;
 
 impDecl : IMPORT fileDecl;

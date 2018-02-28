@@ -38,6 +38,15 @@ public class B314declareSyntaxTest {
         CompilerTestHelper.launchCompilation("/syntax/declare/ok/declare_all_types.b314", testFolder.newFile(), true, "declare: declare_all_types");
     }
 
+
+    @Test
+    public void testdeclare_declare_function_basic_ok() throws Exception{
+        CompilerTestHelper.launchCompilation("/syntax/declare/ok/declare_function_basic.b314", testFolder.newFile(), true, "declare: declare_function_basic");
+    }
+    @Test
+    public void testdeclare_declare_function_parameters_ok() throws Exception{
+        CompilerTestHelper.launchCompilation("/syntax/declare/ok/declare_function_parameters.b314", testFolder.newFile(), true, "declare: declare_function_parameters");
+    }
     //
     // Serie declare KO
     //

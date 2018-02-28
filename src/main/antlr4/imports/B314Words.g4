@@ -24,6 +24,7 @@ AND         : 'and';
 OR          : 'or';
 NOT         : 'not';
 DECLARE     : 'declare';
+RETURN      : 'return';
 RETAIN      : 'retain';
 LOCAL       : 'local';
 WHEN        : 'when';
