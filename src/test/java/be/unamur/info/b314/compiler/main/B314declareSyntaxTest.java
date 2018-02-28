@@ -23,7 +23,6 @@ public class B314declareSyntaxTest {
             LOG.info(String.format("Starting test: %s()...",
                     description.getMethodName()));
         }
-    ;
     };
 
     //
@@ -51,5 +50,21 @@ public class B314declareSyntaxTest {
     public void testdeclare_declare_arena_from_strategy_ko() throws Exception {
         CompilerTestHelper.launchCompilation("/syntax/declare/ko/declare_arena_from_strategy.b314", testFolder.newFile(), false, "declare: declare_arena_from_strategy");
     }
+
+    @Test
+    public void testdeclare_declare_surcharge_arena_ko() throws Exception {
+        CompilerTestHelper.launchCompilation("/syntax/declare/ko/declare_bad_surcharge_arena.b314", testFolder.newFile(), false, "declare: declare_bad_surcharge_arena");
+    }
+
+    @Test
+    public void testdeclare_declare_surcharge_global_ko() throws Exception {
+        CompilerTestHelper.launchCompilation("/syntax/declare/ko/declare_bad_surcharge_global.b314", testFolder.newFile(), false, "declare: declare_bad_surcharge_global");
+    }
+
+    @Test
+    public void testdeclare_declare_surcharge_local_ko() throws Exception {
+        CompilerTestHelper.launchCompilation("/syntax/declare/ko/declare_bad_surcharge_local.b314", testFolder.newFile(), false, "declare: declare_bad_surcharge_local");
+    }
+
 
 }

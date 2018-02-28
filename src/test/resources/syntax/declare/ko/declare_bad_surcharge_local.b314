@@ -1,0 +1,9 @@
+declare and retain
+when your turn
+by default
+   declare local
+    a as integer;
+    a as boolean;
+do
+    skip
+done
