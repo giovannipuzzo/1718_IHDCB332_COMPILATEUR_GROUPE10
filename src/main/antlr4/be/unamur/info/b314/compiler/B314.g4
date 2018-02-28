@@ -9,9 +9,10 @@ b314 : b314Strategy #Strategy
 ;
 
 // declare and retain arena as square[x, x];
-b314World : DECLARE AND RETAIN ARENA AS SQUARE LBRACKET POSITIVE COMMA POSITIVE RBRACKET SEMICOLON
-(varDecl SEMICOLON | fctDecl)*  BY DEFAULT DO worldInstruction+ DONE
+b314World : DECLARE AND RETAIN (varDecl SEMICOLON | fctDecl)* declareArena (varDecl SEMICOLON | fctDecl)*  BY DEFAULT DO worldInstruction+ DONE
 ;
+
+declareArena:  ARENA AS SQUARE LBRACKET POSITIVE COMMA POSITIVE RBRACKET SEMICOLON;
 
 worldInstruction: IF exprD THEN worldInstruction+ (ELSE instruction+)? DONE
     | WHILE exprD DO worldInstruction+ DONE
@@ -28,7 +29,7 @@ instruction : NOINSTR
 ;
 
 //set arena[x, y] to rock
-popWorld: SET ARENA LBRACKET POSITIVE COMMA POSITIVE RBRACKET TO content #NameOfPopWorld;
+popWorld: SET ARENA LBRACKET exprD COMMA exprD RBRACKET TO content #NameOfPopWorld;
 
 setVariable: SET exprG TO exprD #NameOfSet;
 
