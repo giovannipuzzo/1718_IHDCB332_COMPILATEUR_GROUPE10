@@ -1,0 +1,22 @@
+declare and retain
+    t as boolean;
+    fcomplex as function(boo as boolean ): boolean
+        do
+            set t to boo
+        return t;
+    done
+    fcomplex as function (boo1 as boolean  , int as integer ): void /* same function name */
+        do
+            skip
+            return void;
+        done
+    when your turn
+        by default
+            declare local
+                b as boolean;
+                c as integer;
+        do
+            set b to false
+            set c to 1
+            compute fcomplex(b, c)
+        done

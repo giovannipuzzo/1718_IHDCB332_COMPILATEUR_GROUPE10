@@ -1,0 +1,10 @@
+declare and retain
+    fcomplex as function(boo as boolean ): boolean
+        do
+            set t to boo /* no return */
+    done
+    when your turn
+        by default
+        do
+            skip
+        done

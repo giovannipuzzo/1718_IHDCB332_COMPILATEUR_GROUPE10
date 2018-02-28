@@ -1,0 +1,9 @@
+declare and retain
+
+    when your turn
+    declare local
+        arena as integer;
+    by default
+    do
+        skip
+    done

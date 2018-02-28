@@ -47,6 +47,10 @@ public class B314declareSyntaxTest {
     public void testdeclare_declare_function_parameters_ok() throws Exception{
         CompilerTestHelper.launchCompilation("/syntax/declare/ok/declare_function_parameters.b314", testFolder.newFile(), true, "declare: declare_function_parameters");
     }
+    @Test
+    public void testdeclare_declare_function_locale_ok() throws Exception{
+        CompilerTestHelper.launchCompilation("/syntax/declare/ok/declare_function_locale.b314", testFolder.newFile(), true, "declare: declare_function_locale");
+    }
     //
     // Serie declare KO
     //
@@ -75,5 +79,32 @@ public class B314declareSyntaxTest {
         CompilerTestHelper.launchCompilation("/syntax/declare/ko/declare_bad_surcharge_local.b314", testFolder.newFile(), false, "declare: declare_bad_surcharge_local");
     }
 
+    @Test
+    public void testdeclare_declare_bad_surcharge_arena_local_ko() throws Exception {
+        CompilerTestHelper.launchCompilation("/syntax/declare/ko/declare_bad_surcharge_arena_local.b314", testFolder.newFile(), false, "declare: declare_bad_surcharge_arena_local");
+    }
+    @Test
+    public void testdeclare_declare_bad_surcharge_function_ko() throws Exception {
+        CompilerTestHelper.launchCompilation("/syntax/declare/ko/declare_bad_surcharge_function.b314", testFolder.newFile(), false, "declare: declare_bad_surcharge_function");
+    }
+
+    @Test
+    public void testdeclare_declare_function_bad_local_ko() throws Exception {
+        CompilerTestHelper.launchCompilation("/syntax/declare/ko/declare_function_bad_local.b314", testFolder.newFile(), false, "declare: declare_function_bad_local");
+    }
+    @Test
+    public void testdeclare_declare_function_bad_name_ko() throws Exception {
+        CompilerTestHelper.launchCompilation("/syntax/declare/ko/declare_function_bad_name.b314", testFolder.newFile(), false, "declare: declare_function_bad_name");
+    } @Test
+    public void testdeclare_declare_function_bad_parameters_ko() throws Exception {
+        CompilerTestHelper.launchCompilation("/syntax/declare/ko/declare_function_bad_parameters.b314", testFolder.newFile(), false, "declare: declare_function_bad_parameters");
+    } @Test
+    public void testdeclare_declare_function_bad_parameters_2_ko() throws Exception {
+        CompilerTestHelper.launchCompilation("/syntax/declare/ko/declare_function_bad_parameters_2.b314", testFolder.newFile(), false, "declare: declare_function_bad_parameters_2");
+    }
+    @Test
+    public void testdeclare_declare_function_no_return_ko() throws Exception {
+        CompilerTestHelper.launchCompilation("/syntax/declare/ko/declare_function_no_return.b314", testFolder.newFile(), false, "declare: declare_function_no_return");
+    }
 
 }
