@@ -1,5 +1,5 @@
 declare and retain
-table as integer[];
+table as integer[]; /*missing size of array*/
 when your turn
 by default
  do

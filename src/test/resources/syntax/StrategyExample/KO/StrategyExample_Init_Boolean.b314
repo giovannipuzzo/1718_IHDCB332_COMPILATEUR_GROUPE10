@@ -2,7 +2,7 @@
 declare and retain
 /* Global variables */
     x as integer ;
-    b as boolean = true;
+    b as boolean = true; /*wrong init*/
 when your turn
 /* Conditions/instructions evaluated at each turn */
     when x > 5 and life < 2 do

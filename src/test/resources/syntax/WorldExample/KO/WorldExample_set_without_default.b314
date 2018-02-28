@@ -18,7 +18,7 @@ declare and retain
         set i to i + 1
        done
 
-        set i to 0
+        set i to 0  /*missing default clause*/
 
         while i < 18 do
         set arena[i, 0] to rock
@@ -36,7 +36,7 @@ declare and retain
         set j to j + 1
         done
 
-        by  do
+        by  do /*missing default clause*/
         set arena[1 ,1] to player
         set arena[12, 10] to ennemi
         set arena[8,12] to zombie

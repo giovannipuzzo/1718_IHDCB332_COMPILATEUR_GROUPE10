@@ -1,4 +1,4 @@
 declare and retain when your turn by default do
-    if 5 then skip
+    if 5 then skip /*single number is not allowed here*/
     else skip done
 done

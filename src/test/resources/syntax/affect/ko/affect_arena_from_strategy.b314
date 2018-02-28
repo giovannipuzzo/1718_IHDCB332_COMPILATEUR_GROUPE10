@@ -2,5 +2,5 @@ declare and retain
 when your turn
 by default
  do
-   set arena [10, 10] to stone
+   set arena [10, 10] to stone /*missing arena declaration*/
 done

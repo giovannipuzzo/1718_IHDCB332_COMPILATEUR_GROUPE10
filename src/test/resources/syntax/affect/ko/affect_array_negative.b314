@@ -3,5 +3,5 @@ declare and retain
     when your turn
     by default
      do
-       set table [-1, 10] to stone
+       set table [-1, 10] to stone /* negative access not allowed*/
     done
