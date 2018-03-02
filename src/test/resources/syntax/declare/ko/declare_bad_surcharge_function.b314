@@ -3,12 +3,12 @@ declare and retain
     fcomplex as function(boo as boolean ): boolean
         do
             set t to boo
-        return t;
+        return t
     done
     fcomplex as function (boo1 as boolean  , int as integer ): void /* same function name */
         do
             skip
-            return void;
+            return void
         done
     when your turn
         by default

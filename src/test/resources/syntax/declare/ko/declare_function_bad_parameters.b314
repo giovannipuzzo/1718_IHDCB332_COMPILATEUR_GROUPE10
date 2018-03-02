@@ -2,7 +2,7 @@ declare and retain
         fcomplex as function (boo1 as boolean  , boo1 as integer ): void /* twice the same parameter name */
         do
             skip
-            return void;
+            return void
         done
     when your turn
         by default

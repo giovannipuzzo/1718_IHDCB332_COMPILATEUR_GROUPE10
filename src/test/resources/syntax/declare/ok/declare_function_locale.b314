@@ -7,7 +7,7 @@ declare and retain
         do
             set happy to false
             set t to true
-        return t;
+        return t
     done
     when your turn
         by default
