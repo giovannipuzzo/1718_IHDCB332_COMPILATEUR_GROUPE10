@@ -5,11 +5,13 @@ import be.unamur.info.b314.compiler.B314Lexer;
 import be.unamur.info.b314.compiler.B314Parser;
 import org.antlr.v4.runtime.ANTLRInputStream;
 import org.antlr.v4.runtime.CommonTokenStream;
+import org.antlr.v4.runtime.atn.PredictionMode;
 import org.antlr.v4.runtime.misc.ParseCancellationException;
 import org.antlr.v4.runtime.tree.ParseTree;
 import org.apache.commons.cli.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import sun.rmi.runtime.Log;
 
 import java.io.*;
 import java.util.Arrays;
@@ -176,15 +178,17 @@ public class Main {
         printer.close();
     }
 
-    private boolean ChooseB314(B314Lexer b314Lexer){
-        Object[] st1 = b314Lexer.getAllTokens().toArray();
-        Boolean[] bool= new Boolean[]{false,false,false};
-        for (Object o : st1) {
-            if(o.toString().indexOf("when") > -1) bool[0] = true;
-            if(o.toString().indexOf("your") > -1) bool[1] = true;
-            if(o.toString().indexOf("turn") > -1) bool[2] = true;
+    /**
+    * Get all tokens from input
+    * */
+    private Object[] ChooseB314(B314Lexer b314Lexer){
+        try {
+            if(b314Lexer != null)  return b314Lexer.getAllTokens().toArray();
+            else  throw new Exception("Null object");
+        } catch (Exception e) {
+            e.printStackTrace();
+            return null;
         }
-        return Arrays.asList(bool).contains(true);
     }
 
 

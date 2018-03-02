@@ -1,3 +1,4 @@
+/* comments */
 declare and retain
         a as integer;
         a as boolean;

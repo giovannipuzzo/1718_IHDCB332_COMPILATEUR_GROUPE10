@@ -1,0 +1,6 @@
+/* Comments are between delimiters */
+declare and retain
+arena as square [ 27 , 27 ];
+by default do
+skip        /*if or while or set is mandatory*/
+done

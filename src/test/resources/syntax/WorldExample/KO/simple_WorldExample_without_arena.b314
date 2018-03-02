@@ -1,0 +1,14 @@
+/* Comments are between delimiters */
+declare and retain
+i as integer ;
+j as integer ;
+                /*arena is mandatory*/
+by default do
+    set i to 1
+    set j to 1
+while j < 17 do
+        set arena [ i , j ] to vines
+        set j to j + 1
+    done
+    set i to i + 1
+done

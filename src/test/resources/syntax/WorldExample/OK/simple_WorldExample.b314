@@ -1,0 +1,12 @@
+/* Comments are between delimiters */
+declare and retain
+i as integer ;
+j as integer ;
+arena as square [ 27 , 27 ];
+by default do
+while j < 17 do
+        set arena [ i , j ] to vines
+        set j to j + 1
+    done
+    set i to i + 1
+done

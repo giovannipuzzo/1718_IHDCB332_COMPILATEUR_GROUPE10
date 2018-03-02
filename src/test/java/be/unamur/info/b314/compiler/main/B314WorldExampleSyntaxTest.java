@@ -30,6 +30,11 @@ public class B314WorldExampleSyntaxTest {
     // Serie WorldExample OK
     //
     @Test
+    public void testWorldExample_simple_WorldExample_ok() throws Exception{
+        CompilerTestHelper.launchCompilation("/syntax/WorldExample/ok/simple_WorldExample.b314", testFolder.newFile(), true, "WorldExample: simple_WorldExample");
+    }
+
+    @Test
     public void testWorldExample_WorldExample_ok() throws Exception{
         CompilerTestHelper.launchCompilation("/syntax/WorldExample/ok/WorldExample.b314", testFolder.newFile(), true, "WorldExample: WorldExample");
     }
@@ -37,6 +42,16 @@ public class B314WorldExampleSyntaxTest {
     //
     // Serie WorldExample KO
     //
+    @Test
+    public void testWorldExample_simple_WorldExample_without_instructions_ko() throws Exception {
+        CompilerTestHelper.launchCompilation("/syntax/WorldExample/ko/simple_WorldExample_without_instructions.b314", testFolder.newFile(), false, "WorldExample: simple_WorldExample_without_instructions");
+    }
+
+    @Test
+    public void testWorldExample_simple_WorldExample_without_arena_ko() throws Exception {
+        CompilerTestHelper.launchCompilation("/syntax/WorldExample/ko/simple_WorldExample_without_arena.b314", testFolder.newFile(), false, "WorldExample: simple_WorldExample_without_arena");
+    }
+
     @Test
     public void testWorldExample_WorldExample_set_without_default_ko() throws Exception {
         CompilerTestHelper.launchCompilation("/syntax/WorldExample/ko/WorldExample_set_without_default.b314", testFolder.newFile(), false, "WorldExample: WorldExample_set_without_default");
