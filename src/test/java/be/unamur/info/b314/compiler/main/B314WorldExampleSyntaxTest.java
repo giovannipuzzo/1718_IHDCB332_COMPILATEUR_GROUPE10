@@ -40,6 +40,9 @@ public class B314WorldExampleSyntaxTest {
     @Test
     public void testWorldExample_WorldExample_set_without_default_ko() throws Exception {
         CompilerTestHelper.launchCompilation("/syntax/WorldExample/ko/WorldExample_set_without_default.b314", testFolder.newFile(), false, "WorldExample: WorldExample_set_without_default");
+    }@Test
+    public void testWorldExample_world_example_trash_after_final_done_ko() throws Exception {
+        CompilerTestHelper.launchCompilation("/syntax/WorldExample/ko/world_example_trash_after_final_done.b314", testFolder.newFile(), false, "WorldExample: world_example_trash_after_final_done");
     }
 
 }
