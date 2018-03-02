@@ -2,5 +2,5 @@ declare and retain
 arena as square [27 , 27];
 by default
  do
-   set arena [-1, 10] to stone  /*negative access not allowed in array*/
+   set arena [-1, 10] to rock  /*negative access not allowed in array*/
 done

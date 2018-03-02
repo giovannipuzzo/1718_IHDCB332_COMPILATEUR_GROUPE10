@@ -1,5 +1,8 @@
 package be.unamur.info.b314.compiler.main;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.IOException;
@@ -13,8 +16,9 @@ import static org.junit.Assert.assertThat;
  * @author Xavier Devroey - xavier.devroey@unamur.be
  */
 class CompilerTestHelper {
-    
-    
+
+    private static final Logger LOG = LoggerFactory.getLogger(CompilerTestHelper.class);
+
     /**
      * Launch compilation and check OK/KO output according to the given parameters.
      *
@@ -39,6 +43,7 @@ class CompilerTestHelper {
         } else {
             expected = String.format("KO%n");
         }
+        LOG.trace("Error string: "+ errContent.toString());
         assertThat(message, errContent.toString(), endsWith(expected)); // Check that the output ends with OK/KO
     }
 
