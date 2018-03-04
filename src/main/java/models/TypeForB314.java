@@ -6,21 +6,22 @@ import Exception.CompilationException;
 /**
  * represents type in B314 language
  */
-public class BType {
-    public static final BType VOID = new BType();
-
+public class TypeForB314 {
+    public static final TypeForB314 NOTHING = new TypeForB314();
     private Class type;
 
-    private BType() {
+    private TypeForB314() {
         this.type = Void.class;
     }
-    public BType(Class type) {
-        this.setType(type);
+    public TypeForB314(Class type) { this.setForB314(type); }
+
+    public Class getForB314 () {
+        return this.type;
     }
 
-    private void setType (Class type) {
+    private void setForB314 (Class type) {
         if (type == null)
-            throw new CompilationException("BType is null.");
+            throw new CompilationException("Type is null.");
         else if (TypeUtilities.getInstance().isCorrectType(type)
                 || type.equals(Void.class))
             this.type = type;
@@ -28,7 +29,5 @@ public class BType {
             throw new CompilationException("Wrong data type : "+type.getCanonicalName()+" is not a allowed type.");
     }
 
-    public Class getType () {
-        return this.type;
-    }
+
 }
