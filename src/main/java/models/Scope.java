@@ -1,7 +1,5 @@
 package models;
 
-import javafx.util.Pair;
-
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
@@ -13,7 +11,7 @@ import Exception.CompilationException;
 public class Scope {
     private final Map<String,Integer> symbolTable;
     private Map<String,Class> type;
-    private Map<String,ArrayList<Pair<Integer,Integer>>>  SizeOfArray;
+    private Map<String,ArrayList<Integer>>  SizeOfArray;
 
     public Scope(){
         this.symbolTable = new HashMap<>();
