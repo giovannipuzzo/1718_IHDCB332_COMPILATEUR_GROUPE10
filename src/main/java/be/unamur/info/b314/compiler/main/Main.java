@@ -3,6 +3,7 @@ package be.unamur.info.b314.compiler.main;
 import Utilities.PCodePrinter;
 import be.unamur.info.b314.compiler.B314Lexer;
 import be.unamur.info.b314.compiler.B314Parser;
+import models.Global;
 import org.antlr.v4.runtime.ANTLRInputStream;
 import org.antlr.v4.runtime.CommonTokenStream;
 import org.antlr.v4.runtime.misc.ParseCancellationException;
@@ -135,9 +136,10 @@ public class Main {
         LOG.debug("Initialisation: done");
     }
 
-    
     /**
      * Compiler Methods, this is where the MAGIC happens !!! \o/
+     * @throws IOException
+     * @throws ParseCancellationException
      */
     private void compile() throws IOException, ParseCancellationException {
        // Put your code here !
@@ -164,20 +166,38 @@ public class Main {
     }
 
     /**
-     * Print PCode from AST.
+     * Print PCode from AST and Tables of Symbole
+     * @param tree
+     * @throws FileNotFoundException
      */
     private void parseTree(ParseTree tree) throws FileNotFoundException {
         PCodePrinter printer = new PCodePrinter(outputFile);
-        PCodeVisitor visitor = new PCodeVisitor(printer);
-        tree.accept(visitor);
-//      visitor.visit(tree);
+        this.parseVisit(tree);
+        this.parsePCode(tree,printer);
         printer.flush();
         printer.close();
     }
 
     /**
-    * Get all tokens from input
-    * */
+     * Check Type
+     * @param Tree
+     */
+    private void parseVisit(ParseTree Tree){
+        Global scope = new Global();
+        TypeVisitor typeVisitor = new TypeVisitor(scope);
+        typeVisitor.visit(Tree);
+    }
+
+    private void parsePCode(ParseTree Tree, PCodePrinter print){
+        PCodeVisitor visitor = new PCodeVisitor(print);
+        visitor.visit(Tree);
+    }
+
+    /**
+     * Get all tokens from input
+     * @param b314Lexer
+     * @return
+     */
     private Object[] ChooseB314(B314Lexer b314Lexer){
         try {
             if(b314Lexer != null)  return b314Lexer.getAllTokens().toArray();

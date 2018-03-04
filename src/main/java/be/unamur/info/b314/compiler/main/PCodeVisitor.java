@@ -13,7 +13,6 @@ public class PCodeVisitor extends B314BaseVisitor<Object>{
 
     public PCodeVisitor(PCodePrinter printer)
     {
-
         this.printer = printer;
     }
 
