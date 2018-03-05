@@ -1,7 +1,7 @@
-package models;
+package be.unamur.info.b314.compiler.models;
 
-import Utilities.TypeUtilities;
-import Exception.CompilationException;
+import be.unamur.info.b314.compiler.exception.CompilationException;
+import be.unamur.info.b314.compiler.utilities.TypeUtilities;
 
 /**
  * represents type in B314 language

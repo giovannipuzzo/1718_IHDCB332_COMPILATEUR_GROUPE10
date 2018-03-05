@@ -1,4 +1,4 @@
-package Utilities;
+package be.unamur.info.b314.compiler.utilities;
 
 public class TypeUtilities {
     private static final TypeUtilities instance = new TypeUtilities();

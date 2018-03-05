@@ -1,6 +1,4 @@
-package Utilities;
-
-import java.util.Map;
+package be.unamur.info.b314.compiler.utilities;
 
 /**
  * prints a set of PCode instructions depending on the context

@@ -1,4 +1,4 @@
-package Utilities;
+package be.unamur.info.b314.compiler.utilities;
 
 import com.google.common.base.Preconditions;
 

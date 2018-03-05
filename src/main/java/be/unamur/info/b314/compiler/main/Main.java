@@ -1,9 +1,9 @@
 package be.unamur.info.b314.compiler.main;
 
-import Utilities.PCodePrinter;
+import be.unamur.info.b314.compiler.utilities.PCodePrinter;
 import be.unamur.info.b314.compiler.B314Lexer;
 import be.unamur.info.b314.compiler.B314Parser;
-import models.Global;
+import be.unamur.info.b314.compiler.models.Global;
 import org.antlr.v4.runtime.ANTLRInputStream;
 import org.antlr.v4.runtime.CommonTokenStream;
 import org.antlr.v4.runtime.misc.ParseCancellationException;
