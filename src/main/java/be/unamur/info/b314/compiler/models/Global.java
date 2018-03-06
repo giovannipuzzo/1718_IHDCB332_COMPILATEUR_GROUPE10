@@ -4,6 +4,7 @@ import be.unamur.info.b314.compiler.exception.CompilationException;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Objects;
 
 /**
  *
@@ -27,6 +28,47 @@ public class Global extends Scope{
         }else{
             scopes.put(name, new Scope());
         }
+    }
+
+    public String getGlobalCurrent() {
+        return current;
+    }
+
+    public void setCurrent(String current) {
+        this.current = current;
+    }
+
+    public Map<String, Scope> getScopes() {
+        return scopes;
+    }
+
+    public void setScopes(Map<String, Scope> scopes) {
+        this.scopes = scopes;
+    }
+
+    public Map<String, Class> getFuncs() {
+        return funcs;
+    }
+
+    public void setFuncs(Map<String, Class> funcs) {
+        this.funcs = funcs;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Global)) return false;
+        if (!super.equals(o)) return false;
+        Global global = (Global) o;
+        return Objects.equals(getCurrent(), global.getCurrent()) &&
+                Objects.equals(getScopes(), global.getScopes()) &&
+                Objects.equals(getFuncs(), global.getFuncs());
+    }
+
+    @Override
+    public int hashCode() {
+
+        return Objects.hash(super.hashCode(), getCurrent(), getScopes(), getFuncs());
     }
 
 }
