@@ -27,7 +27,7 @@ public class Scope {
         this.current = current;
     }
 
-    public void putVar(String varName) {
+    private void putVar(String varName) {
         if(this.symbolTable.containsKey(varName)) {
             throwAlreadyUsedException(varName);
         }
@@ -45,7 +45,7 @@ public class Scope {
         this.current = current;
     }
 
-    public Map<String, Integer> getSymbolTable() {
+    private Map<String, Integer> getSymbolTable() {
         return symbolTable;
     }
 
@@ -57,12 +57,28 @@ public class Scope {
         this.typeTable = typeTable;
     }
 
-    public Map<String, ArrayList<Integer>> getSizeOfArray() {
+    public ArrayList<Integer> getSizeOfArray(String varName) {
+        if(!typeTable.containsKey(varName)){
+            throw new CompilationException("Array "+varName+" has not been declared.");
+        }
+        if(!sizeOfArray.containsKey(varName)) {
+            throw new CompilationException("Array "+varName+ " doesn't have a size.");
+        }else{
+            return sizeOfArray.get(varName);
+        }
+    }
+
+    private Map<String, ArrayList<Integer>> getArraySizeTable() {
         return sizeOfArray;
     }
 
-    public void setSizeOfArray(Map<String, ArrayList<Integer>> sizeOfArray) {
-        this.sizeOfArray = sizeOfArray;
+    public void putArray(String varName, Class type, ArrayList<Integer> size) {
+        putType(varName, type);
+        if(size==null || size.size() > 2 || size.size() < 1){
+            throw new CompilationException("Array size dimension not 1 or 2.");
+        }else{
+            sizeOfArray.put(varName, size);
+        }
     }
 
     @Override
@@ -71,17 +87,18 @@ public class Scope {
         if (!(o instanceof Scope)) return false;
         Scope scope = (Scope) o;
         return getCurrent() == scope.getCurrent() &&
-                Objects.equals(getSymbolTable(), scope.getSymbolTable()) &&
-                Objects.equals(getTypeTable(), scope.getTypeTable()) &&
-                Objects.equals(getSizeOfArray(), scope.getSizeOfArray());
+                Objects.equals(this.getSymbolTable(), scope.getSymbolTable()) &&
+                Objects.equals(this.getTypeTable(), scope.getTypeTable()) &&
+                Objects.equals(this.getArraySizeTable(), scope.getArraySizeTable());
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(getCurrent(), getSymbolTable(), getTypeTable(), getSizeOfArray());
+        return Objects.hash(getCurrent(), getSymbolTable(), getTypeTable(), getArraySizeTable());
     }
 
     public void putType(String varName, Class type) {
+        putVar(varName);
         if(this.typeTable.containsKey(varName)){
             throwAlreadyUsedException(varName);
         }else{
