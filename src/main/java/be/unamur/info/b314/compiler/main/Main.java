@@ -143,30 +143,35 @@ public class Main {
      */
     private void compile() throws IOException, ParseCancellationException {
        // Put your code here !
+        this.parseTree(Parse(Lexer()));
+    }
+
+
+    private CommonTokenStream Lexer() throws IOException, ParseCancellationException {
+        // Get Lexer from input
+        LOG.debug("Parsing lexer");
         InputStream inputS = new FileInputStream (this.inputFile);
         ANTLRInputStream antInputS = new ANTLRInputStream (inputS);
-
         B314Lexer b314Lexer = new B314Lexer (antInputS);
         b314Lexer.addErrorListener(MyConsoleErrorListener.getInstance());
-
-        // Get abstract syntax tree
         LOG.debug("Parsing input");
         CommonTokenStream comTokenS = new CommonTokenStream (b314Lexer);
+        LOG.debug("Parsing lexer done");
+        return comTokenS;
+    }
 
+    private ParseTree Parse(CommonTokenStream comTokenS) {
+        // Get abstract syntax tree
+        LOG.debug("Parsing");
         B314Parser b314Parser = new B314Parser (comTokenS);
         b314Parser.addErrorListener(MyConsoleErrorListener.getInstance());
-
         ParseTree tree = b314Parser.b314();
-
         LOG.debug("Parsing input: done");
-        LOG.debug("Print tree as text");
-        LOG.debug(tree.toStringTree(b314Parser));
-
-        this.parseTree(tree);
+        return tree;
     }
 
     /**
-     * Print PCode from AST and Tables of Symbole
+     * AST and Tables of Symbole
      * @param tree
      * @throws FileNotFoundException
      */
@@ -188,6 +193,11 @@ public class Main {
         typeVisitor.visit(Tree);
     }
 
+    /**
+     * PCODE
+     * @param Tree
+     * @param print
+     */
     private void parsePCode(ParseTree Tree, PCodePrinter print){
         PCodeVisitor visitor = new PCodeVisitor(print);
         visitor.visit(Tree);
