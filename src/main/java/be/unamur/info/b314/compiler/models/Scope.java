@@ -12,19 +12,22 @@ import java.util.Map;
 public class Scope {
     private int current;
     private final Map<String,Integer> symbolTable;
-    private Map<String,Class> type;
+    private Map<String,Class> typeTable;
     private Map<String,ArrayList<Integer>>  sizeOfArray;
 
     public Scope(){
+        this(0);
+    }
+    public Scope(int current){
         this.symbolTable = new HashMap<>();
-        this.type = new HashMap<>();
+        this.typeTable = new HashMap<>();
         this.sizeOfArray = new HashMap<>();
-        current = 0;
+        this.current = current;
     }
 
     public void putVar(String varName) {
         if(this.symbolTable.containsKey(varName)) {
-            throw new CompilationException("Variable " + varName + " with the same name exist.");
+            throwAlreadyUsedException(varName);
         }
         else {
             this.symbolTable.put(varName, current);
@@ -32,4 +35,24 @@ public class Scope {
         }
     }
 
+    public void putType(String varName, Class type) {
+        if(this.typeTable.containsKey(varName)){
+            throwAlreadyUsedException(varName);
+        }else{
+            typeTable.put(varName, type);
+        }
+    }
+
+
+    public Class getType(String varName){
+        if(typeTable.containsKey(varName)){
+            return typeTable.get(varName);
+        }else{
+            throw new CompilationException("Variable "+varName +" is not declared!");
+        }
+    }
+
+    private void throwAlreadyUsedException(String varName){
+        throw new CompilationException("Variable " + varName + " with the same name exist.");
+    }
 }
