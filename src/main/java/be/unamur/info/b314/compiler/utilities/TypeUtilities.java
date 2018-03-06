@@ -7,6 +7,8 @@ import org.antlr.v4.runtime.tree.ParseTree;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.util.ArrayList;
+
 public class TypeUtilities {
     private static final TypeUtilities instance = new TypeUtilities();
 
@@ -21,22 +23,18 @@ public class TypeUtilities {
         return this.isBooleanType(value) || this.isIntegerType(value) || this.isSquareType(value);
     }
 
-    public Class determineScalarType(ParseTree tree){
-        LOG.trace("Type name: "+tree.getClass().getTypeName());
-        LOG.trace("Text: "+tree.getText());
-        if(tree.getClass() == B314Parser.IntContext.class){
-            return Integer.class;
-        }else{
-            if(tree.getClass()==B314Parser.BoolContext.class){
+    public Class determineScalarType(String text){
+        LOG.trace("Text: "+text);
+        switch (text){
+            case "integer":
+                return Integer.class;
+            case "boolean":
                 return Boolean.class;
-            }else{
-                if(tree.getClass()==B314Parser.NameOfSquareContext.class){
-                    return Square.class;
-                }
-                else {
-                    throw new CompilationException(tree.getText()+" is not a known type.");
-                }
-            }
+            case "square":
+                return Square.class;
+            default:
+                throw new CompilationException(text+" is not a known type.");
+
         }
     }
 
@@ -50,4 +48,21 @@ public class TypeUtilities {
         return type.equals(Square.class);
     }
 
+    public ArrayList<Integer> determineSize(ParseTree type) {
+        ArrayList<Integer> size = new ArrayList<>();
+        switch (type.getChildCount()){
+            case 4:
+                size.add(Integer.parseInt(type.getChild(2).getText()));
+                LOG.trace("Dimension: "+size.get(0));
+                break;
+            case 6:
+                size.add(Integer.parseInt(type.getChild(2).getText()));
+                size.add(Integer.parseInt(type.getChild(4).getText()));
+                LOG.trace("Dimensions: "+size.get(0)+", "+size.get(1));
+                break;
+            default:
+                throw new CompilationException("Table dimension not between 1 and 2.");
+        }
+        return size;
+    }
 }

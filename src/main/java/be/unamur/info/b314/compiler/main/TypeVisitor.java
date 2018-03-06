@@ -10,6 +10,7 @@ import org.antlr.v4.runtime.tree.ParseTree;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.util.ArrayList;
 import java.util.Objects;
 
 /**
@@ -33,19 +34,16 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
         if(type.getClass() == B314Parser.ScalarContext.class){
             LOG.trace("Type of scalar.");
             ParseTree scalar = type.getChild(0);
-            LOG.trace("Will now register scalar "+varName+" as "+scalar.getClass());
-            result = TypeUtilities.getInstance().determineScalarType(scalar);
+            result = TypeUtilities.getInstance().determineScalarType(scalar.getText());
             scope.putType(varName, result);
         }else{
             LOG.trace("Type of array");
             ParseTree arrayScalar = type.getChild(0);
-            LOG.trace(""+type.getChildCount());
+            ArrayList<Integer> size = TypeUtilities.getInstance().determineSize(type);
             ParseTree arrayType = arrayScalar.getChild(0);
-            LOG.trace(""+arrayScalar.getChildCount());
-            LOG.trace("Will now register array "+varName+" as "+arrayType.getClass());
-            result = TypeUtilities.getInstance().determineScalarType(arrayType);
+            result = TypeUtilities.getInstance().determineScalarType(arrayType.getText());
             //TODO size
-            scope.putArray(varName, result, null);
+            scope.putArray(varName, result, size);
         }
         //scope.putVar(ctx.ID().toString());
 
