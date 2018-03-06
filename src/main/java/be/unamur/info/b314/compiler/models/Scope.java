@@ -19,6 +19,7 @@ public class Scope {
     public Scope(){
         this(0);
     }
+
     public Scope(int current){
         this.symbolTable = new HashMap<>();
         this.typeTable = new HashMap<>();
@@ -48,12 +49,12 @@ public class Scope {
         return symbolTable;
     }
 
-    public Map<String, Class> getType() {
-        return type;
+    private Map<String, Class> getTypeTable() {
+        return typeTable;
     }
 
-    public void setType(Map<String, Class> type) {
-        this.type = type;
+    private void setTypeTable(Map<String, Class> typeTable) {
+        this.typeTable = typeTable;
     }
 
     public Map<String, ArrayList<Integer>> getSizeOfArray() {
@@ -71,13 +72,13 @@ public class Scope {
         Scope scope = (Scope) o;
         return getCurrent() == scope.getCurrent() &&
                 Objects.equals(getSymbolTable(), scope.getSymbolTable()) &&
-                Objects.equals(getType(), scope.getType()) &&
+                Objects.equals(getTypeTable(), scope.getTypeTable()) &&
                 Objects.equals(getSizeOfArray(), scope.getSizeOfArray());
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(getCurrent(), getSymbolTable(), getType(), getSizeOfArray());
+        return Objects.hash(getCurrent(), getSymbolTable(), getTypeTable(), getSizeOfArray());
     }
 
     public void putType(String varName, Class type) {
@@ -89,7 +90,7 @@ public class Scope {
     }
 
 
-    public Class getType(String varName){
+    public Class getTypeTable(String varName){
         if(typeTable.containsKey(varName)){
             return typeTable.get(varName);
         }else{
