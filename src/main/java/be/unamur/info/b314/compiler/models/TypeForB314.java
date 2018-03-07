@@ -3,6 +3,8 @@ package be.unamur.info.b314.compiler.models;
 import be.unamur.info.b314.compiler.exception.CompilationException;
 import be.unamur.info.b314.compiler.utilities.TypeUtilities;
 
+import java.lang.reflect.Type;
+
 /**
  * represents type in B314 language
  */
@@ -29,5 +31,19 @@ public class TypeForB314 {
             throw new CompilationException("Wrong data type : "+type.getCanonicalName()+" is not a allowed type.");
     }
 
+
+    @Override
+    public String toString(){
+        return "TYPE_"+type.getSimpleName();
+    }
+
+@Override
+    public boolean equals(Object t){
+        if(!(t instanceof TypeForB314)){
+            return false;
+        }
+        TypeForB314 type = (TypeForB314)t;
+        return type.getForB314() == this.getForB314();
+}
 
 }

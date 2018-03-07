@@ -10,7 +10,7 @@ MINUS       : '-';
 DIVISION    : '/';
 MULTI       : '*';
 MODULO      : '%';
-ASSIGN      : '=';
+EQUALS      : '=';
 GREATERTHAN : '>';
 LESSTHAN    : '<';
 LPAREN      : '(';

@@ -22,13 +22,37 @@ public class Global extends Scope{
         this.funcs = new HashMap<>();
     }
 
-    public void declareFunction(String name){
+    public void declareFunction(String name, Class type){
         if(scopes.containsKey(name)){
             throw new CompilationException("The function with name "+name+" already exists!");
         }else{
-            scopes.put(name, new Scope());
+            putFunct(name, type);
+            putScope(name, new Scope());
         }
     }
+
+    private void putFunct(String name, Class type) {
+        if(!funcs.containsKey(name)){
+            funcs.put(name, type);
+        }else{
+            throw new CompilationException("A function with name "+name+" has already been declared.");
+        }
+    }
+
+    private void putScope(String name, Scope scope) {
+        if(!scopes.containsKey(name)){
+            scopes.put(name, scope);
+        }else{
+            throw new CompilationException("A scope with name "+name+" has already been declared.");
+        }
+    }
+public Class getFuncType(String name){
+        if(funcs.containsKey(name)){
+            return funcs.get(name);
+        }else{
+            throw new CompilationException("Function "+name+" hasn't been declared.");
+        }
+}
 
     public String getGlobalCurrent() {
         return current;
@@ -38,19 +62,19 @@ public class Global extends Scope{
         this.current = current;
     }
 
-    public Map<String, Scope> getScopes() {
+    private Map<String, Scope> getScopesTable() {
         return scopes;
     }
 
-    public void setScopes(Map<String, Scope> scopes) {
+    public void setScopesTable(Map<String, Scope> scopes) {
         this.scopes = scopes;
     }
 
-    public Map<String, Class> getFuncs() {
+    private Map<String, Class> getFuncsTable() {
         return funcs;
     }
 
-    public void setFuncs(Map<String, Class> funcs) {
+    public void setFuncsTable(Map<String, Class> funcs) {
         this.funcs = funcs;
     }
 
@@ -61,14 +85,14 @@ public class Global extends Scope{
         if (!super.equals(o)) return false;
         Global global = (Global) o;
         return Objects.equals(getCurrent(), global.getCurrent()) &&
-                Objects.equals(getScopes(), global.getScopes()) &&
-                Objects.equals(getFuncs(), global.getFuncs());
+                Objects.equals(getScopesTable(), global.getScopesTable()) &&
+                Objects.equals(getFuncsTable(), global.getFuncsTable());
     }
 
     @Override
     public int hashCode() {
 
-        return Objects.hash(super.hashCode(), getCurrent(), getScopes(), getFuncs());
+        return Objects.hash(super.hashCode(), getCurrent(), getScopesTable(), getFuncsTable());
     }
 
 }

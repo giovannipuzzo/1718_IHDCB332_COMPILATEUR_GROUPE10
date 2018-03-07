@@ -122,4 +122,12 @@ public class Scope {
     private void throwAlreadyUsedException(String varName){
         throw new CompilationException("Variable " + varName + " with the same name exist.");
     }
+
+    public Class getType(String s) {
+        if(typeTable.containsKey(s)){
+            return typeTable.get(s);
+        }else{
+            throw new CompilationException("Undefined variable: "+s);
+        }
+    }
 }

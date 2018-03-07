@@ -92,7 +92,7 @@ operator: AND #NameOfAnd
 | OR #NameOfOr
 | LESSTHAN  #NameOfLessthan
 | GREATERTHAN #NameOfgreaterthan
-| ASSIGN #NameOfAssign
+| EQUALS #NameOfEquals
 ;
 
 exprBool : TRUE #NameOfTrue

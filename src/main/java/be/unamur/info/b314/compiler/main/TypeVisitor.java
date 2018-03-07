@@ -1,6 +1,7 @@
 package be.unamur.info.b314.compiler.main;
 
 import be.unamur.info.b314.compiler.exception.CompilationException;
+import be.unamur.info.b314.compiler.models.Square;
 import be.unamur.info.b314.compiler.utilities.PrinterUtilities;
 import be.unamur.info.b314.compiler.B314BaseVisitor;
 import be.unamur.info.b314.compiler.B314Parser;
@@ -28,7 +29,28 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
         PrinterUtilities.getInstance().initialize();
     }
 
-    /*@Override
+
+    @Override
+    public TypeForB314 visitNameOfTrue(B314Parser.NameOfTrueContext ctx) {
+        return new TypeForB314(Boolean.class);
+    }
+
+    @Override
+    public TypeForB314 visitNameOfFalse(B314Parser.NameOfFalseContext ctx) {
+        return new TypeForB314(Boolean.class);
+    }
+
+    @Override
+    public TypeForB314 visitNameOfEnnemiIsDirection(B314Parser.NameOfEnnemiIsDirectionContext ctx) {
+        return new TypeForB314(Boolean.class);
+    }
+
+    @Override
+    public TypeForB314 visitNameOfGraalIsDirection(B314Parser.NameOfGraalIsDirectionContext ctx) {
+        return new TypeForB314(Boolean.class);
+    }
+
+    @Override
     public TypeForB314 visitNameOfSet(B314Parser.NameOfSetContext ctx) {
         TypeForB314 exprG = this.visit(ctx.exprG());
         TypeForB314 exprD = this.visit(ctx.exprD());
@@ -41,12 +63,65 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
             throw new CompilationException("Incompatible types: "+exprD.getForB314().getTypeName()+" and "+exprG.getForB314().getTypeName());
         }
     }
-*/
+
+    @Override
+    public TypeForB314 visitExprD(B314Parser.ExprDContext ctx) {
+        //Simple exprD
+        TypeForB314 type;
+            //Not a function
+            if (ctx.ID() == null) {
+                if(ctx.LPAREN()==null) {
+                    LOG.trace("Will now visit " + ctx.getChild(0).getText());
+                    type = this.visit(ctx.getChild(0));
+                }else{
+                    LOG.trace("Will now visit " + ctx.getChild(1).getText());
+                    type = this.visit(ctx.getChild(1));
+                }
+            } else {
+                //Function
+                LOG.trace("Function " + ctx.ID().toString() + " here.");
+                type = new TypeForB314(scope.getFuncType(ctx.ID().toString()));
+            }
+        if(ctx.operation()==null && ctx.operator()==null) {
+                LOG.trace("No operator. We have done here.");
+                return type;
+        }else{
+                TypeForB314 type2;
+                if(ctx.operation() != null){
+                    LOG.trace("Found an operation here.");
+                    type2 = this.visit(ctx.exprD(0));
+                    if(type2.getForB314() == type.getForB314() && type.getForB314()==Integer.class){
+                        return new TypeForB314(Integer.class);
+                    }else{
+                        throw new CompilationException("Operation can only match two integer. Got "+type.toString()+" and " +type2.toString());
+                    }
+                }else{
+                    LOG.trace("Found an operator here");
+                    type2 = this.visit(ctx.exprD(0));
+                    if(type2.equals(type)){
+                        return new TypeForB314(Boolean.class);
+                    }else{
+                        throw new CompilationException("Operator must compare the same type. Got "+type+" and "+type2);
+                    }
+                }
+        }
+    }
+private TypeForB314 checkType(TypeForB314 type){
+    if(type.getForB314()==Integer.class || type.getForB314()==Boolean.class){
+        return type;
+    }else{
+        throw new CompilationException("Incompatible type for comparison: "+type.getForB314());
+    }
+}
 
     @Override
     public TypeForB314 visitNameOfNotExprD(B314Parser.NameOfNotExprDContext ctx) {
         LOG.trace("Visiting "+ctx.getChild(1).getText());
-        return super.visitNameOfNotExprD(ctx);
+        if(visit(ctx.exprD()).getForB314()==Boolean.class){
+            return new TypeForB314(Boolean.class);
+        }else{
+            throw new CompilationException("Boolean type only for not expression");
+        }
     }
 
     @Override
@@ -56,6 +131,21 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
         Class varType = this.scope.getTypeTable(varName);
         LOG.trace(varName+" found as "+varType.getTypeName());
         return new TypeForB314(varType);
+    }
+
+    @Override
+    public TypeForB314 visitBool(B314Parser.BoolContext ctx) {
+        return new TypeForB314(Boolean.class);
+    }
+
+    @Override
+    public TypeForB314 visitInt(B314Parser.IntContext ctx) {
+        return new TypeForB314(Integer.class);
+    }
+
+    @Override
+    public TypeForB314 visitNameOfSquare(B314Parser.NameOfSquareContext ctx) {
+        return new TypeForB314(Square.class);
     }
 
     @Override
@@ -79,6 +169,92 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
 
         return TypeForB314.NOTHING;
     }
+
+    @Override
+    public TypeForB314 visitNameOfContent(B314Parser.NameOfContentContext ctx) {
+        return new TypeForB314(Square.class);
+    }
+
+    @Override
+    public TypeForB314 visitNameOfExprCase(B314Parser.NameOfExprCaseContext ctx) {
+        TypeForB314 i = visit(ctx.exprD(0));
+        TypeForB314 j = visit(ctx.exprD(1));
+        if(i.getForB314()== Integer.class && j.getForB314()==Integer.class) {
+            return new TypeForB314(Square.class);
+        }else{
+            throw new CompilationException("The indexes of an array have to be integer. Got "+i.getForB314().getName() + " and "+j.getForB314().getName());
+        }
+    }
+
+    @Override
+    public TypeForB314 visitNum(B314Parser.NumContext ctx) {
+        if(ctx.MINUS()==null) {
+            LOG.trace("Found integer : " + ctx.POSITIVE());
+        }else{
+            LOG.trace("Found integer : " +ctx.MINUS()+ ctx.POSITIVE());
+
+        }
+        return new TypeForB314(Integer.class);
+    }
+
+    @Override
+    public TypeForB314 visitNameOfLatitude(B314Parser.NameOfLatitudeContext ctx) {
+        LOG.trace("Found latitude.");
+        return new TypeForB314(Integer.class);
+    }
+
+    @Override
+    public TypeForB314 visitNameOfLongitude(B314Parser.NameOfLongitudeContext ctx) {
+        LOG.trace("Found longitude.");
+        return new TypeForB314(Integer.class);
+    }
+
+    @Override
+    public TypeForB314 visitNameOfGridSize(B314Parser.NameOfGridSizeContext ctx) {
+        LOG.trace("Found grid size.");
+        return new TypeForB314(Integer.class);
+    }
+
+    @Override
+    public TypeForB314 visitNameOfAmmoOrUsableCount(B314Parser.NameOfAmmoOrUsableCountContext ctx) {
+        LOG.trace("Found item count.");
+        return new TypeForB314(Integer.class);
+    }
+
+    @Override
+    public TypeForB314 visitNameOfLife(B314Parser.NameOfLifeContext ctx) {
+        LOG.trace("Found life.");
+        return new TypeForB314(Integer.class);
+    }
+
+    @Override
+    public TypeForB314 visitNameOfID(B314Parser.NameOfIDContext ctx) {
+        LOG.trace("Found usage of "+ctx.ID()+" -> will now search it's type.");
+        return new TypeForB314(scope.getType(ctx.ID().toString()));
+    }
+
+    @Override
+    public TypeForB314 visitFctDecl(B314Parser.FctDeclContext ctx) {
+        TypeForB314 type;
+        if(ctx.scalar()==null){
+            if(ctx.VOID()==null){
+                throw new CompilationException("No return type for function");
+            }else{
+                LOG.trace("This function returns nothing");
+                type= TypeForB314.NOTHING;
+            }
+        }else{
+            LOG.trace("DBG"+ctx.scalar().toString());
+            LOG.trace("DBG2"+ctx.scalar().primitive().toString());
+            type= visit(ctx.scalar().primitive());
+        }
+        LOG.trace("Will now declare function "+ctx.ID() +" as "+type);
+        scope.declareFunction(ctx.ID().toString(), type.getForB314());
+        //TODO verify if return type or nothing here
+        return type;
+    }
+
+
 
     public Global getScope() {
         return scope;
