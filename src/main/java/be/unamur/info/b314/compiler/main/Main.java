@@ -168,6 +168,8 @@ public class Main {
         b314Parser.addErrorListener(MyConsoleErrorListener.getInstance());
         ParseTree tree = b314Parser.b314();
         LOG.debug("Parsing input: done");
+        LOG.trace ("Print tree as text");
+        LOG.trace(tree.toStringTree(b314Parser));
         return tree;
     }
 

@@ -12,6 +12,7 @@ import org.antlr.v4.runtime.tree.ParseTree;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.lang.reflect.Type;
 import java.util.ArrayList;
 import java.util.Objects;
 
@@ -63,55 +64,66 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
         }
     }
 
+
     @Override
     public TypeForB314 visitExprD(B314Parser.ExprDContext ctx) {
-        //Simple exprD
-        TypeForB314 type;
-            //Not a function
-            if(ctx.exprD(0)==null){
-                LOG.trace("Not yet exprD");
-            }else{
-                LOG.trace("exprD: "+ctx.exprD(0).getText());
-            }
-            if (ctx.ID() == null) {
-                if(ctx.LPAREN()==null) {
-                    LOG.trace("Will now visit "+ ctx.getChild(0).getText());
-                    type = this.visit(ctx.getChild(0));
-                }else{
-                    LOG.trace("Will now visit inside of parentheses " + ctx.exprD(0).getText());
-                    type = this.visit(ctx.exprD(0));
-                }
-            } else {
-                //Function
-                LOG.trace("Function " + ctx.ID().toString() + " here.");
-                type = new TypeForB314(scope.getFuncType(ctx.ID().toString()));
-            }
-        if(ctx.operation()==null && ctx.operator()==null) {
-                LOG.trace("No operator/operation. We have done here. Returning "+type);
-                return type;
-        }else{
-                TypeForB314 type2;
-                if(ctx.operation() != null){
-                    LOG.trace("Found an operation here ("+ctx.operation().getText()+")");
-                    LOG.trace("Compare with "+ctx.exprD(0).getText());
-                    type2 = this.visit(ctx.exprD(0));
-                    if(type2.getForB314() == type.getForB314() && type.getForB314()==Integer.class){
-                        return new TypeForB314(Integer.class);
-                    }else{
-                        throw new CompilationException("Operation can only match two integer. Got "+type.toString()+" and " +type2.toString());
-                    }
-                }else{
-                    LOG.trace("DBG: "+ctx.exprD());
-                    LOG.trace("Found an operator here ("+ctx.operator().getText()+")");
-                    type2 = this.visit(ctx.exprD(0));
-                    LOG.trace("Compare with "+ctx.exprD(0).getText());
-                    if(type2.equals(type)){
-                        return new TypeForB314(Boolean.class);
-                    }else{
-                        throw new CompilationException("Operator must compare the same type. Got "+type+" and "+type2);
-                    }
-                }
+
+        //CASE FUNCTION
+        if(ctx.ID() != null && ctx.LPAREN() != null && ctx.RPAREN() != null){
+            LOG.trace("Assumed function: "+ctx.ID());
+            return new TypeForB314(scope.getFuncType(ctx.ID().getText()));
         }
+
+        //CASE PARENTHESES
+        if(ctx.LPAREN() != null && ctx.RPAREN()!= null && ctx.ID() == null){
+            LOG.trace("Descending into parentheses: "+ ctx.exprD(0).getText());
+            return visit(ctx.exprD(0));
+        }
+
+        //OPERATION
+        if(ctx.operation() != null){
+           TypeForB314 operType = visit(ctx.operation());
+           LOG.trace("Operation: "+ctx.operation().getText());
+           TypeForB314 operand = visit(ctx.exprD(0));
+            LOG.trace("Assumed types "+operand+" for "+ctx.exprD(0).getText()+" and "+ operType+" for operator "+ctx.operation().getText());
+           if(operType.equals(operand)){
+               return operType;
+           }else{
+               throw new CompilationException("Incompatible types! "+operand.toString() +" and "+operType.toString()+" for operation "+ctx.operation().toString());
+           }
+        }
+
+        //OPERATOR
+        if(ctx.operator()!=null){
+            TypeForB314 operType = visit(ctx.operator());
+            LOG.trace("Operator: "+ctx.operator().getText());
+            TypeForB314 operand = visit(ctx.exprD(0));
+            LOG.trace("Assumed types "+operand +" for "+ctx.exprD(0).getText()+" and "+operType+" for operator "+ctx.operator().getText());
+            if(operType.equals(operand)){
+                return operType;
+            }else{
+                throw new CompilationException("Incompatible types! "+operand.toString() +" and "+operType.toString()+" for operator "+ctx.operator().getText());
+            }
+        }
+
+        if(ctx.exprEnt()!=null){
+            return visit(ctx.exprEnt());
+        }
+
+        if(ctx.exprCase()!= null){
+            return visit(ctx.exprCase());
+        }
+
+        if(ctx.exprBool() != null){
+            return visit(ctx.exprBool());
+        }
+
+        if(ctx.exprG()!= null){
+            return visit(ctx.exprG());
+        }
+
+        throw new CompilationException("No compatible type for exprD.");
+
     }
 private TypeForB314 checkType(TypeForB314 type){
     if(type.getForB314()==Integer.class || type.getForB314()==Boolean.class){
@@ -192,6 +204,8 @@ private TypeForB314 checkType(TypeForB314 type){
             throw new CompilationException("The indexes of an array have to be integer. Got "+i.getForB314().getName() + " and "+j.getForB314().getName());
         }
     }
+
+
 
     @Override
     public TypeForB314 visitNum(B314Parser.NumContext ctx) {
@@ -282,4 +296,58 @@ private TypeForB314 checkType(TypeForB314 type){
         return Objects.hash(getScope());
     }
 
+    @Override
+    public TypeForB314 visitNameOfPlus(B314Parser.NameOfPlusContext ctx) {
+        return new TypeForB314(Integer.class);
+    }
+
+    @Override
+    public TypeForB314 visitNameOfMinus(B314Parser.NameOfMinusContext ctx) {
+        return new TypeForB314(Integer.class);
+    }
+
+    @Override
+    public TypeForB314 visitNameOfMulti(B314Parser.NameOfMultiContext ctx) {
+        return new TypeForB314(Integer.class);
+    }
+
+    @Override
+    public TypeForB314 visitNameOfDivion(B314Parser.NameOfDivionContext ctx) {
+        return new TypeForB314(Integer.class);
+    }
+
+    @Override
+    public TypeForB314 visitNameOfModulo(B314Parser.NameOfModuloContext ctx) {
+        return new TypeForB314(Integer.class);
+    }
+
+    @Override
+    public TypeForB314 visitNameOfAnd(B314Parser.NameOfAndContext ctx) {
+        LOG.trace("visit AND "+ctx.parent.getParent().getChildCount());
+        return new TypeForB314(Boolean.class);
+    }
+
+    @Override
+    public TypeForB314 visitNameOfOr(B314Parser.NameOfOrContext ctx) {
+        LOG.trace("visit OR "+ctx.parent.getParent().getChildCount());
+        return new TypeForB314(Boolean.class);
+    }
+
+    @Override
+    public TypeForB314 visitNameOfLessthan(B314Parser.NameOfLessthanContext ctx) {
+        LOG.trace("visit LESSTHAN "+ctx.parent.getParent().getChildCount());
+        return new TypeForB314(Integer.class);
+    }
+
+    @Override
+    public TypeForB314 visitNameOfgreaterthan(B314Parser.NameOfgreaterthanContext ctx) {
+        LOG.trace("visit GREATERTHAN "+ctx.parent.getParent().getChildCount());
+        return new TypeForB314(Integer.class);
+    }
+
+    @Override
+    public TypeForB314 visitNameOfEquals(B314Parser.NameOfEqualsContext ctx) {
+        LOG.trace("visit EQUALS "+ctx.parent.getParent().getChildCount());
+        return new TypeForB314(Integer.class);
+    }
 }
