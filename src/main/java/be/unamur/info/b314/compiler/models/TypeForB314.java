@@ -8,7 +8,7 @@ import java.lang.reflect.Type;
 /**
  * represents type in B314 language
  */
-public class TypeForB314 {
+public class TypeForB314 extends Pushable{
     public static final TypeForB314 NOTHING = new TypeForB314();
     private Class type;
 
@@ -46,4 +46,13 @@ public class TypeForB314 {
         return type.getForB314() == this.getForB314();
 }
 
+    public boolean isInteger() {
+        return type == Integer.class;
+    }
+    public boolean isBoolean(){
+        return type == Boolean.class;
+    }
+    public boolean isSquare(){
+        return type == Square.class;
+    }
 }

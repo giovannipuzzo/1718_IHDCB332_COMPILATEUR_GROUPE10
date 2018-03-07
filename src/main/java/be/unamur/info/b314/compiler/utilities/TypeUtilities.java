@@ -2,7 +2,9 @@ package be.unamur.info.b314.compiler.utilities;
 
 import be.unamur.info.b314.compiler.B314Parser;
 import be.unamur.info.b314.compiler.exception.CompilationException;
+import be.unamur.info.b314.compiler.models.Pushable;
 import be.unamur.info.b314.compiler.models.Square;
+import be.unamur.info.b314.compiler.models.TypeForB314;
 import org.antlr.v4.runtime.tree.ParseTree;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -14,7 +16,6 @@ public class TypeUtilities {
 
     private static final Logger LOG = LoggerFactory.getLogger(TypeUtilities.class);
     private TypeUtilities() {}
-
     public static TypeUtilities getInstance () {
         return instance;
     }
@@ -63,5 +64,75 @@ public class TypeUtilities {
                 throw new CompilationException("Table dimension not between 1 and 2.");
         }
         return size;
+    }
+
+    private static String[] operators ={"%", "/", "*", "-", "+", ">", "<", "=", "or", "and", "not"};//List of operators in order
+
+    public static void decompose(ArrayList<Pushable> stack) {
+        for (String s : operators) {
+
+            int index = 0;
+            LOG.trace("Stack before: "+stack);
+        LOG.trace("Now checking "+s);
+        while( index < stack.size()){
+            if(stack.get(index).toString().equals(s)){
+
+                switch (s){
+                    case "%":
+                    case "/":
+                    case "*":
+                    case "-":
+                    case "+":
+                        stack.remove(index);
+                        if(!(stack.get(index).equals(stack.get(index - 1)) && ((TypeForB314)stack.get(index)).isInteger())){
+                            throw new CompilationException("Operator "+s+" used for incompatible types: "+stack.get(index).toString()+" and "+
+                            stack.get(index-1).toString());
+                        }
+                        stack.remove(index);
+                        break;
+                    case ">":
+                    case "<":
+                        stack.remove(index);
+                        if(!(stack.get(index).equals(stack.get(index - 1)) && ((TypeForB314)stack.get(index)).isInteger())){
+                            throw new CompilationException("Operator "+s+" used for incompatible types: "+stack.get(index).toString()+" and "+
+                                    stack.get(index-1).toString());
+                        }
+                        stack.set(index -1, new TypeForB314(Boolean.class));
+                        stack.remove(index);
+                        break;
+                    case "=":
+                        stack.remove(index);
+                        if(!(stack.get(index).equals(stack.get(index - 1)))){
+                            throw new CompilationException("Operator "+s+" used for incompatible types: "+stack.get(index).toString()+" and "+
+                                    stack.get(index-1).toString());
+                        }
+                        stack.set(index -1, new TypeForB314(Boolean.class));
+                        stack.remove(index);
+                        break;
+                    case "or":
+                    case "and":
+                        stack.remove(index);
+                        if(!(stack.get(index).equals(stack.get(index - 1)) && ((TypeForB314)stack.get(index)).isBoolean())){
+                            throw new CompilationException("Operator "+s+" used for incompatible types: "+stack.get(index).toString()+" and "+
+                                    stack.get(index-1).toString());
+                        }
+                        stack.set(index -1, new TypeForB314(Boolean.class));
+                        stack.remove(index);
+                        break;
+                    case "not":
+                        stack.remove(index);
+                        if(!((TypeForB314)stack.get(index)).isBoolean()){
+                            throw new CompilationException("Operator "+s+" used for incompatible type: "+stack.get(index).toString());
+                        }
+                        break;
+
+                }
+            }
+            index++;
+
+
+        }
+            LOG.trace("Stack after: "+stack);
+        }
     }
 }

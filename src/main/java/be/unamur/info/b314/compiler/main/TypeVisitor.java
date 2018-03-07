@@ -1,7 +1,9 @@
 package be.unamur.info.b314.compiler.main;
 
 import be.unamur.info.b314.compiler.exception.CompilationException;
+import be.unamur.info.b314.compiler.models.Pushable;
 import be.unamur.info.b314.compiler.models.Square;
+import be.unamur.info.b314.compiler.utilities.Operator;
 import be.unamur.info.b314.compiler.utilities.PrinterUtilities;
 import be.unamur.info.b314.compiler.B314BaseVisitor;
 import be.unamur.info.b314.compiler.B314Parser;
@@ -12,7 +14,6 @@ import org.antlr.v4.runtime.tree.ParseTree;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.lang.reflect.Type;
 import java.util.ArrayList;
 import java.util.Objects;
 
@@ -20,11 +21,13 @@ import java.util.Objects;
  * TypeVisitor working with Type For B314.
  */
 public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
-
+    private TypeForB314 resolved;
+    private ArrayList<Pushable> stack;
     private Global scope;
     private static final Logger LOG = LoggerFactory.getLogger(Main.class);
 
-    public TypeVisitor(Global scope){
+    TypeVisitor(Global scope){
+        this.stack = null;
         this.scope = scope;
         PrinterUtilities.getInstance().initialize();
     }
@@ -54,6 +57,7 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
     public TypeForB314 visitNameOfSet(B314Parser.NameOfSetContext ctx) {
         TypeForB314 exprG = this.visit(ctx.exprG());
         TypeForB314 exprD = this.visit(ctx.exprD());
+        LOG.trace("End of visit.");
         if(exprG.getForB314() == exprD.getForB314()){
             LOG.trace("Type "+exprD.getForB314().getTypeName()+" is equal to "+exprG.getForB314().getTypeName());
             return  TypeForB314.NOTHING;
@@ -68,70 +72,78 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
     @Override
     public TypeForB314 visitExprD(B314Parser.ExprDContext ctx) {
 
+        if(this.stack == null){
+            stack = new ArrayList<>();
+        }
+        //FIRST WE CHECK THE SIMPLE TYPES
+
+        TypeForB314 t=null;
+        if(ctx.exprEnt()!=null){
+             t = visit(ctx.exprEnt());
+        }
+
+        if(ctx.exprCase()!= null){
+             t =  visit(ctx.exprCase());
+        }
+
+        if(ctx.exprBool() != null){
+             t =  visit(ctx.exprBool());
+        }
+
+        if(ctx.exprG()!= null){
+             t =  visit(ctx.exprG());
+        }
         //CASE FUNCTION
         if(ctx.ID() != null && ctx.LPAREN() != null && ctx.RPAREN() != null){
             LOG.trace("Assumed function: "+ctx.ID());
-            return new TypeForB314(scope.getFuncType(ctx.ID().getText()));
+             t =  new TypeForB314(scope.getFuncType(ctx.ID().getText()));
         }
 
         //CASE PARENTHESES
         if(ctx.LPAREN() != null && ctx.RPAREN()!= null && ctx.ID() == null){
             LOG.trace("Descending into parentheses: "+ ctx.exprD(0).getText());
-            return visit(ctx.exprD(0));
+            t =  visit(ctx.exprD(0));
         }
 
-        //OPERATION
-        if(ctx.operation() != null){
-           TypeForB314 operType = visit(ctx.operation());
-           LOG.trace("Operation: "+ctx.operation().getText());
-           TypeForB314 operand = visit(ctx.exprD(0));
-            LOG.trace("Assumed types "+operand+" for "+ctx.exprD(0).getText()+" and "+ operType+" for operator "+ctx.operation().getText());
-           if(operType.equals(operand)){
-               return operType;
-           }else{
-               throw new CompilationException("Incompatible types! "+operand.toString() +" and "+operType.toString()+" for operation "+ctx.operation().toString());
-           }
+        stack.add(t);
+        LOG.trace("Put in stack.");
+
+        if(ctx.operation()!= null){
+            stack.add(new Operator(ctx.operation().getText()));
+            visit(ctx.exprD(0));
         }
 
-        //OPERATOR
-        if(ctx.operator()!=null){
-            TypeForB314 operType = visit(ctx.operator());
-            LOG.trace("Operator: "+ctx.operator().getText());
-            TypeForB314 operand = visit(ctx.exprD(0));
-            LOG.trace("Assumed types "+operand +" for "+ctx.exprD(0).getText()+" and "+operType+" for operator "+ctx.operator().getText());
-            if(operType.equals(operand)){
-                return operType;
+
+        if(ctx.operator()!= null){
+            stack.add(new Operator(ctx.operator().getText()));
+            visit(ctx.exprD(0));
+        }
+
+
+        if(ctx.operator()==null && ctx.operation() == null){
+            LOG.trace("Last type: "+t);
+            TypeUtilities.decompose(stack);
+            if(stack.size()==1){
+                 resolved =(TypeForB314) stack.get(0);
+                stack.clear();
+                LOG.trace("END OF LINE");
+                LOG.trace("RESOLVED: "+resolved);
+                return resolved;
             }else{
-                throw new CompilationException("Incompatible types! "+operand.toString() +" and "+operType.toString()+" for operator "+ctx.operator().getText());
+                throw new CompilationException("Stack corruption during parsing.");
             }
         }
 
-        if(ctx.exprEnt()!=null){
-            return visit(ctx.exprEnt());
+        if(t==null) {
+            throw new CompilationException("No compatible type for exprD.");
+        }else{
+            LOG.trace("Returning kekz "+resolved);
+            //return t;
+            return resolved;
         }
 
-        if(ctx.exprCase()!= null){
-            return visit(ctx.exprCase());
-        }
-
-        if(ctx.exprBool() != null){
-            return visit(ctx.exprBool());
-        }
-
-        if(ctx.exprG()!= null){
-            return visit(ctx.exprG());
-        }
-
-        throw new CompilationException("No compatible type for exprD.");
 
     }
-private TypeForB314 checkType(TypeForB314 type){
-    if(type.getForB314()==Integer.class || type.getForB314()==Boolean.class){
-        return type;
-    }else{
-        throw new CompilationException("Incompatible type for comparison: "+type.getForB314());
-    }
-}
 
     @Override
     public TypeForB314 visitNameOfNotExprD(B314Parser.NameOfNotExprDContext ctx) {
@@ -275,13 +287,10 @@ private TypeForB314 checkType(TypeForB314 type){
 
 
 
-    public Global getScope() {
+    private Global getScope() {
         return scope;
     }
 
-    public void setScope(Global scope) {
-        this.scope = scope;
-    }
 
     @Override
     public boolean equals(Object o) {
