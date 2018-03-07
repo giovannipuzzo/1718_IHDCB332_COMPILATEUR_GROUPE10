@@ -24,7 +24,6 @@ public class TypeUtilities {
     }
 
     public Class determineScalarType(String text){
-        LOG.trace("Text: "+text);
         switch (text){
             case "integer":
                 return Integer.class;

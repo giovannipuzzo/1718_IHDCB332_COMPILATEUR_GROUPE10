@@ -1,5 +1,6 @@
 package be.unamur.info.b314.compiler.main;
 
+import be.unamur.info.b314.compiler.exception.CompilationException;
 import be.unamur.info.b314.compiler.utilities.PrinterUtilities;
 import be.unamur.info.b314.compiler.B314BaseVisitor;
 import be.unamur.info.b314.compiler.B314Parser;
@@ -10,6 +11,7 @@ import org.antlr.v4.runtime.tree.ParseTree;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.lang.reflect.Type;
 import java.util.ArrayList;
 import java.util.Objects;
 
@@ -24,6 +26,36 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
     public TypeVisitor(Global scope){
         this.scope = scope;
         PrinterUtilities.getInstance().initialize();
+    }
+
+    /*@Override
+    public TypeForB314 visitNameOfSet(B314Parser.NameOfSetContext ctx) {
+        TypeForB314 exprG = this.visit(ctx.exprG());
+        TypeForB314 exprD = this.visit(ctx.exprD());
+        if(exprG.getForB314() == exprD.getForB314()){
+            LOG.trace("Type "+exprD.getForB314().getTypeName()+" is equal to "+exprG.getForB314().getTypeName());
+            return  TypeForB314.NOTHING;
+        }
+        else{
+            LOG.trace("Type "+exprD.getForB314().getTypeName()+" is NOT equal to "+exprG.getForB314().getTypeName());
+            throw new CompilationException("Incompatible types: "+exprD.getForB314().getTypeName()+" and "+exprG.getForB314().getTypeName());
+        }
+    }
+*/
+
+    @Override
+    public TypeForB314 visitNameOfNotExprD(B314Parser.NameOfNotExprDContext ctx) {
+        LOG.trace("Visiting "+ctx.getChild(1).getText());
+        return super.visitNameOfNotExprD(ctx);
+    }
+
+    @Override
+    public TypeForB314 visitNameOfExprG(B314Parser.NameOfExprGContext ctx) {
+        //TODO check if position in table is good
+        String varName = ctx.ID().toString();
+        Class varType = this.scope.getTypeTable(varName);
+        LOG.trace(varName+" found as "+varType.getTypeName());
+        return new TypeForB314(varType);
     }
 
     @Override
@@ -42,10 +74,8 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
             ArrayList<Integer> size = TypeUtilities.getInstance().determineSize(type);
             ParseTree arrayType = arrayScalar.getChild(0);
             result = TypeUtilities.getInstance().determineScalarType(arrayType.getText());
-            //TODO size
             scope.putArray(varName, result, size);
         }
-        //scope.putVar(ctx.ID().toString());
 
         return TypeForB314.NOTHING;
     }

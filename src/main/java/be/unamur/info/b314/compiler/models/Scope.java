@@ -1,6 +1,8 @@
 package be.unamur.info.b314.compiler.models;
 
 import be.unamur.info.b314.compiler.exception.CompilationException;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -12,6 +14,7 @@ import java.util.Objects;
  */
 public class Scope {
     private int current;
+    private static final Logger LOG = LoggerFactory.getLogger(Scope.class);
     private final Map<String,Integer> symbolTable;
     private Map<String,Class> typeTable;
     private Map<String,ArrayList<Integer>>  sizeOfArray;
@@ -98,6 +101,7 @@ public class Scope {
     }
 
     public void putType(String varName, Class type) {
+        LOG.trace("Saving "+varName+" as "+type.getTypeName());
         putVar(varName);
         if(this.typeTable.containsKey(varName)){
             throwAlreadyUsedException(varName);
