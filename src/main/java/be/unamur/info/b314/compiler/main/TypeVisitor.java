@@ -12,7 +12,6 @@ import org.antlr.v4.runtime.tree.ParseTree;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.lang.reflect.Type;
 import java.util.ArrayList;
 import java.util.Objects;
 
@@ -69,13 +68,18 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
         //Simple exprD
         TypeForB314 type;
             //Not a function
+            if(ctx.exprD(0)==null){
+                LOG.trace("Not yet exprD");
+            }else{
+                LOG.trace("exprD: "+ctx.exprD(0).getText());
+            }
             if (ctx.ID() == null) {
                 if(ctx.LPAREN()==null) {
                     LOG.trace("Will now visit "+ ctx.getChild(0).getText());
                     type = this.visit(ctx.getChild(0));
                 }else{
-                    LOG.trace("Will now visit inside of parentheses " + ctx.getChild(1).getText());
-                    type = this.visit(ctx.getChild(1));
+                    LOG.trace("Will now visit inside of parentheses " + ctx.exprD(0).getText());
+                    type = this.visit(ctx.exprD(0));
                 }
             } else {
                 //Function
@@ -83,12 +87,12 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
                 type = new TypeForB314(scope.getFuncType(ctx.ID().toString()));
             }
         if(ctx.operation()==null && ctx.operator()==null) {
-                LOG.trace("No operator/operation. We have done here.");
+                LOG.trace("No operator/operation. We have done here. Returning "+type);
                 return type;
         }else{
                 TypeForB314 type2;
                 if(ctx.operation() != null){
-                    LOG.trace("Found an operation here.");
+                    LOG.trace("Found an operation here ("+ctx.operation().getText()+")");
                     LOG.trace("Compare with "+ctx.exprD(0).getText());
                     type2 = this.visit(ctx.exprD(0));
                     if(type2.getForB314() == type.getForB314() && type.getForB314()==Integer.class){
@@ -97,7 +101,8 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
                         throw new CompilationException("Operation can only match two integer. Got "+type.toString()+" and " +type2.toString());
                     }
                 }else{
-                    LOG.trace("Found an operator here");
+                    LOG.trace("DBG: "+ctx.exprD());
+                    LOG.trace("Found an operator here ("+ctx.operator().getText()+")");
                     type2 = this.visit(ctx.exprD(0));
                     LOG.trace("Compare with "+ctx.exprD(0).getText());
                     if(type2.equals(type)){
@@ -246,8 +251,6 @@ private TypeForB314 checkType(TypeForB314 type){
                 type= TypeForB314.NOTHING;
             }
         }else{
-            LOG.trace("DBG"+ctx.scalar().toString());
-            LOG.trace("DBG2"+ctx.scalar().primitive().toString());
             type= visit(ctx.scalar().primitive());
         }
         LOG.trace("Will now declare function "+ctx.ID() +" as "+type);
