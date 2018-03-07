@@ -1,6 +1,9 @@
 package be.unamur.info.b314.compiler.models;
 
 import be.unamur.info.b314.compiler.exception.CompilationException;
+import be.unamur.info.b314.compiler.main.Main;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -14,6 +17,7 @@ public class Global extends Scope{
     private String current;
     private Map<String, Scope> scopes;
     private Map<String,Class> funcs;
+    private static final Logger LOG = LoggerFactory.getLogger(Global.class);
 
     public Global() {
         super();
@@ -48,6 +52,7 @@ public class Global extends Scope{
     }
 public Class getFuncType(String name){
         if(funcs.containsKey(name)){
+            LOG.trace("Found type of function "+name+  " as "+funcs.get(name).getSimpleName());
             return funcs.get(name);
         }else{
             throw new CompilationException("Function "+name+" hasn't been declared.");

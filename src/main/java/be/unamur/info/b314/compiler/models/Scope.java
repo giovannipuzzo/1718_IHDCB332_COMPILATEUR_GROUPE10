@@ -125,6 +125,7 @@ public class Scope {
 
     public Class getType(String s) {
         if(typeTable.containsKey(s)){
+            LOG.trace("Found variable "+s +" as "+typeTable.get(s).getSimpleName());
             return typeTable.get(s);
         }else{
             throw new CompilationException("Undefined variable: "+s);

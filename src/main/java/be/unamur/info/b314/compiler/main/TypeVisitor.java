@@ -71,10 +71,10 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
             //Not a function
             if (ctx.ID() == null) {
                 if(ctx.LPAREN()==null) {
-                    LOG.trace("Will now visit " + ctx.getChild(0).getText());
+                    LOG.trace("Will now visit "+ ctx.getChild(0).getText());
                     type = this.visit(ctx.getChild(0));
                 }else{
-                    LOG.trace("Will now visit " + ctx.getChild(1).getText());
+                    LOG.trace("Will now visit inside of parentheses " + ctx.getChild(1).getText());
                     type = this.visit(ctx.getChild(1));
                 }
             } else {
@@ -83,12 +83,13 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
                 type = new TypeForB314(scope.getFuncType(ctx.ID().toString()));
             }
         if(ctx.operation()==null && ctx.operator()==null) {
-                LOG.trace("No operator. We have done here.");
+                LOG.trace("No operator/operation. We have done here.");
                 return type;
         }else{
                 TypeForB314 type2;
                 if(ctx.operation() != null){
                     LOG.trace("Found an operation here.");
+                    LOG.trace("Compare with "+ctx.exprD(0).getText());
                     type2 = this.visit(ctx.exprD(0));
                     if(type2.getForB314() == type.getForB314() && type.getForB314()==Integer.class){
                         return new TypeForB314(Integer.class);
@@ -98,6 +99,7 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
                 }else{
                     LOG.trace("Found an operator here");
                     type2 = this.visit(ctx.exprD(0));
+                    LOG.trace("Compare with "+ctx.exprD(0).getText());
                     if(type2.equals(type)){
                         return new TypeForB314(Boolean.class);
                     }else{
