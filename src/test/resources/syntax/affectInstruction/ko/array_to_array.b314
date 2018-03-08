@@ -1,0 +1,22 @@
+/*bool array to bool array */
+/*integer array to integer array */
+/*square array to square array */
+declare and retain 
+    bool1 as boolean[10];
+    bool2 as boolean[10, 10];
+    int as integer;
+    str as square;
+    arrayInt as integer[5,5];
+    sq1 as square[10];
+    sq2 as square[5,5];
+when your turn
+by default
+    do 
+        set bool1[0] to true and false or true
+        set bool2[0] to bool2[1] /* Affecting array bool */
+        set bool1[0] to ennemi is south and not bool1
+        set arrayInt[0] to arrayInt[1] /* affecting array integer */
+        set sq1[0] to nearby[int + 2 - 2 * 2 % latitude,2 + 12 * int]
+        set sq2[0] to sq1 /* Affecting array square*/
+    done
+

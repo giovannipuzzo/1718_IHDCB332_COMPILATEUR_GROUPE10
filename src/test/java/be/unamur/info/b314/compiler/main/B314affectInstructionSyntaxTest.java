@@ -43,13 +43,13 @@ public class B314affectInstructionSyntaxTest {
     // Serie affectInstruction KO
     //
     @Test
-    public void testaffectInstruction_bool_constant_wrong_var_type_2_ko() throws Exception {
-        CompilerTestHelper.launchCompilation("/syntax/affectInstruction/ko/bool_constant_wrong_var_type_2.b314", testFolder.newFile(), false, "affectInstruction: bool_constant_wrong_var_type_2");
+    public void testaffectInstruction_array_to_array_ko() throws Exception {
+        CompilerTestHelper.launchCompilation("/syntax/affectInstruction/ko/array_to_array.b314", testFolder.newFile(), false, "affectInstruction: array_to_array");
     }
 
     @Test
-    public void testaffectInstruction_bool_array_to_bool_array_ko() throws Exception {
-        CompilerTestHelper.launchCompilation("/syntax/affectInstruction/ko/bool_array_to_bool_array.b314", testFolder.newFile(), false, "affectInstruction: bool_array_to_bool_array");
+    public void testaffectInstruction_bool_constant_wrong_var_type_2_ko() throws Exception {
+        CompilerTestHelper.launchCompilation("/syntax/affectInstruction/ko/bool_constant_wrong_var_type_2.b314", testFolder.newFile(), false, "affectInstruction: bool_constant_wrong_var_type_2");
     }
 
     @Test
