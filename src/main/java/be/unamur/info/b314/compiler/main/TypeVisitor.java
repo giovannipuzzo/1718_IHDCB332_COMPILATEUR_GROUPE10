@@ -148,6 +148,7 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
     @Override
     public TypeForB314 visitNameOfNotExprD(B314Parser.NameOfNotExprDContext ctx) {
         LOG.trace("Visiting "+ctx.getChild(1).getText());
+        stack.add(new Operator("not"));
         if(visit(ctx.exprD()).getForB314()==Boolean.class){
             return new TypeForB314(Boolean.class);
         }else{
