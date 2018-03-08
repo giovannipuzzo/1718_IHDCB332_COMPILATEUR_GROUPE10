@@ -11,6 +11,7 @@ import be.unamur.info.b314.compiler.models.Global;
 import be.unamur.info.b314.compiler.models.TypeForB314;
 import be.unamur.info.b314.compiler.utilities.TypeUtilities;
 import org.antlr.v4.runtime.tree.ParseTree;
+import org.antlr.v4.runtime.tree.TerminalNode;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -183,8 +184,14 @@ private int paren=0;
     public TypeForB314 visitNameOfExprG(B314Parser.NameOfExprGContext ctx) {
         //TODO check if position in table is good
         String varName = ctx.ID().toString();
-        Class varType = this.scope.getTypeTable(varName);
+        Class varType = this.scope.getType(varName);
         LOG.trace(varName+" found as "+varType.getTypeName());
+        if(scope.isArray(varName)){
+            ArrayList<Integer>  size = scope.getSizeOfArray(varName);
+            if(ctx.exprD().size() != size.size()){
+                throw new CompilationException("Bad dimension of array "+varName+" (expected "+size.size()+" got "+ctx.exprD().size()+")");
+            }
+        }
         return new TypeForB314(varType);
     }
 
@@ -210,6 +217,22 @@ private int paren=0;
     }
 
     @Override
+    public TypeForB314 visitArray(B314Parser.ArrayContext ctx) {
+        LOG.trace("ArAAAAY");
+        return super.visitArray(ctx);
+    }
+
+    @Override
+    public TypeForB314 visitDeclareArena(B314Parser.DeclareArenaContext ctx) {
+        for (TerminalNode tn:  ctx.POSITIVE() ) {
+            if(Integer.parseInt(tn.toString())<1){
+                throw new CompilationException("Index negative");
+            }
+        }
+        return super.visitDeclareArena(ctx);
+    }
+
+    @Override
     public TypeForB314 visitVarDecl(B314Parser.VarDeclContext ctx){
         String varName = ctx.ID().toString();
         ParseTree type = ctx.type().getChild(0);
@@ -223,6 +246,7 @@ private int paren=0;
             LOG.trace("Type of array");
             ParseTree arrayScalar = type.getChild(0);
             ArrayList<Integer> size = TypeUtilities.getInstance().determineSize(type);
+            LOG.trace("Sizes: "+size);
             ParseTree arrayType = arrayScalar.getChild(0);
             result = TypeUtilities.getInstance().determineScalarType(arrayType.getText());
             scope.putArray(varName, result, size);

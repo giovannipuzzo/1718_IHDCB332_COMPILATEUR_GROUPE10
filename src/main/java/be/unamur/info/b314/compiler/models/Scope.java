@@ -71,6 +71,10 @@ public class Scope {
         }
     }
 
+    public boolean isArray(String name){
+        return sizeOfArray.containsKey(name);
+    }
+
     private Map<String, ArrayList<Integer>> getArraySizeTable() {
         return sizeOfArray;
     }
@@ -110,25 +114,17 @@ public class Scope {
         }
     }
 
-
-    public Class getTypeTable(String varName){
-        if(typeTable.containsKey(varName)){
-            return typeTable.get(varName);
-        }else{
-            throw new CompilationException("Variable "+varName +" is not declared!");
-        }
-    }
-
     private void throwAlreadyUsedException(String varName){
         throw new CompilationException("Variable " + varName + " with the same name exist.");
     }
 
-    public Class getType(String s) {
-        if(typeTable.containsKey(s)){
-            LOG.trace("Found variable "+s +" as "+typeTable.get(s).getSimpleName());
-            return typeTable.get(s);
+    public Class getType(String varName) {
+        if(typeTable.containsKey(varName)){
+            LOG.trace("Found variable "+varName +" as "+typeTable.get(varName).getSimpleName());
+            return typeTable.get(varName);
         }else{
-            throw new CompilationException("Undefined variable: "+s);
+            throw new CompilationException("Undefined variable: "+varName);
         }
     }
+
 }
