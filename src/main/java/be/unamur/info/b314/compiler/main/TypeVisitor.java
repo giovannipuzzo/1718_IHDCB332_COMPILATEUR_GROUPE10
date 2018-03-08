@@ -21,11 +21,11 @@ import java.util.Objects;
  * TypeVisitor working with Type For B314.
  */
 public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
-    private TypeForB314 resolved;
+    private TypeForB314 resolved=null;
     private ArrayList<Pushable> stack;
     private Global scope;
     private static final Logger LOG = LoggerFactory.getLogger(Main.class);
-
+private int paren=0;
     TypeVisitor(Global scope){
         this.stack = null;
         this.scope = scope;
@@ -58,6 +58,7 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
         TypeForB314 exprG = this.visit(ctx.exprG());
         TypeForB314 exprD = this.visit(ctx.exprD());
         LOG.trace("End of visit.");
+        resolved = null;
         if(exprG.getForB314() == exprD.getForB314()){
             LOG.trace("Type "+exprD.getForB314().getTypeName()+" is equal to "+exprG.getForB314().getTypeName());
             return  TypeForB314.NOTHING;
@@ -79,23 +80,23 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
 
         TypeForB314 t=null;
         if(ctx.exprEnt()!=null){
-            LOG.trace("ExprEnt here - "+ctx.exprEnt().getText());
+            LOG.trace("ExprEnt here "+ctx.exprEnt().getText());
              t = visit(ctx.exprEnt());
         }
 
         if(ctx.exprCase()!= null){
-            LOG.trace("ExprCase here");
+            LOG.trace("ExprCase here "+ctx.exprCase().getText());
              t =  visit(ctx.exprCase());
              LOG.trace("Got type "+t);
         }
 
         if(ctx.exprBool() != null){
-            LOG.trace("ExprBool here");
+            LOG.trace("ExprBool here "+ctx.exprBool().getText());
              t =  visit(ctx.exprBool());
         }
 
         if(ctx.exprG()!= null){
-            LOG.trace("ExprG here");
+            LOG.trace("ExprG here "+ctx.exprG().getText());
              t =  visit(ctx.exprG());
         }
         //CASE FUNCTION
@@ -106,8 +107,19 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
 
         //CASE PARENTHESES
         if(ctx.LPAREN() != null && ctx.RPAREN()!= null && ctx.ID() == null){
+            paren++;
+            int origin = stack.size();
             LOG.trace("Descending into parentheses: "+ ctx.exprD(0).getText());
-            t =  visit(ctx.exprD(0));
+            visit(ctx.exprD(0));
+            //t =  visit(ctx.exprD(0));
+            int target = stack.size();
+            for(int i=0; i<target-origin;i++){
+                LOG.trace("FROMPAR "+stack.get(origin+i));
+            }
+            TypeUtilities.decompose(stack, origin, target);
+            t= (TypeForB314) stack.get(origin);
+            stack.remove(origin);
+            paren--;
         }
 
         stack.add(t);
@@ -127,9 +139,9 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
         }
 
 
-        if(ctx.operator()==null && ctx.operation() == null){
+        if(ctx.operator()==null && ctx.operation() == null && paren == 0){
             LOG.trace("Last type: "+t);
-            TypeUtilities.decompose(stack);
+            TypeUtilities.decompose(stack, 0 ,stack.size());
             if(stack.size()==1){
                  resolved =(TypeForB314) stack.get(0);
                 stack.clear();
@@ -144,9 +156,13 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
         if(t==null) {
             throw new CompilationException("No compatible type for exprD.");
         }else{
-            LOG.trace("Returning kekz "+resolved);
+            LOG.trace("Returning kekz "+t);
             //return t;
-            return resolved;
+            if(resolved == null) {
+                return t;
+            }else{
+                return resolved;
+            }
         }
 
 
@@ -224,6 +240,8 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
     public TypeForB314 visitNameOfExprCase(B314Parser.NameOfExprCaseContext ctx) {
         TypeForB314 i = visit(ctx.exprD(0));
         TypeForB314 j = visit(ctx.exprD(1));
+        stack.remove(stack.size()-1);
+        stack.remove(stack.size()-1);
         if(i.getForB314()== Integer.class && j.getForB314()==Integer.class) {
             return new TypeForB314(Square.class);
         }else{

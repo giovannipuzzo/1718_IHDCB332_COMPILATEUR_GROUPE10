@@ -68,13 +68,13 @@ public class TypeUtilities {
 
     private static String[] operators ={"%", "/", "*", "-", "+", ">", "<", "=", "or", "and", "not"};//List of operators in order
 
-    public static void decompose(ArrayList<Pushable> stack) {
+    public static void decompose(ArrayList<Pushable> stack, int from, int to) {
         for (String s : operators) {
 
-            int index = 0;
+            int index = from;
             LOG.trace("Stack before: "+stack);
-        LOG.trace("Now checking "+s);
-        while( index < stack.size()){
+        LOG.trace("Now checking "+s + " from "+from+" to "+to);
+        while( index < to){
             if(stack.get(index).toString().equals(s)){
 
                 switch (s){
@@ -84,43 +84,52 @@ public class TypeUtilities {
                     case "-":
                     case "+":
                         stack.remove(index);
+                        to--;
                         if(!(stack.get(index).equals(stack.get(index - 1)) && ((TypeForB314)stack.get(index)).isInteger())){
                             throw new CompilationException("Operator "+s+" used for incompatible types: "+stack.get(index).toString()+" and "+
                             stack.get(index-1).toString());
                         }
                         stack.remove(index);
+                        to--;
                         break;
                     case ">":
                     case "<":
                         stack.remove(index);
+                        to--;
                         if(!(stack.get(index).equals(stack.get(index - 1)) && ((TypeForB314)stack.get(index)).isInteger())){
                             throw new CompilationException("Operator "+s+" used for incompatible types: "+stack.get(index).toString()+" and "+
                                     stack.get(index-1).toString());
                         }
                         stack.set(index -1, new TypeForB314(Boolean.class));
                         stack.remove(index);
+                        to--;
                         break;
                     case "=":
                         stack.remove(index);
+                        to--;
                         if(!(stack.get(index).equals(stack.get(index - 1)))){
                             throw new CompilationException("Operator "+s+" used for incompatible types: "+stack.get(index).toString()+" and "+
                                     stack.get(index-1).toString());
                         }
                         stack.set(index -1, new TypeForB314(Boolean.class));
                         stack.remove(index);
+                        to--;
                         break;
                     case "or":
                     case "and":
                         stack.remove(index);
+                        to--;
                         if(!(stack.get(index).equals(stack.get(index - 1)) && ((TypeForB314)stack.get(index)).isBoolean())){
                             throw new CompilationException("Operator "+s+" used for incompatible types: "+stack.get(index).toString()+" and "+
                                     stack.get(index-1).toString());
                         }
                         stack.set(index -1, new TypeForB314(Boolean.class));
                         stack.remove(index);
+                        to--;
                         break;
                     case "not":
                         stack.remove(index);
+                        to--;
                         if(!((TypeForB314)stack.get(index)).isBoolean()){
                             throw new CompilationException("Operator "+s+" used for incompatible type: "+stack.get(index).toString());
                         }
