@@ -119,6 +119,13 @@ public class TypeUtilities {
                     case "and":
                         stack.remove(index);
                         to--;
+                        if(stack.get(index).toString().equals("not")){
+                            stack.remove(index);
+                            to--;
+                            if(!((TypeForB314)stack.get(index)).isBoolean()){
+                                throw new CompilationException("Operator "+s+" used for incompatible type: "+stack.get(index).toString());
+                            }
+                        }
                         if(!(stack.get(index).equals(stack.get(index - 1)) && ((TypeForB314)stack.get(index)).isBoolean())){
                             throw new CompilationException("Operator "+s+" used for incompatible types: "+stack.get(index).toString()+" and "+
                                     stack.get(index-1).toString());
