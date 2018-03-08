@@ -79,18 +79,23 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
 
         TypeForB314 t=null;
         if(ctx.exprEnt()!=null){
+            LOG.trace("ExprEnt here - "+ctx.exprEnt().getText());
              t = visit(ctx.exprEnt());
         }
 
         if(ctx.exprCase()!= null){
+            LOG.trace("ExprCase here");
              t =  visit(ctx.exprCase());
+             LOG.trace("Got type "+t);
         }
 
         if(ctx.exprBool() != null){
+            LOG.trace("ExprBool here");
              t =  visit(ctx.exprBool());
         }
 
         if(ctx.exprG()!= null){
+            LOG.trace("ExprG here");
              t =  visit(ctx.exprG());
         }
         //CASE FUNCTION
@@ -109,12 +114,14 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
         LOG.trace("Put in stack.");
 
         if(ctx.operation()!= null){
+            LOG.trace("put "+ctx.operation().getText());
             stack.add(new Operator(ctx.operation().getText()));
             visit(ctx.exprD(0));
         }
 
 
         if(ctx.operator()!= null){
+            LOG.trace("put "+ctx.operator().getText());
             stack.add(new Operator(ctx.operator().getText()));
             visit(ctx.exprD(0));
         }
@@ -168,6 +175,12 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
     @Override
     public TypeForB314 visitBool(B314Parser.BoolContext ctx) {
         return new TypeForB314(Boolean.class);
+    }
+
+    @Override
+    public TypeForB314 visitNameOfCase(B314Parser.NameOfCaseContext ctx) {
+        LOG.trace("RCASE "+ctx.rcase().getText());
+        return new TypeForB314(Square.class);
     }
 
     @Override
