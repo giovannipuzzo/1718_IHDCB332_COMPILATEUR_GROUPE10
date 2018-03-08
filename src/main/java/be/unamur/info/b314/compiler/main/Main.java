@@ -55,7 +55,7 @@ public class Main {
                     main.compile(); // Call compile method (to be completed)
                     System.err.println("OK"); // Print OK on stderr
                 }catch (ParseCancellationException pcE) {
-                    LOG.trace(pcE.getMessage());
+                    LOG.error(pcE.getMessage());
                     System.err.println("KO"); // Print KO on stderr if a problem occured
                 }
                 catch (Exception e) {
