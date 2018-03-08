@@ -240,8 +240,12 @@ private int paren=0;
     public TypeForB314 visitNameOfExprCase(B314Parser.NameOfExprCaseContext ctx) {
         TypeForB314 i = visit(ctx.exprD(0));
         TypeForB314 j = visit(ctx.exprD(1));
-        stack.remove(stack.size()-1);
-        stack.remove(stack.size()-1);
+
+        if (stack.size() > 1) {
+            stack.remove(stack.size()-1);
+        }if (stack.size() > 1) {
+            stack.remove(stack.size()-1);
+        }
         if(i.getForB314()== Integer.class && j.getForB314()==Integer.class) {
             return new TypeForB314(Square.class);
         }else{
