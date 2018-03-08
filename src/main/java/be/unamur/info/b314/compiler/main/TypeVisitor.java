@@ -243,7 +243,7 @@ private int paren=0;
 
         if (stack.size() > 1) {
             stack.remove(stack.size()-1);
-        }if (stack.size() > 1) {
+        }if (stack.size() >= 1) {
             stack.remove(stack.size()-1);
         }
         if(i.getForB314()== Integer.class && j.getForB314()==Integer.class) {
