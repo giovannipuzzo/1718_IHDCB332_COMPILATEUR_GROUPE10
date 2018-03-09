@@ -1,7 +1,6 @@
 package be.unamur.info.b314.compiler.models;
 
 import be.unamur.info.b314.compiler.exception.CompilationException;
-import be.unamur.info.b314.compiler.main.Main;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -19,6 +18,9 @@ public class Global extends Scope{
     private Map<String,Class> funcs;
     private static final Logger LOG = LoggerFactory.getLogger(Global.class);
 
+    /**
+     * Creates an empty Global scope
+     */
     public Global() {
         super();
         this.current = null ;
@@ -26,6 +28,12 @@ public class Global extends Scope{
         this.funcs = new HashMap<>();
     }
 
+    /**
+     * Register a function with a name and a type.
+     * @param name The function name (identifier)
+     * @param type The function type
+     * @throws CompilationException when a function with the same name has already been declared.
+     */
     public void declareFunction(String name, Class type){
         if(funcs.containsKey(name)){
             throw new CompilationException("The function with name "+name+" already exists!");
@@ -54,7 +62,14 @@ public class Global extends Scope{
             throw new CompilationException("A scope with name "+name+" has already been declared.");
         }
     }
-public Class getFuncType(String name){
+
+    /**
+     * Research the type of a given function.
+     * @param name The function name
+     * @return the function type
+     * @throws CompilationException when the function hasn't been declared
+     */
+    public Class getFuncType(String name){
         if(funcs.containsKey(name)){
             LOG.trace("Found type of function "+name+  " as "+funcs.get(name).getSimpleName());
             return funcs.get(name);

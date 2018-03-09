@@ -17,10 +17,19 @@ public class TypeForB314 extends Pushable{
     }
     public TypeForB314(Class type) { this.setForB314(type); }
 
+    /**
+     * Get the primitive type of the class
+     * @return the primitive type (void or integer or boolean or square)
+     */
     public Class getForB314 () {
         return this.type;
     }
 
+    /**
+     * Set the type of the class
+     * @param type The type of the class, Integer or Boolean or Square or Void
+     * @throws CompilationException if the type is null or invalid
+     */
     private void setForB314 (Class type) {
         if (type == null)
             throw new CompilationException("Type is null.");
@@ -46,12 +55,22 @@ public class TypeForB314 extends Pushable{
         return type.getForB314() == this.getForB314();
 }
 
+    /**
+     * Check if type is integer
+     * @return true if integer or false if not
+     */
     public boolean isInteger() {
         return type == Integer.class;
-    }
+    }/**
+     * Check if type is boolean
+     * @return true if boolean or false if not
+     */
     public boolean isBoolean(){
         return type == Boolean.class;
-    }
+    }/**
+     * Check if type is square
+     * @return true if square or false if not
+     */
     public boolean isSquare(){
         return type == Square.class;
     }

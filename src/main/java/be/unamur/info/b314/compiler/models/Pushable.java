@@ -1,7 +1,8 @@
 package be.unamur.info.b314.compiler.models;
 
-public class Pushable {
-    public Pushable(){
+/**
+ * Class that can be an Operator or a Type.
+ */
+public abstract class Pushable {
 
-    }
 }

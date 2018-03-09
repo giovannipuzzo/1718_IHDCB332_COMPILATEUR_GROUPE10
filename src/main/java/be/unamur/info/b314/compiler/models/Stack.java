@@ -7,6 +7,9 @@ import org.slf4j.LoggerFactory;
 
 import java.util.ArrayList;
 
+/**
+ * A Stack is a type and operator analyzer. It put on a stack each operator and each type, and then simplify the equation with operator priorities to obtain a final type.
+ */
 public class Stack {
 
     private static String[] operators ={"%", "/", "*", "-", "+", ">", "<", "=", "or", "and", "not"};//List of operators in order
@@ -14,6 +17,9 @@ public class Stack {
     private ArrayList<Pushable> stack;
     private static final Logger LOG = LoggerFactory.getLogger(Stack.class);
 
+    /**
+     * Creates an empty Stack
+     */
     public Stack(){
         stack = new ArrayList<>();
     }
@@ -22,15 +28,26 @@ public class Stack {
         return resolved;
     }
 
-
+    /**
+     * Add a type to the Stack
+     * @param typeForB314 The type to be added
+     */
     public void addType(TypeForB314 typeForB314) {
         stack.add(typeForB314);
     }
 
+    /**
+     * Add an operator to the Stack
+     * @param oper The operator to be added
+     */
     public void addOperator(Operator oper){
         stack.add(oper);
     }
 
+    /**
+     * Decompose reduces the Stack by simplification to a unique item.
+     * @return The type of the remaining item
+     */
     public TypeForB314 decompose() {
         decomposeStack();
         if(stack.size()>1){
