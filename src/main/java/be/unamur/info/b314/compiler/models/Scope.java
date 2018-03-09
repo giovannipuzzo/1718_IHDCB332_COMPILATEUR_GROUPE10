@@ -141,13 +141,13 @@ public class Scope {
      * @throws CompilationException if the name of the variable has already been registered
      */
     public void putType(String varName, Class type) {
-        LOG.trace("Saving "+varName+" as "+type.getTypeName());
+        LOG.trace("Saving "+varName+" as "+type.getTypeName() + " in "+System.identityHashCode(typeTable));
         putVar(varName);
         if(this.typeTable.containsKey(varName)){
             throwAlreadyUsedException(varName);
         }else{
             typeTable.put(varName, type);
-            LOG.trace("Table now contains "+typeTable);
+            LOG.trace("TypeTable now contains "+typeTable);
         }
     }
 
@@ -161,7 +161,7 @@ public class Scope {
      * @return the type of the variable
      */
     public Class getType(String varName) {
-        LOG.trace("TypeTable contains "+typeTable);
+        LOG.trace("TypeTable contains "+typeTable + " in "+System.identityHashCode(typeTable));
         if(typeTable.containsKey(varName)){
             LOG.trace("Found variable "+varName +" as "+typeTable.get(varName).getSimpleName());
             return typeTable.get(varName);

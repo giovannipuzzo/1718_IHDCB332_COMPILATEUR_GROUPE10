@@ -107,20 +107,21 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
             LOG.trace("Assumed function: "+ctx.ID());
              t =  new TypeForB314(scope.getFuncType(ctx.ID().getText()));
         }
+        int idx = 0;
 
         //CASE PARENTHESES
         if(ctx.LPAREN() != null && ctx.RPAREN()!= null && ctx.ID() == null){
             LOG.trace("Descending into parentheses: "+ ctx.exprD(0).getText());
             t =visitExprDWithStack(ctx.exprD(0), new Stack());
+            idx++;//offset as the parentheses have already been executed
         }
-
         stack.addType(t);
         LOG.trace("Put "+t+" in stack.");
 
         if(ctx.operation()!= null){
             LOG.trace("put "+ctx.operation().getText());
             stack.addOperator(new Operator(ctx.operation().getText()));
-            TypeForB314 type = visitExprDWithStack(ctx.exprD(0), stack);
+            TypeForB314 type = visitExprDWithStack(ctx.exprD(idx), stack);
             LOG.trace("Resolved after operator "+type);
         }
 
@@ -128,7 +129,7 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
         if(ctx.operator()!= null){
             LOG.trace("put "+ctx.operator().getText());
             stack.addOperator(new Operator(ctx.operator().getText()));
-            TypeForB314 type = visitExprDWithStack(ctx.exprD(0), stack);
+            TypeForB314 type = visitExprDWithStack(ctx.exprD(idx), stack);
             LOG.trace("Resolved after operator "+type);
         }
 

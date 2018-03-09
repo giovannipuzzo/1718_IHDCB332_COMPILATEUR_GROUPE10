@@ -22,12 +22,12 @@ public class Global extends Scope{
     @Override
     public boolean isDefined(String varName) {
         if(isInFunction()){
-            if(!current.isDefined(varName)){
-                LOG.trace(varName+ " not define in function, asking global.");
-                return super.isDefined(varName);
-            }else{
-                LOG.trace(varName+ " define in function.");
+            if(current.isDefined(varName)){
+                LOG.trace(varName+ " defined in function.");
                 return current.isDefined(varName);
+            }else{
+                LOG.trace(varName+ " not defined in function, asking global.");
+                return super.isDefined(varName);
             }
         }
         return super.isDefined(varName);
@@ -72,7 +72,9 @@ public class Global extends Scope{
     @Override
     public Class getType(String varName) {
         if(isInFunction() && isDefined(varName)){
+            try{
             return current.getType(varName);
+            }catch (CompilationException e){LOG.trace("Wasn't in function scope.");}
         }
         return super.getType(varName);
     }
