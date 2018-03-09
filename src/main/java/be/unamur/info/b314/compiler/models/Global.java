@@ -44,6 +44,7 @@ public class Global extends Scope{
 
             putFunct(name, type);
             putScope(name, new Scope());
+            getFunctionScope(name).putType(name, type); // The scope of the function knows himself
 
     }
 
@@ -76,6 +77,21 @@ public class Global extends Scope{
         }else{
             throw new CompilationException("Function "+name+" hasn't been declared.");
         }
+}
+
+    /**
+     * Get the scope of a function
+     * @param name the name of the function
+     * @return the scope of the function
+     */
+    public Scope getFunctionScope(String name){
+        if(!funcs.containsKey(name)){
+            throw new CompilationException("Function "+name+" is not defined.");
+        }
+        if(!scopes.containsKey(name)){
+            throw new CompilationException("No scope defined for function "+name);
+        }
+        return scopes.get(name);
 }
 
     public String getGlobalCurrent() {

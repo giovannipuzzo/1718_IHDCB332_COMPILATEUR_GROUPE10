@@ -255,8 +255,17 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
         return new TypeForB314(Void.class);
     }
 
+    /**
+     * Register a variable in the global scope
+     * @param ctx the variable declaration
+     * @return the type of the variable declaration
+     */
     @Override
     public TypeForB314 visitVarDecl(B314Parser.VarDeclContext ctx){
+        return visitVarDecl(ctx, scope);
+    }
+
+    public TypeForB314 visitVarDecl(B314Parser.VarDeclContext ctx, Scope scope){
         String varName = ctx.ID().toString();
         ParseTree type = ctx.type().getChild(0);
         Class result;
@@ -380,6 +389,9 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
         }
         if(!returned.equals(type)){
             throw new CompilationException("Bad return type for function! Declared "+type+" but returned "+returned);
+        }
+        for (B314Parser.VarDeclContext vdc: ctx.varDecl()) {
+            visitVarDecl(vdc, scope.getFunctionScope(ctx.ID().getText()));
         }
         return type;
     }
