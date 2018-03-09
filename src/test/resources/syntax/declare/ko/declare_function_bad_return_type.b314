@@ -1,0 +1,11 @@
+declare and retain
+
+    fcomplex as function(boo as integer ): boolean /* same name as global */
+        do
+            return boo
+    done
+    when your turn
+        by default
+        do
+            skip
+        done

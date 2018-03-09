@@ -2,7 +2,6 @@ declare and retain
     fcomplex as boolean;
     fcomplex as function(boo as boolean ): boolean /* same name as global */
         do
-            set t to boo
             return boo
     done
     when your turn

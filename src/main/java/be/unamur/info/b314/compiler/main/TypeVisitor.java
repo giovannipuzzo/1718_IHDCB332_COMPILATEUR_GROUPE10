@@ -372,7 +372,15 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
         }
         LOG.trace("Will now declare function "+ctx.ID() +" as "+type);
         scope.declareFunction(ctx.ID().toString(), type.getForB314());
-        //TODO verify if return type or nothing here
+        TypeForB314 returned;
+        if(ctx.exprD()==null){
+               returned = TypeForB314.NOTHING;
+        }else {
+            returned = visit(ctx.exprD());
+        }
+        if(!returned.equals(type)){
+            throw new CompilationException("Bad return type for function! Declared "+type+" but returned "+returned);
+        }
         return type;
     }
 
