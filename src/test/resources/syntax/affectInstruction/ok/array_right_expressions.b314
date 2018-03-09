@@ -1,0 +1,13 @@
+declare and retain
+    bo as boolean;
+    int as integer[12];
+    int2 as integer[12, 20];
+when your turn
+by default
+    do
+        set int[int[0] + 1] to (-34 - 2) * grid size - int[int[0] + 1]
+        set int[0] to 0 + 42 * 1
+        set int2[int[0] + 1, int2[0,0]] to map count - radio count + ammo count % fruits count - soda count
+        set int[int[0] + 1] to 42 + latitude % life + int[int[0] + 1]
+    done
+

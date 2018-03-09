@@ -30,8 +30,18 @@ public class B314affectInstructionSyntaxTest {
     // Serie affectInstruction OK
     //
     @Test
+    public void testaffectInstruction_array_right_expressions_ok() throws Exception{
+        CompilerTestHelper.launchCompilation("/syntax/affectInstruction/ok/array_right_expressions.b314", testFolder.newFile(), true, "affectInstruction: array_right_expressions");
+    }
+
+    @Test
     public void testaffectInstruction_bool_array_right_expressions_ok() throws Exception{
         CompilerTestHelper.launchCompilation("/syntax/affectInstruction/ok/bool_array_right_expressions.b314", testFolder.newFile(), true, "affectInstruction: bool_array_right_expressions");
+    }
+
+    @Test
+    public void testaffectInstruction_int_right_expressions_ok() throws Exception{
+        CompilerTestHelper.launchCompilation("/syntax/affectInstruction/ok/int_right_expressions.b314", testFolder.newFile(), true, "affectInstruction: int_right_expressions");
     }
 
     @Test
