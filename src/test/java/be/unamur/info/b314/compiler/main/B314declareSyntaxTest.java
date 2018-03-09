@@ -57,12 +57,11 @@ public class B314declareSyntaxTest {
     //
     // Serie declare KO
     //
-
-
     @Test
-    public void testdeclare_function_bad_return_type_ko() throws Exception {
+    public void testdeclare_declare_function_bad_return_type_ko() throws Exception {
         CompilerTestHelper.launchCompilation("/syntax/declare/ko/declare_function_bad_return_type.b314", testFolder.newFile(), false, "declare: declare_function_bad_return_type");
     }
+
     @Test
     public void testdeclare_declare_bad_surcharge_global_ko() throws Exception {
         CompilerTestHelper.launchCompilation("/syntax/declare/ko/declare_bad_surcharge_global.b314", testFolder.newFile(), false, "declare: declare_bad_surcharge_global");

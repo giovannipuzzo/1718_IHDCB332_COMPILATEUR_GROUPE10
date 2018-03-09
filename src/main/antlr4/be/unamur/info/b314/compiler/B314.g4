@@ -33,9 +33,6 @@ ifInstrWorld:
 whileInstrWorld:
 WHILE exprD DO worldInstruction+ DONE;
 
-
-
-
 instruction : NOINSTR
 | ifInstr
 | whileInstr
@@ -80,15 +77,8 @@ array : scalar LBRACKET POSITIVE (COMMA POSITIVE)? RBRACKET;
 //[12, 51, 13 ,555]
 varDecl : ID AS type;
 
-
-
-// exprD A faire pour les alternatives of the rules #...
-exprD : (exprEnt
-| exprCase
-| exprG
-| ID LPAREN( exprD (COMMA exprD)*)? RPAREN //Function or Variable, not array
-| LPAREN exprD RPAREN
-| exprBool )
+exprD : (exprEnt | exprCase | exprG | ID LPAREN( exprD (COMMA exprD)*)? RPAREN //Function or Variable, not array
+| LPAREN exprD RPAREN | exprBool )
 ((operation | operator) exprD)?
 ;
 
@@ -142,9 +132,6 @@ rcase : DIRT #NameOfDirt
 exprG : ID #NameOfID
 | ID LBRACKET exprD(COMMA exprD)? RBRACKET #NameOfExprG
 ;
-
-
-
 
 action : MOVE ( direction) #NameOfMoveDirection
 | SHOOT (direction) #NameOfShootDirection

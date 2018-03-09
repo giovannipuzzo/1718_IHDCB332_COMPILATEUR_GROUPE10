@@ -1,0 +1,12 @@
+declare and retain
+    int as integer;
+    sq as square;
+when your turn
+by default
+    do
+        compute not int < 4
+        compute nearby[1, 1] = ammo and sq = map and not int < 3
+        compute int = 2 and ennemi is west
+        compute not graal is south or ennemi is east and int > 23
+    done
+
