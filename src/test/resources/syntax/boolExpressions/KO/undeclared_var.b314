@@ -1,0 +1,8 @@
+declare and retain
+    boolVar as boolean;
+when your turn
+by default
+    do
+        compute true and y or d /*undeclared var*/
+    done
+

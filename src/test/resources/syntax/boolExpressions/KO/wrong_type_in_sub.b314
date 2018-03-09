@@ -1,0 +1,10 @@
+declare and retain
+    VarBool as boolean;
+when your turn
+by default
+    do
+        compute (longitude > grid size) and true or dirt
+        compute (latitude < grid size) and true or (1 + 4)
+    done
+
+

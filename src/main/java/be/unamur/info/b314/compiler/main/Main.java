@@ -151,6 +151,7 @@ public class Main {
     private CommonTokenStream Lexer() throws IOException, ParseCancellationException {
         // Get Lexer from input
         LOG.debug("Parsing lexer...");
+        if(this.inputFile == null) new ParseCancellationException("inputFile null");
         InputStream inputS = new FileInputStream (this.inputFile);
         ANTLRInputStream antInputS = new ANTLRInputStream (inputS);
         B314Lexer b314Lexer = new B314Lexer (antInputS);
@@ -162,12 +163,13 @@ public class Main {
     }
 
     private ParseTree Parse(CommonTokenStream comTokenS) {
+        if(comTokenS == null) new ParseCancellationException("CommonTokenStream null");
         // Get abstract syntax tree
-        LOG.debug("Parsing...");
+        LOG.debug("Parsing tree...");
         B314Parser b314Parser = new B314Parser (comTokenS);
         b314Parser.addErrorListener(MyConsoleErrorListener.getInstance());
         ParseTree tree = b314Parser.b314();
-        LOG.debug("Parsing input: done");
+        LOG.debug("Parsing tree input: done");
         LOG.trace ("Print tree as text");
         LOG.trace(tree.toStringTree(b314Parser));
         return tree;
@@ -179,7 +181,10 @@ public class Main {
      * @throws FileNotFoundException
      */
     private void parseTree(ParseTree tree) throws FileNotFoundException {
-        PCodePrinter printer = new PCodePrinter(outputFile);
+        PCodePrinter printer = null;
+        if(tree == null) new ParseCancellationException("tree null");
+        if(this.outputFile != null) printer = new PCodePrinter(outputFile);
+        else new ParseCancellationException("OutputFile null");
         this.parseVisit(tree);
         this.parsePCode(tree,printer);
         printer.flush();
@@ -191,8 +196,11 @@ public class Main {
      * @param Tree
      */
     private void parseVisit(ParseTree Tree){
+        TypeVisitor typeVisitor = null;
+        if(Tree == null) new ParseCancellationException("Tree null");
         Global scope = new Global();
-        TypeVisitor typeVisitor = new TypeVisitor(scope);
+        if(scope != null) typeVisitor = new TypeVisitor(scope);
+        else new ParseCancellationException("scope null");
         typeVisitor.visit(Tree);
     }
 
@@ -202,8 +210,10 @@ public class Main {
      * @param print
      */
     private void parsePCode(ParseTree Tree, PCodePrinter print){
-        PCodeVisitor visitor = new PCodeVisitor(print);
-        visitor.visit(Tree);
+        if(Tree != null && print != null) {
+            PCodeVisitor visitor = new PCodeVisitor(print);
+            visitor.visit(Tree);
+        }else new ParseCancellationException("Tree or print null");
     }
 
     /**
