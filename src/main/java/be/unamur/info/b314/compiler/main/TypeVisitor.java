@@ -245,6 +245,8 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
         return new TypeForB314(Void.class);
     }
 
+
+
     @Override
     public TypeForB314 visitWhileInstrWorld(B314Parser.WhileInstrWorldContext ctx) {
         if(!visit(ctx.exprD()).isBoolean()){
@@ -279,6 +281,20 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
     @Override
     public TypeForB314 visitNameOfContent(B314Parser.NameOfContentContext ctx) {
         return new TypeForB314(Square.class);
+    }
+
+    @Override
+    public TypeForB314 visitComputeExpr(B314Parser.ComputeExprContext ctx) {
+        visit(ctx.exprD());
+        return new TypeForB314(Void.class);
+    }
+
+    @Override
+    public TypeForB314 visitClauseWhen(B314Parser.ClauseWhenContext ctx) {
+        if(!visit(ctx.exprD()).isBoolean()){
+            throw new CompilationException("Condition of when must be boolean");
+        }
+        return new TypeForB314(Void.class);
     }
 
     @Override

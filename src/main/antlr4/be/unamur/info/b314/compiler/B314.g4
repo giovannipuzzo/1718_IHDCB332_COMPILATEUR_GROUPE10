@@ -40,9 +40,12 @@ instruction : NOINSTR
 | ifInstr
 | whileInstr
 | setVariable
-| COMPUTE exprD
 | NEXT action
+| computeExpr
 ;
+
+computeExpr:
+    COMPUTE exprD;
 
 //set arena[x, y] to rock
 popWorld: SET ARENA LBRACKET exprD COMMA exprD RBRACKET TO content #NameOfPopWorld;
