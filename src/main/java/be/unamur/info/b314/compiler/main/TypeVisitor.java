@@ -148,6 +148,7 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
 
 
 
+
     @Override
     public TypeForB314 visitNameOfNotExprD(B314Parser.NameOfNotExprDContext ctx) {
         LOG.trace("Visiting "+ctx.getChild(1).getText());
@@ -218,6 +219,38 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
             }
         }
         return super.visitDeclareArena(ctx);
+    }
+
+    @Override
+    public TypeForB314 visitIfInstr(B314Parser.IfInstrContext ctx) {
+        if(!visit(ctx.exprD()).isBoolean()){
+            throw new CompilationException("Condition of if must be boolean");
+        }
+        return new TypeForB314(Void.class);
+    }
+
+    @Override
+    public TypeForB314 visitWhileInstr(B314Parser.WhileInstrContext ctx) {
+        if(!visit(ctx.exprD()).isBoolean()){
+            throw new CompilationException("Condition of while must be boolean");
+        }
+        return new TypeForB314(Void.class);
+    }
+
+    @Override
+    public TypeForB314 visitIfInstrWorld(B314Parser.IfInstrWorldContext ctx) {
+        if(!visit(ctx.exprD()).isBoolean()){
+            throw new CompilationException("Condition of if must be boolean");
+        }
+        return new TypeForB314(Void.class);
+    }
+
+    @Override
+    public TypeForB314 visitWhileInstrWorld(B314Parser.WhileInstrWorldContext ctx) {
+        if(!visit(ctx.exprD()).isBoolean()){
+            throw new CompilationException("Condition of while must be boolean");
+        }
+        return new TypeForB314(Void.class);
     }
 
     @Override

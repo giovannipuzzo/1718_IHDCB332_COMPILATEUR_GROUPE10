@@ -14,15 +14,31 @@ b314World : DECLARE AND RETAIN (varDecl SEMICOLON | fctDecl)* declareArena (varD
 
 declareArena:  ARENA AS SQUARE LBRACKET POSITIVE COMMA POSITIVE RBRACKET SEMICOLON;
 
-worldInstruction: IF exprD THEN worldInstruction+ (ELSE instruction+)? DONE
-    | WHILE exprD DO worldInstruction+ DONE
+worldInstruction:ifInstrWorld
+    | whileInstrWorld
     | popWorld
     | setVariable
+    | SKIP
 ;
 
+ifInstr:
+ IF exprD THEN instruction+ (ELSE instruction+)? DONE;
+
+whileInstr:
+WHILE exprD DO instruction+ DONE;
+
+ifInstrWorld:
+ IF exprD THEN worldInstruction+ (ELSE worldInstruction+)? DONE;
+
+whileInstrWorld:
+WHILE exprD DO worldInstruction+ DONE;
+
+
+
+
 instruction : NOINSTR
-| IF exprD THEN instruction+ (ELSE instruction+)? DONE
-| WHILE exprD DO instruction+ DONE
+| ifInstr
+| whileInstr
 | setVariable
 | COMPUTE exprD
 | NEXT action
