@@ -61,10 +61,10 @@ public class Stack {
 
 
     private void decomposeStack() {
-        LOG.debug("Stack "+this+": "+stack);
+        LOG.trace("Stack "+this+": "+stack);
         for (String s : operators) {
             int index = 0;
-            LOG.debug("Stack before operator "+s+" "+stack);
+            LOG.trace("Stack before operator "+s+" "+stack);
             while( index < stack.size()){
                 if(stack.get(index).toString().equals(s)){
 
@@ -130,7 +130,7 @@ public class Stack {
 
 
             }
-            LOG.debug("Stack after: "+stack);
+            LOG.trace("Stack after: "+stack);
         }
     }
 

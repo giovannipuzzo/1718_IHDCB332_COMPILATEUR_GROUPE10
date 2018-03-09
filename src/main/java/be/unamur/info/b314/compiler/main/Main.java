@@ -150,12 +150,12 @@ public class Main {
 
     private CommonTokenStream Lexer() throws IOException, ParseCancellationException {
         // Get Lexer from input
-        LOG.debug("Parsing lexer");
+        LOG.debug("Parsing lexer...");
         InputStream inputS = new FileInputStream (this.inputFile);
         ANTLRInputStream antInputS = new ANTLRInputStream (inputS);
         B314Lexer b314Lexer = new B314Lexer (antInputS);
         b314Lexer.addErrorListener(MyConsoleErrorListener.getInstance());
-        LOG.debug("Parsing input");
+        LOG.debug("Parsing input...");
         CommonTokenStream comTokenS = new CommonTokenStream (b314Lexer);
         LOG.debug("Parsing lexer done");
         return comTokenS;
@@ -163,7 +163,7 @@ public class Main {
 
     private ParseTree Parse(CommonTokenStream comTokenS) {
         // Get abstract syntax tree
-        LOG.debug("Parsing");
+        LOG.debug("Parsing...");
         B314Parser b314Parser = new B314Parser (comTokenS);
         b314Parser.addErrorListener(MyConsoleErrorListener.getInstance());
         ParseTree tree = b314Parser.b314();
