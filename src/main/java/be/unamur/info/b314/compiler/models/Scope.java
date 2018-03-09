@@ -19,6 +19,10 @@ public class Scope {
     private Map<String,Class> typeTable;
     private Map<String,ArrayList<Integer>>  sizeOfArray;
 
+    public boolean isDefined(String varName){
+        return symbolTable.containsKey(varName);
+    }
+
     public Scope(){
         this(0);
     }

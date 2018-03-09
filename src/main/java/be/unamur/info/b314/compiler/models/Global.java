@@ -27,12 +27,16 @@ public class Global extends Scope{
     }
 
     public void declareFunction(String name, Class type){
-        if(scopes.containsKey(name)){
+        if(funcs.containsKey(name)){
             throw new CompilationException("The function with name "+name+" already exists!");
-        }else{
+        }
+        if(this.isDefined(name)){
+            throw new CompilationException("The name "+name+" is already used!");
+        }
+
             putFunct(name, type);
             putScope(name, new Scope());
-        }
+
     }
 
     private void putFunct(String name, Class type) {

@@ -188,9 +188,17 @@ private int paren=0;
         LOG.trace(varName+" found as "+varType.getTypeName());
         if(scope.isArray(varName)){
             ArrayList<Integer>  size = scope.getSizeOfArray(varName);
+            LOG.trace("Analyzing array sizes of dimensions");
             if(ctx.exprD().size() != size.size()){
                 throw new CompilationException("Bad dimension of array "+varName+" (expected "+size.size()+" got "+ctx.exprD().size()+")");
-            }
+            }/*
+            for(int i=0;i<size.size();i++){
+                LOG.trace("Analyzing ARRAY types as indexes.");
+                TypeForB314 type = visit(ctx.exprD(i));
+                if(!type.isInteger()){
+                    throw new CompilationException("Wrong type in array index! Expected Integer, got "+type);
+                }
+            }*/
         }
         return new TypeForB314(varType);
     }
