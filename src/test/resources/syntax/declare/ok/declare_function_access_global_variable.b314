@@ -1,0 +1,14 @@
+declare and retain
+    t as boolean;
+    f as function(): boolean
+        do
+            while t do
+                skip
+            done
+        return t
+    done
+    when your turn
+        by default
+        do
+            skip
+        done

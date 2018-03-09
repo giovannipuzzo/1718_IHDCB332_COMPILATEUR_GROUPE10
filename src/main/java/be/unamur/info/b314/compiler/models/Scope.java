@@ -147,6 +147,7 @@ public class Scope {
             throwAlreadyUsedException(varName);
         }else{
             typeTable.put(varName, type);
+            LOG.trace("Table now contains "+typeTable);
         }
     }
 
@@ -160,6 +161,7 @@ public class Scope {
      * @return the type of the variable
      */
     public Class getType(String varName) {
+        LOG.trace("TypeTable contains "+typeTable);
         if(typeTable.containsKey(varName)){
             LOG.trace("Found variable "+varName +" as "+typeTable.get(varName).getSimpleName());
             return typeTable.get(varName);

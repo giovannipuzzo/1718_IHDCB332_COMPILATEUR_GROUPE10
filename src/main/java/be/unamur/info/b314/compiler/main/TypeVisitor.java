@@ -238,7 +238,7 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
     }
 
     @Override
-    public TypeForB314 visitIfInstrWorld(B314Parser.IfInstrWorldContext ctx) {
+    public TypeForB314 visitIfInstrWorld(B314Parser.IfInstrWorldContext ctx ){
         if(!visit(ctx.exprD()).isBoolean()){
             throw new CompilationException("Condition of if must be boolean");
         }
@@ -381,18 +381,28 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
         }
         LOG.trace("Will now declare function "+ctx.ID() +" as "+type);
         scope.declareFunction(ctx.ID().toString(), type.getForB314());
+//STORE LOCAL DECLARATIONS IN FUNCTION SCOPE
+        scope.startFunction(ctx.ID().getText());
+        for (B314Parser.VarDeclContext vdc: ctx.varDecl()) {
+            LOG.trace("Checking in-function declaration "+vdc.getText());
+            visit(vdc);
+        }
+//COMPARE RETURN TYPE AND ANNOUNCED RETURN TYPE
         TypeForB314 returned;
         if(ctx.exprD()==null){
-               returned = TypeForB314.NOTHING;
+            returned = TypeForB314.NOTHING;
         }else {
             returned = visit(ctx.exprD());
         }
         if(!returned.equals(type)){
             throw new CompilationException("Bad return type for function! Declared "+type+" but returned "+returned);
         }
-        for (B314Parser.VarDeclContext vdc: ctx.varDecl()) {
-            visitVarDecl(vdc, scope.getFunctionScope(ctx.ID().getText()));
+//CHECK FUNCTION INSTRUCTIONS
+        for(B314Parser.InstructionContext instr : ctx.instruction()){
+            visit(instr);
         }
+        scope.endFunction();
+
         return type;
     }
 
