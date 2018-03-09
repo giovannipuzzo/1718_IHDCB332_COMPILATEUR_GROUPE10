@@ -64,10 +64,19 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
 
 
     @Override
+    /**
+     * Visit a exprD with a new Stack
+     */
     public TypeForB314 visitExprD(B314Parser.ExprDContext ctx) {
         return visitExprDWithStack(ctx, new Stack());
     }
 
+    /**
+     * Implementation of visit exprD with stack
+     * @param ctx the context from the source
+     * @param stack the stack from previous parsing
+     * @return the result of the analyze
+     */
     public TypeForB314 visitExprDWithStack(B314Parser.ExprDContext ctx, Stack stack) {
 
         //FIRST WE CHECK THE SIMPLE TYPES

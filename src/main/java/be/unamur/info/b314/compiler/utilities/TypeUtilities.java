@@ -16,14 +16,30 @@ public class TypeUtilities {
 
     private static final Logger LOG = LoggerFactory.getLogger(TypeUtilities.class);
     private TypeUtilities() {}
+
+    /**
+     * Get a static access to the utilities
+     * @return an instance of TypeUtilities
+     */
     public static TypeUtilities getInstance () {
         return instance;
     }
 
+    /**
+     * Check if value is of an accepted type
+     * @param value the Class to check
+     * @return true if the type is valid, false if not.
+     */
     public boolean isCorrectType (Class value) {
         return this.isBooleanType(value) || this.isIntegerType(value) || this.isSquareType(value);
     }
 
+    /**
+     * Util class checking if class if type scalar or no
+     * @param text the string from grammar
+     * @return the primitive class of the scalar
+     * @throws CompilationException if the type is unknown
+     */
     public Class determineScalarType(String text){
         switch (text){
             case "integer":
@@ -38,16 +54,37 @@ public class TypeUtilities {
         }
     }
 
+    /**
+     * Check if a primitive type is boolean
+     * @param type the class to check
+     * @return true if boolean, false if not
+     */
     public boolean isBooleanType(Class type) {
         return type.equals(Boolean.class);
     }
+
+    /**
+     * Check if a primitive type is integer
+     * @param type the class to check
+     * @return true if integer, false if not
+     */
     public boolean isIntegerType(Class type) {
         return type.equals( Integer.class);
-    }
+    }/**
+     * Check if a primitive type is square
+     * @param type the class to check
+     * @return true if square, false if not
+     */
     public boolean isSquareType(Class type){
         return type.equals(Square.class);
     }
 
+    /**
+     * Determine the sizes of an array
+     * @param type the ParseTree containing the type
+     * @return an ArrayList of Integer containing an integer by dimension representing its size.
+     * @throws  CompilationException if the size is not between 1 and 2
+     */
     public ArrayList<Integer> determineSize(ParseTree type) {
         ArrayList<Integer> size = new ArrayList<>();
         switch (type.getChildCount()){
