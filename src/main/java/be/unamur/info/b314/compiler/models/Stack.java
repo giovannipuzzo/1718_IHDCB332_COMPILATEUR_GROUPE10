@@ -124,8 +124,9 @@ public class Stack {
                             break;
 
                     }
+                }else {
+                    index++;
                 }
-                index++;
 
 
             }
