@@ -1,0 +1,12 @@
+declare and retain
+    bool as boolean;
+    int as integer;
+when your turn
+by default
+    do
+        set int to (-12 - 2) * grid size - int
+        set int to map count - radio count + ammo count % fruits count - soda count
+        set int to 0 + 2 * 1
+        set int to 12 + latitude % life + int
+    done
+
