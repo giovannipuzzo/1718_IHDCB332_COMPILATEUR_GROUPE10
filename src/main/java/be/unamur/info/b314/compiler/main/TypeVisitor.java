@@ -1,14 +1,11 @@
 package be.unamur.info.b314.compiler.main;
 
 import be.unamur.info.b314.compiler.exception.CompilationException;
-import be.unamur.info.b314.compiler.models.Pushable;
-import be.unamur.info.b314.compiler.models.Square;
+import be.unamur.info.b314.compiler.models.*;
 import be.unamur.info.b314.compiler.utilities.Operator;
 import be.unamur.info.b314.compiler.utilities.PrinterUtilities;
 import be.unamur.info.b314.compiler.B314BaseVisitor;
 import be.unamur.info.b314.compiler.B314Parser;
-import be.unamur.info.b314.compiler.models.Global;
-import be.unamur.info.b314.compiler.models.TypeForB314;
 import be.unamur.info.b314.compiler.utilities.TypeUtilities;
 import org.antlr.v4.runtime.tree.ParseTree;
 import org.antlr.v4.runtime.tree.TerminalNode;
@@ -22,13 +19,9 @@ import java.util.Objects;
  * TypeVisitor working with Type For B314.
  */
 public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
-    private TypeForB314 resolved=null;
-    private ArrayList<Pushable> stack;
     private Global scope;
     private static final Logger LOG = LoggerFactory.getLogger(Main.class);
-private int paren=0;
     TypeVisitor(Global scope){
-        this.stack = null;
         this.scope = scope;
         PrinterUtilities.getInstance().initialize();
     }
@@ -57,9 +50,8 @@ private int paren=0;
     @Override
     public TypeForB314 visitNameOfSet(B314Parser.NameOfSetContext ctx) {
         TypeForB314 exprG = this.visit(ctx.exprG());
-        TypeForB314 exprD = this.visit(ctx.exprD());
+        TypeForB314 exprD = visitExprDWithStack(ctx.exprD(), new Stack());
         LOG.trace("End of visit.");
-        resolved = null;
         if(exprG.getForB314() == exprD.getForB314()){
             LOG.trace("Type "+exprD.getForB314().getTypeName()+" is equal to "+exprG.getForB314().getTypeName());
             return  TypeForB314.NOTHING;
@@ -73,10 +65,11 @@ private int paren=0;
 
     @Override
     public TypeForB314 visitExprD(B314Parser.ExprDContext ctx) {
+        return visitExprDWithStack(ctx, new Stack());
+    }
 
-        if(this.stack == null){
-            stack = new ArrayList<>();
-        }
+    public TypeForB314 visitExprDWithStack(B314Parser.ExprDContext ctx, Stack stack) {
+
         //FIRST WE CHECK THE SIMPLE TYPES
 
         TypeForB314 t=null;
@@ -93,7 +86,7 @@ private int paren=0;
 
         if(ctx.exprBool() != null){
             LOG.trace("ExprBool here "+ctx.exprBool().getText());
-             t =  visit(ctx.exprBool());
+                t = visit(ctx.exprBool());
         }
 
         if(ctx.exprG()!= null){
@@ -108,75 +101,53 @@ private int paren=0;
 
         //CASE PARENTHESES
         if(ctx.LPAREN() != null && ctx.RPAREN()!= null && ctx.ID() == null){
-            paren++;
-            int origin = stack.size();
             LOG.trace("Descending into parentheses: "+ ctx.exprD(0).getText());
-            visit(ctx.exprD(0));
-            //t =  visit(ctx.exprD(0));
-            int target = stack.size();
-            for(int i=0; i<target-origin;i++){
-                LOG.trace("FROMPAR "+stack.get(origin+i));
-            }
-            TypeUtilities.decompose(stack, origin, target);
-            t= (TypeForB314) stack.get(origin);
-            stack.remove(origin);
-            paren--;
+            t =visitExprDWithStack(ctx.exprD(0), new Stack());
         }
 
-        stack.add(t);
-        LOG.trace("Put in stack.");
+        stack.addType(t);
+        LOG.trace("Put "+t+" in stack.");
 
         if(ctx.operation()!= null){
             LOG.trace("put "+ctx.operation().getText());
-            stack.add(new Operator(ctx.operation().getText()));
-            visit(ctx.exprD(0));
+            stack.addOperator(new Operator(ctx.operation().getText()));
+            TypeForB314 type = visitExprDWithStack(ctx.exprD(0), stack);
+            LOG.trace("Resolved after operator "+type);
         }
 
 
         if(ctx.operator()!= null){
             LOG.trace("put "+ctx.operator().getText());
-            stack.add(new Operator(ctx.operator().getText()));
-            visit(ctx.exprD(0));
+            stack.addOperator(new Operator(ctx.operator().getText()));
+            TypeForB314 type = visitExprDWithStack(ctx.exprD(0), stack);
+            LOG.trace("Resolved after operator "+type);
         }
 
 
-        if(ctx.operator()==null && ctx.operation() == null && paren == 0){
+        if(ctx.operator()==null && ctx.operation() == null){
             LOG.trace("Last type: "+t);
-            TypeUtilities.decompose(stack, 0 ,stack.size());
-            if(stack.size()==1){
-                 resolved =(TypeForB314) stack.get(0);
-                stack.clear();
-                LOG.trace("END OF LINE");
-                LOG.trace("RESOLVED: "+resolved);
-                return resolved;
-            }else{
-                throw new CompilationException("Stack corruption during parsing.");
-            }
         }
 
         if(t==null) {
             throw new CompilationException("No compatible type for exprD.");
         }else{
-            LOG.trace("Returning kekz "+t);
-            //return t;
-            if(resolved == null) {
-                return t;
-            }else{
-                return resolved;
-            }
+            return stack.decompose();
         }
 
 
     }
 
+
+
     @Override
     public TypeForB314 visitNameOfNotExprD(B314Parser.NameOfNotExprDContext ctx) {
         LOG.trace("Visiting "+ctx.getChild(1).getText());
-        stack.add(new Operator("not"));
-        if(visit(ctx.exprD()).getForB314()==Boolean.class){
+       // stack.add(new Operator("not")); not can be ignored, as it remains bool
+        TypeForB314 type = visitExprDWithStack(ctx.exprD(), new Stack());
+        if(type.isBoolean()){
             return new TypeForB314(Boolean.class);
         }else{
-            throw new CompilationException("Boolean type only for not expression");
+            throw new CompilationException("Boolean type only for <<not>> expression (got "+type+")");
         }
     }
 
@@ -270,14 +241,8 @@ private int paren=0;
 
     @Override
     public TypeForB314 visitNameOfExprCase(B314Parser.NameOfExprCaseContext ctx) {
-        TypeForB314 i = visit(ctx.exprD(0));
-        TypeForB314 j = visit(ctx.exprD(1));
-
-        if (stack.size() > 1) {
-            stack.remove(stack.size()-1);
-        }if (stack.size() >= 1) {
-            stack.remove(stack.size()-1);
-        }
+        TypeForB314 i = visitExprDWithStack(ctx.exprD(0), new Stack());
+        TypeForB314 j = visitExprDWithStack(ctx.exprD(1), new Stack());
         if(i.getForB314()== Integer.class && j.getForB314()==Integer.class) {
             return new TypeForB314(Square.class);
         }else{
