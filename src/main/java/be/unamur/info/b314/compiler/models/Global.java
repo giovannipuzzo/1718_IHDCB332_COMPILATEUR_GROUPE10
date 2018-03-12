@@ -103,7 +103,6 @@ public class Global extends Scope{
 
             putFunct(name, type);
             putScope(name, new Scope());
-            getFunctionScope(name).putType(name, TypeForB314.NOTHING.getForB314()); // The scope of the function knows himself, but stored as void so it cannot be assigned nor used
 
     }
 
@@ -118,6 +117,7 @@ public class Global extends Scope{
     private void putScope(String name, Scope scope) {
         if(!function_scopes.containsKey(name)){
             function_scopes.put(name, scope);
+            scope.putVar(name);
         }else{
             throw new CompilationException("A scope with name "+name+" has already been declared.");
         }

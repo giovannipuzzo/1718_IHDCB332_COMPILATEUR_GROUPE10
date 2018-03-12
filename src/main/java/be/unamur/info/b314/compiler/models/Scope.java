@@ -38,7 +38,7 @@ public class Scope {
         this.current = 0;
     }
 
-    private void putVar(String varName) {
+     void putVar(String varName) {
         if(this.symbolTable.containsKey(varName)) {
             throwAlreadyUsedException(varName);
         }
