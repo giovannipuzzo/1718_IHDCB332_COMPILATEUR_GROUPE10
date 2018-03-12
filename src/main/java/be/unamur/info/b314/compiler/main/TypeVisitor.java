@@ -263,10 +263,6 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
      */
     @Override
     public TypeForB314 visitVarDecl(B314Parser.VarDeclContext ctx){
-        return visitVarDecl(ctx, scope);
-    }
-
-    public TypeForB314 visitVarDecl(B314Parser.VarDeclContext ctx, Scope scope){
         String varName = ctx.ID().toString();
         ParseTree type = ctx.type().getChild(0);
         Class result;

@@ -71,10 +71,8 @@ public class Global extends Scope{
 
     @Override
     public Class getType(String varName) {
-        if(isInFunction() && isDefined(varName)){
-            try{
+        if(isInFunction() && current.isDefined(varName)){
             return current.getType(varName);
-            }catch (CompilationException e){LOG.trace("Wasn't in function scope.");}
         }
         return super.getType(varName);
     }
