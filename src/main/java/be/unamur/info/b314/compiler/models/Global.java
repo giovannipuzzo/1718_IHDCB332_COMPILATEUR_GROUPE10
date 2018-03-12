@@ -143,7 +143,7 @@ public class Global extends Scope{
      * @param name the name of the function
      * @return the scope of the function
      */
-    public Scope getFunctionScope(String name){
+    private Scope getFunctionScope(String name){
         if(!function_names.containsKey(name)){
             throw new CompilationException("Function "+name+" is not defined.");
         }
@@ -157,7 +157,7 @@ public class Global extends Scope{
      * Check if currently analyzing a function
      * @return true if in function, false if not
      */
-    public boolean isInFunction() {
+    private boolean isInFunction() {
         return ! (current==null);
     }
 
@@ -176,17 +176,10 @@ public class Global extends Scope{
         return function_scopes;
     }
 
-    public void setScopesTable(Map<String, Scope> scopes) {
-        this.function_scopes = scopes;
-    }
-
     private Map<String, Class> getFuncsTable() {
         return function_names;
     }
 
-    public void setFuncsTable(Map<String, Class> funcs) {
-        this.function_names = funcs;
-    }
 
     @Override
     public boolean equals(Object o) {
