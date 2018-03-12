@@ -31,15 +31,11 @@ public class Scope {
     /**
      * Create an empty scope
      */
-    public Scope(){
-        this(0);
-    }
-
-    public Scope(int current){
+    Scope(){
         this.symbolTable = new HashMap<>();
         this.typeTable = new HashMap<>();
         this.sizeOfArray = new HashMap<>();
-        this.current = current;
+        this.current = 0;
     }
 
     private void putVar(String varName) {
@@ -56,20 +52,12 @@ public class Scope {
         return current;
     }
 
-    public void setCurrent(int current) {
-        this.current = current;
-    }
-
     private Map<String, Integer> getSymbolTable() {
         return symbolTable;
     }
 
     private Map<String, Class> getTypeTable() {
         return typeTable;
-    }
-
-    private void setTypeTable(Map<String, Class> typeTable) {
-        this.typeTable = typeTable;
     }
 
     /**
