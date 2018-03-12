@@ -281,7 +281,7 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
             scope.putArray(varName, result, size);
         }
 
-        return TypeForB314.NOTHING;
+        return new TypeForB314(Void.class);
     }
 
     @Override
