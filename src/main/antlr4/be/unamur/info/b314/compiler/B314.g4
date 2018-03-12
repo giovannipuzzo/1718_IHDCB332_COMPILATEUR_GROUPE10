@@ -9,7 +9,7 @@ b314 : b314Strategy #Strategy
 ;
 
 // declare and retain arena as square[x, x];
-b314World : DECLARE AND RETAIN (varDecl SEMICOLON | fctDecl)* declareArena (varDecl SEMICOLON | fctDecl)*  BY DEFAULT DO worldInstruction+ DONE
+b314World : DECLARE AND RETAIN (varDecl SEMICOLON | fctDecl)* declareArena (varDecl SEMICOLON | fctDecl)*  BY DEFAULT DO worldInstruction+ DONE EOF
 ;
 
 declareArena:  ARENA AS SQUARE LBRACKET POSITIVE COMMA POSITIVE RBRACKET SEMICOLON;
@@ -49,7 +49,7 @@ popWorld: SET ARENA LBRACKET exprD COMMA exprD RBRACKET TO content #NameOfPopWor
 
 setVariable: SET exprG TO exprD #NameOfSet;
 
-b314Strategy  : DECLARE AND RETAIN (varDecl SEMICOLON | fctDecl | impDecl)* WHEN YOUR TURN (clauseWhen)*clauseDefault
+b314Strategy  : DECLARE AND RETAIN (varDecl SEMICOLON | fctDecl | impDecl)* WHEN YOUR TURN (clauseWhen)*clauseDefault EOF
 ;
 
 clauseDefault : BY DEFAULT instrBloc;

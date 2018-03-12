@@ -1,8 +1,7 @@
 declare and retain
 when your turn
 by default do
-    skip
-done
 while true do
     skip
+done
 done
