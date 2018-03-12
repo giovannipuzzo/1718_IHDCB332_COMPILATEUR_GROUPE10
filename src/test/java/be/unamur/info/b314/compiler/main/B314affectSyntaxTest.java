@@ -23,6 +23,7 @@ public class B314affectSyntaxTest {
             LOG.info(String.format("Starting test: %s()...",
                     description.getMethodName()));
         }
+    ;
     };
 
     //
@@ -61,10 +62,6 @@ public class B314affectSyntaxTest {
     //
     // Serie affect KO
     //
-    @Test
-    public void testaffect_affect_square_negative_ko() throws Exception {
-        CompilerTestHelper.launchCompilation("/syntax/affect/ko/affect_square_negative.b314", testFolder.newFile(), false, "affect: affect_square_negative");
-    }
 
     @Test
     public void testaffect_affect_arena_from_strategy_ko() throws Exception {

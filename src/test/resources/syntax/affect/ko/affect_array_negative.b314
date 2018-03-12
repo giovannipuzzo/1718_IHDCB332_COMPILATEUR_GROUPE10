@@ -1,7 +1,0 @@
-declare and retain
-    table as integer [27 , 27];
-    when your turn
-    by default
-     do
-       set table [-1, 10] to stone /* negative access not allowed*/
-    done
