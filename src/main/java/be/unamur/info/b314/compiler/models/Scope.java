@@ -20,25 +20,19 @@ public class Scope {
     private Map<String,ArrayList<Integer>>  sizeOfArray;
 
     /**
-     * Check if a symbol is defined
-     * @param varName the symbol to research
-     * @return true if the symbol exists, false if not
-     */
-    public boolean isDefined(String varName){
-        return symbolTable.containsKey(varName);
-    }
-
-    /**
      * Create an empty scope
      */
-    Scope(){
+    public Scope(){
         this.symbolTable = new HashMap<>();
         this.typeTable = new HashMap<>();
         this.sizeOfArray = new HashMap<>();
         this.current = 0;
     }
-
-     void putVar(String varName) {
+    /**
+     *
+     * @param varName
+     */
+    public void putVar(String varName) {
         if(this.symbolTable.containsKey(varName)) {
             throwAlreadyUsedException(varName);
         }
@@ -47,19 +41,6 @@ public class Scope {
             current++;
         }
     }
-
-    public int getCurrent() {
-        return current;
-    }
-
-    private Map<String, Integer> getSymbolTable() {
-        return symbolTable;
-    }
-
-    private Map<String, Class> getTypeTable() {
-        return typeTable;
-    }
-
     /**
      * Get the size of an array
      * @param varName the name of the array
@@ -76,20 +57,18 @@ public class Scope {
             return sizeOfArray.get(varName);
         }
     }
-
     /**
      * Check if a variable is an array
      * @param name the name of the variable to check
      * @return true if array, false if not
      */
-    public boolean isArray(String name){
-        return sizeOfArray.containsKey(name);
-    }
-
-    private Map<String, ArrayList<Integer>> getArraySizeTable() {
-        return sizeOfArray;
-    }
-
+    public boolean isArray(String name){ return ((name != null && !name.isEmpty()) && sizeOfArray.containsKey(name)); }
+    /**
+     * Check if a symbol is defined
+     * @param varName the symbol to research
+     * @return true if the symbol exists, false if not
+     */
+    public boolean isDefined(String varName){ return (varName != null && !varName.isEmpty() && symbolTable.containsKey(varName)); }
     /**
      * Register an array with a name, a type and a size.
       * @param varName the name of the array to register
@@ -105,23 +84,6 @@ public class Scope {
             sizeOfArray.put(varName, size);
         }
     }
-
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (!(o instanceof Scope)) return false;
-        Scope scope = (Scope) o;
-        return getCurrent() == scope.getCurrent() &&
-                Objects.equals(this.getSymbolTable(), scope.getSymbolTable()) &&
-                Objects.equals(this.getTypeTable(), scope.getTypeTable()) &&
-                Objects.equals(this.getArraySizeTable(), scope.getArraySizeTable());
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hash(getCurrent(), getSymbolTable(), getTypeTable(), getArraySizeTable());
-    }
-
     /**
      * Register a variable with a type
      * @param varName the name of the variable
@@ -139,9 +101,7 @@ public class Scope {
         }
     }
 
-    private void throwAlreadyUsedException(String varName){
-        throw new CompilationException("Variable " + varName + " with the same name exist.");
-    }
+    private void throwAlreadyUsedException(String varName){ throw new CompilationException("Variable " + varName + " with the same name exist."); }
 
     /**
      * Get the type of a variable
@@ -157,5 +117,81 @@ public class Scope {
             throw new CompilationException("Undefined variable: "+varName);
         }
     }
+
+    /**
+     *
+     * @return
+     */
+    public Map<String, ArrayList<Integer>> getArraySizeTable() {
+        return sizeOfArray;
+    }
+
+    /**
+     * Getter
+     * @return
+     */
+    public int getCurrent() {
+        return current;
+    }
+
+    /**
+     * Getter
+     * @return
+     */
+    public Map<String, Integer> getSymbolTable() {
+        return symbolTable;
+    }
+
+    /**
+     * Getter
+     * @return
+     */
+    public Map<String, Class> getTypeTable() {
+        return typeTable;
+    }
+
+    /**
+     * Getter
+     * @param current
+     */
+    public void setCurrent(int current) { this.current = current; }
+
+    /**
+     * Setter
+     * @param typeTable
+     */
+    public void setTypeTable(Map<String, Class> typeTable) { this.typeTable = typeTable; }
+
+    /***
+     * Setter
+     * @param sizeOfArray
+     */
+    public void setSizeOfArray(Map<String, ArrayList<Integer>> sizeOfArray) { this.sizeOfArray = sizeOfArray; }
+
+    /**
+     * Compare object
+     * @param o
+     * @return
+     */
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Scope)) return false;
+        Scope scope = (Scope) o;
+        return getCurrent() == scope.getCurrent() &&
+                Objects.equals(this.getSymbolTable(), scope.getSymbolTable()) &&
+                Objects.equals(this.getTypeTable(), scope.getTypeTable()) &&
+                Objects.equals(this.getArraySizeTable(), scope.getArraySizeTable());
+    }
+
+    /**
+     * generate hashCode
+     * @return
+     */
+    @Override
+    public int hashCode() {
+        return Objects.hash(getCurrent(), getSymbolTable(), getTypeTable(), getArraySizeTable());
+    }
+
 
 }

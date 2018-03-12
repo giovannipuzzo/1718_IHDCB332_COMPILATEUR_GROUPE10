@@ -21,7 +21,8 @@ import java.util.Objects;
 public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
     private Global scope;
     private static final Logger LOG = LoggerFactory.getLogger(Main.class);
-    TypeVisitor(Global scope){
+
+   public  TypeVisitor(Global scope){
         this.scope = scope;
         PrinterUtilities.getInstance().initialize();
     }
@@ -144,9 +145,6 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
 
     }
 
-
-
-
     @Override
     public TypeForB314 visitNameOfNotExprD(B314Parser.NameOfNotExprDContext ctx) {
         LOG.trace("Visiting "+ctx.getChild(1).getText());
@@ -205,7 +203,7 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
 
     @Override
     public TypeForB314 visitArray(B314Parser.ArrayContext ctx) {
-        LOG.trace("ArAAAAY");
+        LOG.trace("Array");
         return super.visitArray(ctx);
     }
 
@@ -242,7 +240,6 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
         }
         return new TypeForB314(Void.class);
     }
-
 
 
     @Override
@@ -310,7 +307,6 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
             throw new CompilationException("The indexes of an array have to be integer. Got "+i.getForB314().getName() + " and "+j.getForB314().getName());
         }
     }
-
 
 
     @Override
@@ -400,26 +396,6 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
         return type;
     }
 
-
-
-    private Global getScope() {
-        return scope;
-    }
-
-
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (!(o instanceof TypeVisitor)) return false;
-        TypeVisitor that = (TypeVisitor) o;
-        return Objects.equals(getScope(), that.getScope());
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hash(getScope());
-    }
-
     @Override
     public TypeForB314 visitNameOfPlus(B314Parser.NameOfPlusContext ctx) {
         return new TypeForB314(Integer.class);
@@ -474,4 +450,24 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
         LOG.trace("visit EQUALS "+ctx.parent.getParent().getChildCount());
         return new TypeForB314(Integer.class);
     }
+
+    public Global getScope() {
+        return scope;
+    }
+
+    public void setScope(Global scope) { this.scope = scope; }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof TypeVisitor)) return false;
+        TypeVisitor that = (TypeVisitor) o;
+        return Objects.equals(getScope(), that.getScope());
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(getScope());
+    }
+
 }

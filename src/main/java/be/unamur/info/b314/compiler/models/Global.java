@@ -172,14 +172,17 @@ public class Global extends Scope{
         current = null;
     }
 
-    private Map<String, Scope> getScopesTable() {
+    public Map<String, Scope> getScopesTable() {
         return function_scopes;
     }
 
-    private Map<String, Class> getFuncsTable() {
+    public Map<String, Class> getFuncsTable() {
         return function_names;
     }
 
+    public void setFunction_scopes(Map<String, Scope> function_scopes) { this.function_scopes = function_scopes; }
+
+    public void setFunction_names(Map<String, Class> function_names) { this.function_names = function_names; }
 
     @Override
     public boolean equals(Object o) {

@@ -59,7 +59,9 @@ public class Stack {
         return resolved;
     }
 
-
+    /**
+     *
+     */
     private void decomposeStack() {
         LOG.trace("Stack "+this+": "+stack);
         for (String s : operators) {
@@ -132,6 +134,46 @@ public class Stack {
             }
             LOG.trace("Stack after: "+stack);
         }
+    }
+
+    /**
+     *
+     * @return
+     */
+    public static String[] getOperators() {
+        return operators;
+    }
+
+    /**
+     *
+     * @param operators
+     */
+    public static void setOperators(String[] operators) {
+        Stack.operators = operators;
+    }
+
+    /**
+     *
+     * @param resolved
+     */
+    public void setResolved(TypeForB314 resolved) {
+        this.resolved = resolved;
+    }
+
+    /**
+     *
+     * @return
+     */
+    public ArrayList<Pushable> getStack() {
+        return stack;
+    }
+
+    /**
+     *
+     * @param stack
+     */
+    public void setStack(ArrayList<Pushable> stack) {
+        this.stack = stack;
     }
 
 }

@@ -40,13 +40,21 @@ public class TypeForB314 extends Pushable{
             throw new CompilationException("Wrong data type : "+type.getCanonicalName()+" is not a allowed type.");
     }
 
-
+    /**
+     *
+     * @return
+     */
     @Override
     public String toString(){
         return "TYPE_"+type.getSimpleName();
     }
 
-@Override
+    /***
+     *
+     * @param t
+     * @return
+     */
+    @Override
     public boolean equals(Object t){
         if(!(t instanceof TypeForB314)){
             return false;
