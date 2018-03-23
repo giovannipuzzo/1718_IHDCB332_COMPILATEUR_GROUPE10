@@ -150,23 +150,6 @@ public class Scope {
         return typeTable;
     }
 
-    /**
-     * Getter
-     * @param current
-     */
-    public void setCurrent(int current) { this.current = current; }
-
-    /**
-     * Setter
-     * @param typeTable
-     */
-    public void setTypeTable(Map<String, Class> typeTable) { this.typeTable = typeTable; }
-
-    /***
-     * Setter
-     * @param sizeOfArray
-     */
-    public void setSizeOfArray(Map<String, ArrayList<Integer>> sizeOfArray) { this.sizeOfArray = sizeOfArray; }
 
     /**
      * Compare object

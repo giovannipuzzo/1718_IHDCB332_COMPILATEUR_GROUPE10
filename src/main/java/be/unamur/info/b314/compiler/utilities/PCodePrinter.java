@@ -70,6 +70,10 @@ public class PCodePrinter {
         writer.printf("cup %d @%s", paramCount, name).println();
     }
 
+    /**
+     * Set the size of the stack
+     * @param spValue
+     */
     public void printSetStackPointer(int spValue) {
         writer.printf("ssp %d", spValue).println();
     }
@@ -86,6 +90,10 @@ public class PCodePrinter {
         writer.println("stp");
     }
 
+    /**
+     * Print a P-CODE comment
+     * @param comment
+     */
     public void printComments(String comment) {
         writer.printf("; %s", comment).println();
     }
@@ -157,6 +165,9 @@ public class PCodePrinter {
         writer.println("read");
     }
 
+    /**
+     * Print Stack
+     */
     public void printPrin() {
         writer.println("prin");
     }

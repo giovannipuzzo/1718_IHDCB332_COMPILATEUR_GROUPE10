@@ -20,7 +20,7 @@ import java.util.Objects;
  */
 public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
     private Global scope;
-    private static final Logger LOG = LoggerFactory.getLogger(Main.class);
+    private static final Logger LOG = LoggerFactory.getLogger(TypeVisitor.class);
 
    public  TypeVisitor(Global scope){
         this.scope = scope;

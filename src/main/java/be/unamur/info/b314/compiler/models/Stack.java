@@ -136,44 +136,4 @@ public class Stack {
         }
     }
 
-    /**
-     *
-     * @return
-     */
-    public static String[] getOperators() {
-        return operators;
-    }
-
-    /**
-     *
-     * @param operators
-     */
-    public static void setOperators(String[] operators) {
-        Stack.operators = operators;
-    }
-
-    /**
-     *
-     * @param resolved
-     */
-    public void setResolved(TypeForB314 resolved) {
-        this.resolved = resolved;
-    }
-
-    /**
-     *
-     * @return
-     */
-    public ArrayList<Pushable> getStack() {
-        return stack;
-    }
-
-    /**
-     *
-     * @param stack
-     */
-    public void setStack(ArrayList<Pushable> stack) {
-        this.stack = stack;
-    }
-
 }
