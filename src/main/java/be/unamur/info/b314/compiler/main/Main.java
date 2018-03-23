@@ -185,34 +185,34 @@ public class Main {
         if(tree == null) new ParseCancellationException("tree null");
         if(this.outputFile != null) printer = new PCodePrinter(outputFile);
         else new ParseCancellationException("OutputFile null");
-        this.parseVisit(tree);
-        this.parsePCode(tree,printer);
+        Global scope = new Global();
+        this.parseVisit(tree, scope);
+        this.parsePCode(tree,printer, scope);
         printer.flush();
         printer.close();
     }
 
     /**
      * Check Type
-     * @param Tree
+     * @param tree
      */
-    private void parseVisit(ParseTree Tree){
+    private void parseVisit(ParseTree tree, Global scope){
         TypeVisitor typeVisitor = null;
-        if(Tree == null) new ParseCancellationException("Tree null");
-        Global scope = new Global();
+        if(tree == null) new ParseCancellationException("Tree null");
         if(scope != null) typeVisitor = new TypeVisitor(scope);
         else new ParseCancellationException("scope null");
-        typeVisitor.visit(Tree);
+        typeVisitor.visit(tree);
     }
 
     /**
      * PCODE
-     * @param Tree
+     * @param tree
      * @param print
      */
-    private void parsePCode(ParseTree Tree, PCodePrinter print){
-        if(Tree != null && print != null) {
-            PCodeVisitor visitor = new PCodeVisitor(print);
-            visitor.visit(Tree);
+    private void parsePCode(ParseTree tree, PCodePrinter print, Global scope){
+        if(tree != null && print != null) {
+            PCodeVisitor visitor = new PCodeVisitor(print, scope);
+            visitor.visit(tree);
         }else new ParseCancellationException("Tree or print null");
     }
 

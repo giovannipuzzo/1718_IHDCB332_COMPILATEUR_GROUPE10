@@ -2,6 +2,7 @@ package be.unamur.info.b314.compiler.main;
 
 import be.unamur.info.b314.compiler.B314BaseVisitor;
 import be.unamur.info.b314.compiler.B314Parser;
+import be.unamur.info.b314.compiler.models.Global;
 import be.unamur.info.b314.compiler.models.TypeForB314;
 import be.unamur.info.b314.compiler.utilities.PCodePrinter;
 import be.unamur.info.b314.compiler.utilities.PrinterUtilities;
@@ -13,10 +14,11 @@ public class PCodeVisitor extends B314BaseVisitor<Object>{
 
     private final PCodePrinter printer;
     private final String PCODE="PCODE: ";
+    private Global scope;
     private static final Logger LOG = LoggerFactory.getLogger(PCodeVisitor.class);
-
-    public PCodeVisitor(PCodePrinter printer)
+    public PCodeVisitor( PCodePrinter printer, Global scope)
     {
+        this.scope = scope;
         this.printer = printer;
     }
 
@@ -35,6 +37,24 @@ public class PCodeVisitor extends B314BaseVisitor<Object>{
         PrinterUtilities.getInstance().beginProgram(printer);
         super.visitStrategy(ctx);
         PrinterUtilities.getInstance().endProgram(printer);
+        return TypeForB314.NOTHING;
+    }
+
+
+    @Override
+    public Object visitClauseDefault(B314Parser.ClauseDefaultContext ctx) {
+        LOG.trace(PCODE+"Default clause");
+        if(ctx.instrBloc()!=null){
+            this.visit(ctx.instrBloc());
+        }
+        return TypeForB314.NOTHING;
+    }
+
+    @Override
+    public Object visitInstruction(B314Parser.InstructionContext ctx) {
+        if(ctx.NOINSTR()!=null){
+            printer.printUnconditionalJump("stop");
+        }
         return TypeForB314.NOTHING;
     }
 }
