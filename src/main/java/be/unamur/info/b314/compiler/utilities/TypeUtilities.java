@@ -13,7 +13,7 @@ import java.util.ArrayList;
 
 public class TypeUtilities {
     private static final TypeUtilities instance = new TypeUtilities();
-
+    private ArrayList<Integer> size = new ArrayList<>();
     private static final Logger LOG = LoggerFactory.getLogger(TypeUtilities.class);
     private TypeUtilities() {}
 
@@ -42,11 +42,11 @@ public class TypeUtilities {
      */
     public Class determineScalarType(String text){
         switch (text){
-            case "integer":
+            case Properties.integer:
                 return Integer.class;
-            case "boolean":
+            case Properties.bool:
                 return Boolean.class;
-            case "square":
+            case Properties.square:
                 return Square.class;
             default:
                 throw new CompilationException(text+" is not a known type.");
@@ -86,21 +86,25 @@ public class TypeUtilities {
      * @throws  CompilationException if the size is not between 1 and 2
      */
     public ArrayList<Integer> determineSize(ParseTree type) {
-        ArrayList<Integer> size = new ArrayList<>();
         switch (type.getChildCount()){
             case 4:
-                size.add(Integer.parseInt(type.getChild(2).getText()));
+                add(2,type);
                 LOG.trace("Dimension: "+size.get(0));
                 break;
             case 6:
-                size.add(Integer.parseInt(type.getChild(2).getText()));
-                size.add(Integer.parseInt(type.getChild(4).getText()));
+                add(2,type);
+                add(4,type);
                 LOG.trace("Dimensions: "+size.get(0)+", "+size.get(1));
                 break;
             default:
                 throw new CompilationException("Table dimension not between 1 and 2.");
         }
         return size;
+    }
+
+    private boolean add(int index ,ParseTree type){
+        if(type != null && size != null) return size.add(Integer.parseInt(type.getChild(index).getText()));
+        else throw new CompilationException("ArrayList null");
     }
 
 

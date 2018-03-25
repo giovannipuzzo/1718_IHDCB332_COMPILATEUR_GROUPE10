@@ -2,6 +2,7 @@ package be.unamur.info.b314.compiler.models;
 
 import be.unamur.info.b314.compiler.exception.CompilationException;
 import be.unamur.info.b314.compiler.utilities.Operator;
+import be.unamur.info.b314.compiler.utilities.PrinterUtilities;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -69,60 +70,45 @@ public class Stack {
             LOG.trace("Stack before operator "+s+" "+stack);
             while( index < stack.size()){
                 if(stack.get(index).toString().equals(s)){
-
                     switch (s){
                         case "%":
                         case "/":
                         case "*":
                         case "-":
                         case "+":
-                            stack.remove(index);
-                            if(!(stack.get(index).equals(stack.get(index - 1)) && ((TypeForB314)stack.get(index)).isInteger())){
-                                throw new CompilationException("Operator "+s+" used for incompatible types: "+stack.get(index).toString()+" and "+
-                                        stack.get(index-1).toString());
-                            }
-                            stack.remove(index);
+                            removeStack(index);
+                            equalsType(index,s,true);
+                            removeStack(index);
                             break;
                         case ">":
                         case "<":
-                            stack.remove(index);
-                            if(!(stack.get(index).equals(stack.get(index - 1)) && ((TypeForB314)stack.get(index)).isInteger())){
-                                throw new CompilationException("Operator "+s+" used for incompatible types: "+stack.get(index).toString()+" and "+
-                                        stack.get(index-1).toString());
-                            }
-                            stack.set(index -1, new TypeForB314(Boolean.class));
-                            stack.remove(index);
+                            removeStack(index);
+                            equalsType(index,s,true);
+                            setStack(index,Boolean.class);
+                            removeStack(index);
                             break;
                         case "=":
-                            stack.remove(index);
+                            removeStack(index);
                             if(!(stack.get(index).equals(stack.get(index - 1)))){
-                                throw new CompilationException("Operator "+s+" used for incompatible types: "+stack.get(index).toString()+" and "+
-                                        stack.get(index-1).toString());
+                                incompatibleType(index,s);
                             }
-                            stack.set(index -1, new TypeForB314(Boolean.class));
-                            stack.remove(index);
+                            setStack(index,Boolean.class);
+                            removeStack(index);
                             break;
                         case "or":
                         case "and":
-                            stack.remove(index);
+                            removeStack(index);
                             if(stack.get(index).toString().equals("not")){
-                                stack.remove(index);
-                                if(!((TypeForB314)stack.get(index)).isBoolean()){
-                                    throw new CompilationException("Operator "+s+" used for incompatible type: "+stack.get(index).toString());
-                                }
+                                removeStack(index);
+                               isBooleanStack(index,s);
                             }
-                            if(!(stack.get(index).equals(stack.get(index - 1)) && ((TypeForB314)stack.get(index)).isBoolean())){
-                                throw new CompilationException("Operator "+s+" used for incompatible types: "+stack.get(index).toString()+" and "+
-                                        stack.get(index-1).toString());
-                            }
-                            stack.set(index -1, new TypeForB314(Boolean.class));
-                            stack.remove(index);
+                            equalsType(index,s,false);
+                            setStack(index,Boolean.class);
+                            removeStack(index);
                             break;
                         case "not":
-                            stack.remove(index);
-                            if(!((TypeForB314)stack.get(index)).isBoolean()){
-                                throw new CompilationException("Operator "+s+" used for incompatible type: "+stack.get(index).toString());
-                            }
+                            removeStack(index);
+                            isBooleanStack(index,s);
                             break;
 
                     }
@@ -136,4 +122,42 @@ public class Stack {
         }
     }
 
+    private void removeStack(int index){
+        if(index >=0) stack.remove(index);
+        else throw new CompilationException("Stack index negative");
+    }
+
+    private void setStack(int index, Class type) {
+        stack.set(index -1, new TypeForB314(type));
+    }
+
+    private void equalsType(int index,String s,boolean type) {
+        if(!typeOf(index,type)){
+            incompatibleType(index,s);
+        }
+    }
+
+    private void incompatibleType(int index , String s){
+        throw new CompilationException(operatorMessage(index,s)+" and "+
+                stack.get(index-1).toString());
+    }
+
+    private  void isBooleanStack(int index,String s) {
+        if(!type(index,false)){
+            throw new CompilationException(operatorMessage(index,s));
+        }
+    }
+
+    private String operatorMessage(int index, String s){
+        return "Operator "+s+" used for incompatible type: "+stack.get(index).toString();
+    }
+
+    private boolean typeOf(int index,boolean type){
+        return stack.get(index).equals(stack.get(index - 1)) && type(index,type);
+    }
+
+    private boolean type (int index ,boolean type) {
+        if(type) return ((TypeForB314)stack.get(index)).isInteger();
+        else return ((TypeForB314)stack.get(index)).isBoolean();
+    }
 }
