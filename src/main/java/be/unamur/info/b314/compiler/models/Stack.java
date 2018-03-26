@@ -3,6 +3,7 @@ package be.unamur.info.b314.compiler.models;
 import be.unamur.info.b314.compiler.exception.CompilationException;
 import be.unamur.info.b314.compiler.utilities.Operator;
 import be.unamur.info.b314.compiler.utilities.PrinterUtilities;
+import be.unamur.info.b314.compiler.utilities.Properties;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -13,7 +14,20 @@ import java.util.ArrayList;
  */
 public class Stack {
 
-    private static String[] operators ={"%", "/", "*", "-", "+", ">", "<", "=", "or", "and", "not"};//List of operators in order
+    private static String[] operators ={
+            Properties.MODULO,
+            Properties.DIVISION,
+            Properties.MULTI,
+            Properties.MINUS,
+            Properties.PLUS,
+            Properties.GREATERTHAN,
+            Properties.LESSTHAN,
+            Properties.EQUALS,
+            Properties.OR,
+            Properties.AND,
+            Properties.NOT
+    };//List of operators in order
+
     private TypeForB314 resolved=null;
     private ArrayList<Pushable> stack;
     private static final Logger LOG = LoggerFactory.getLogger(Stack.class);
@@ -71,23 +85,23 @@ public class Stack {
             while( index < stack.size()){
                 if(stack.get(index).toString().equals(s)){
                     switch (s){
-                        case "%":
-                        case "/":
-                        case "*":
-                        case "-":
-                        case "+":
+                        case Properties.MODULO:
+                        case Properties.DIVISION:
+                        case Properties.MULTI:
+                        case Properties.MINUS:
+                        case Properties.PLUS:
                             removeStack(index);
                             equalsType(index,s,new TypeForB314(Integer.class));
                             removeStack(index);
                             break;
-                        case ">":
-                        case "<":
+                        case Properties.GREATERTHAN:
+                        case Properties.LESSTHAN:
                             removeStack(index);
                             equalsType(index,s,new TypeForB314(Integer.class));
                             setStack(index,Boolean.class);
                             removeStack(index);
                             break;
-                        case "=":
+                        case Properties.EQUALS:
                             removeStack(index);
                             if(!(stack.get(index).equals(stack.get(index - 1)))){
                                 incompatibleType(index,s);
@@ -95,8 +109,8 @@ public class Stack {
                             setStack(index,Boolean.class);
                             removeStack(index);
                             break;
-                        case "or":
-                        case "and":
+                        case Properties.OR:
+                        case Properties.AND:
                             removeStack(index);
                             if(stack.get(index).toString().equals("not")){
                                removeStack(index);
@@ -106,7 +120,7 @@ public class Stack {
                             setStack(index,Boolean.class);
                             removeStack(index);
                             break;
-                        case "not":
+                        case Properties.NOT:
                             removeStack(index);
                             isBooleanStack(index,s);
                             break;
