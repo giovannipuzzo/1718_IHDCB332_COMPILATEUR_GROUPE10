@@ -6,6 +6,7 @@ import be.unamur.info.b314.compiler.models.Global;
 import be.unamur.info.b314.compiler.models.TypeForB314;
 import be.unamur.info.b314.compiler.utilities.PCodePrinter;
 import be.unamur.info.b314.compiler.utilities.PrinterUtilities;
+import be.unamur.info.b314.compiler.utilities.Properties;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -13,7 +14,7 @@ import org.slf4j.LoggerFactory;
 public class PCodeVisitor extends B314BaseVisitor<Object>{
 
     private final PCodePrinter printer;
-    private final String PCODE="PCODE: ";
+    private final String PCODE= Properties.PCODE;
     private Global scope;
     private static final Logger LOG = LoggerFactory.getLogger(PCodeVisitor.class);
     public PCodeVisitor( PCodePrinter printer, Global scope)

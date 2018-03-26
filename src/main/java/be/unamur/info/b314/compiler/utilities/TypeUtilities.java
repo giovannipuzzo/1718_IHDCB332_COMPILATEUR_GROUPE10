@@ -41,11 +41,11 @@ public class TypeUtilities {
      */
     public Class determineScalarType(String text){
         switch (text){
-            case Properties.integer:
+            case Properties.INTEGER:
                 return Integer.class;
-            case Properties.bool:
+            case Properties.BOOL:
                 return Boolean.class;
-            case Properties.square:
+            case Properties.EQUARE:
                 return Square.class;
             default:
                 throw new CompilationException(text+" is not a known type.");
