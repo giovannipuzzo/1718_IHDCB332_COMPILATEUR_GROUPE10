@@ -14,7 +14,6 @@ import org.slf4j.LoggerFactory;
 public class PCodeVisitor extends B314BaseVisitor<Object>{
 
     private final PCodePrinter printer;
-    private final String PCODE= Properties.PCODE;
     private Global scope;
     private static final Logger LOG = LoggerFactory.getLogger(PCodeVisitor.class);
     public PCodeVisitor( PCodePrinter printer, Global scope)
@@ -25,7 +24,7 @@ public class PCodeVisitor extends B314BaseVisitor<Object>{
 
     @Override
     public Object visitWorld(B314Parser.WorldContext ctx) {
-        LOG.trace(PCODE+"World declaration");
+        LOG.trace(Properties.PCODE+"World declaration");
         PrinterUtilities.getInstance().beginProgram(printer);
          super.visitWorld(ctx);
         PrinterUtilities.getInstance().endProgram(printer);
@@ -34,7 +33,7 @@ public class PCodeVisitor extends B314BaseVisitor<Object>{
 
     @Override
     public Object visitStrategy(B314Parser.StrategyContext ctx) {
-        LOG.trace(PCODE+"Strategy declaration");
+        LOG.trace(Properties.PCODE+"Strategy declaration");
         PrinterUtilities.getInstance().beginProgram(printer);
         super.visitStrategy(ctx);
         PrinterUtilities.getInstance().endProgram(printer);
@@ -44,7 +43,7 @@ public class PCodeVisitor extends B314BaseVisitor<Object>{
 
     @Override
     public Object visitClauseDefault(B314Parser.ClauseDefaultContext ctx) {
-        LOG.trace(PCODE+"Default clause");
+        LOG.trace(Properties.PCODE+"Default clause");
         if(ctx.instrBloc()!=null){
             this.visit(ctx.instrBloc());
         }
