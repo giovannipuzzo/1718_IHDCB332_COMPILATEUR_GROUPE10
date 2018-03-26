@@ -263,15 +263,15 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
         if(type.getClass() == B314Parser.ScalarContext.class){
             LOG.trace("Type of scalar.");
             ParseTree scalar = type.getChild(0);
-            result = TypeUtilities.getInstance().determineScalarType(scalar.getText());
+            result = TypeUtilities.Instance().determineScalarType(scalar.getText());
             scope.putType(varName, result);
         }else{
             LOG.trace("Type of array");
             ParseTree arrayScalar = type.getChild(0);
-            ArrayList<Integer> size = TypeUtilities.getInstance().determineSize(type);
+            ArrayList<Integer> size = TypeUtilities.Instance().determineSize(type);
             LOG.trace("Sizes: "+size);
             ParseTree arrayType = arrayScalar.getChild(0);
-            result = TypeUtilities.getInstance().determineScalarType(arrayType.getText());
+            result = TypeUtilities.Instance().determineScalarType(arrayType.getText());
             scope.putArray(varName, result, size);
         }
 
@@ -423,51 +423,56 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
 
     @Override
     public TypeForB314 visitNameOfAnd(B314Parser.NameOfAndContext ctx) {
-        LOG.trace("visit AND "+ctx.parent.getParent().getChildCount());
+        LOG.trace("visit AND "+getChildCount(ctx));
         return new TypeForB314(Boolean.class);
     }
 
     @Override
     public TypeForB314 visitNameOfOr(B314Parser.NameOfOrContext ctx) {
-        LOG.trace("visit OR "+ctx.parent.getParent().getChildCount());
+        LOG.trace("visit OR "+getChildCount(ctx));
         return new TypeForB314(Boolean.class);
     }
 
     @Override
     public TypeForB314 visitNameOfLessthan(B314Parser.NameOfLessthanContext ctx) {
-        LOG.trace("visit LESSTHAN "+ctx.parent.getParent().getChildCount());
+        LOG.trace("visit LESSTHAN "+getChildCount(ctx));
         return new TypeForB314(Integer.class);
     }
 
     @Override
     public TypeForB314 visitNameOfgreaterthan(B314Parser.NameOfgreaterthanContext ctx) {
-        LOG.trace("visit GREATERTHAN "+ctx.parent.getParent().getChildCount());
+        LOG.trace("visit GREATERTHAN "+getChildCount(ctx));
         return new TypeForB314(Integer.class);
     }
 
     @Override
     public TypeForB314 visitNameOfEquals(B314Parser.NameOfEqualsContext ctx) {
-        LOG.trace("visit EQUALS "+ctx.parent.getParent().getChildCount());
+        LOG.trace("visit EQUALS "+getChildCount(ctx));
         return new TypeForB314(Integer.class);
     }
 
-    public Global getScope() {
+    private Global Scope() {
         return scope;
     }
 
-    public void setScope(Global scope) { this.scope = scope; }
+    private void Scope(Global scope) { this.scope = scope; }
 
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
         if (!(o instanceof TypeVisitor)) return false;
         TypeVisitor that = (TypeVisitor) o;
-        return Objects.equals(getScope(), that.getScope());
+        return Objects.equals(Scope(), that.Scope());
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(getScope());
+        return Objects.hash(Scope());
+    }
+
+    private int getChildCount(B314Parser.OperatorContext ctx){
+        if(ctx == null) throw new NullPointerException();
+        return ctx.parent.getParent().getChildCount();
     }
 
 }

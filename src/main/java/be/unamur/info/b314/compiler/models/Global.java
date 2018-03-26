@@ -173,13 +173,9 @@ public class Global extends Scope{
         modCurrent(null);
     }
 
-    private Map<String, Scope> ScopesTable() {
-        return function_scopes;
-    }
+    private Map<String, Scope> ScopesTable() { return function_scopes; }
 
-    private Map<String, Class> FuncsTable() {
-        return function_names;
-    }
+    private Map<String, Class> FuncsTable() { return function_names; }
 
     @Override
     public boolean equals(Object o) {
@@ -193,33 +189,18 @@ public class Global extends Scope{
     }
 
     @Override
-    public int hashCode() {
+    public int hashCode() { return Objects.hash(super.hashCode(), current(), ScopesTable(), FuncsTable()); }
 
-        return Objects.hash(super.hashCode(), current(), ScopesTable(), FuncsTable());
-    }
+    private Map<String, Scope> functionScopes() { return function_scopes; }
 
-    private Map<String, Scope> functionScopes() {
-        return function_scopes;
-    }
+    private void modFunction_scopes(Map<String, Scope> functscopes) { function_scopes = functscopes; }
 
-    private void modFunction_scopes(Map<String, Scope> function_scopes) {
-        this.function_scopes = function_scopes;
-    }
+    private Map<String, Class> function_Names() { return function_names; }
 
-    private Map<String, Class> function_Names() {
-        return function_names;
-    }
+    private void modFunction_names(Map<String, Class> funcNames) { function_names = funcNames; }
 
-    private void modFunction_names(Map<String, Class> function_names) {
-        this.function_names = function_names;
-    }
+    private Scope current() { return current; }
 
-    private Scope current() {
-        return current;
-    }
-
-    private void modCurrent(Scope current) {
-        this.current = current;
-    }
+    private void modCurrent(Scope cur) { current = cur; }
 
 }

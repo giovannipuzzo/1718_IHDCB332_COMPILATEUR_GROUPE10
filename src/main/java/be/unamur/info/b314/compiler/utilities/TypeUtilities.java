@@ -20,7 +20,7 @@ public class TypeUtilities {
      * Get a static access to the utilities
      * @return an instance of TypeUtilities
      */
-    public static TypeUtilities getInstance () {
+    public static TypeUtilities Instance () {
         return instance;
     }
 

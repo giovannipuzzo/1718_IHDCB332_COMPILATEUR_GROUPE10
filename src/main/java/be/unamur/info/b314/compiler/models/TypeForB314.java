@@ -33,7 +33,7 @@ public class TypeForB314 extends Pushable{
     private void setForB314 (Class type) {
         if (type == null)
             throw new CompilationException("Type is null.");
-        else if (TypeUtilities.getInstance().isCorrectType(type)
+        else if (TypeUtilities.Instance().isCorrectType(type)
                 || type.equals(Void.class))
             this.type = type;
         else

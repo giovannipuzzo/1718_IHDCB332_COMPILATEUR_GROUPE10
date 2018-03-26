@@ -16,6 +16,7 @@ public class PCodeVisitor extends B314BaseVisitor<Object>{
     private final PCodePrinter printer;
     private Global scope;
     private static final Logger LOG = LoggerFactory.getLogger(PCodeVisitor.class);
+
     public PCodeVisitor( PCodePrinter printer, Global scope)
     {
         this.scope = scope;
@@ -25,18 +26,18 @@ public class PCodeVisitor extends B314BaseVisitor<Object>{
     @Override
     public Object visitWorld(B314Parser.WorldContext ctx) {
         LOG.trace(Properties.PCODE+"World declaration");
-        PrinterUtilities.getInstance().beginProgram(printer);
+        printerUtilitiesInstance(printer,true);
          super.visitWorld(ctx);
-        PrinterUtilities.getInstance().endProgram(printer);
+         printerUtilitiesInstance(printer,false);
         return TypeForB314.NOTHING;
     }
 
     @Override
     public Object visitStrategy(B314Parser.StrategyContext ctx) {
         LOG.trace(Properties.PCODE+"Strategy declaration");
-        PrinterUtilities.getInstance().beginProgram(printer);
+        printerUtilitiesInstance(printer,true);
         super.visitStrategy(ctx);
-        PrinterUtilities.getInstance().endProgram(printer);
+        printerUtilitiesInstance(printer,false);
         return TypeForB314.NOTHING;
     }
 
@@ -57,4 +58,11 @@ public class PCodeVisitor extends B314BaseVisitor<Object>{
         }
         return TypeForB314.NOTHING;
     }
+
+    private void printerUtilitiesInstance(PCodePrinter printer, boolean instance){
+        if(printer == null) throw new NullPointerException();
+        if(instance != false) PrinterUtilities.getInstance().beginProgram(printer);
+        else PrinterUtilities.getInstance().endProgram(printer);
+    }
+
 }
