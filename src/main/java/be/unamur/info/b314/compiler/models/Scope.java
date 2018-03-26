@@ -33,12 +33,12 @@ public class Scope {
      * @param varName
      */
     public void putVar(String varName) {
-        if(this.symbolTable.containsKey(varName)) {
+        if(getSymbolTable().containsKey(varName)) {
             throwAlreadyUsedException(varName);
         }
         else {
-            this.symbolTable.put(varName, current);
-            current++;
+            getSymbolTable().put(varName, getCurrent());
+            setCurrent(getCurrent()+1);
         }
     }
     /**
@@ -48,13 +48,13 @@ public class Scope {
      * @throws CompilationException if the variable doesn't exist or hasn't a size
      */
     public ArrayList<Integer> getSizeOfArray(String varName) {
-        if(!typeTable.containsKey(varName)){
+        if(!getTypeTable().containsKey(varName)){
             throw new CompilationException("Array "+varName+" has not been declared.");
         }
-        if(!sizeOfArray.containsKey(varName)) {
+        if(!getArraySizeTable().containsKey(varName)) {
             throw new CompilationException("Array "+varName+ " doesn't have a size.");
         }else{
-            return sizeOfArray.get(varName);
+            return getArraySizeTable().get(varName);
         }
     }
     /**
@@ -62,13 +62,13 @@ public class Scope {
      * @param name the name of the variable to check
      * @return true if array, false if not
      */
-    public boolean isArray(String name){ return ((name != null && !name.isEmpty()) && sizeOfArray.containsKey(name)); }
+    public boolean isArray(String name){ return ((name != null && !name.isEmpty()) && getArraySizeTable().containsKey(name)); }
     /**
      * Check if a symbol is defined
      * @param varName the symbol to research
      * @return true if the symbol exists, false if not
      */
-    public boolean isDefined(String varName){ return (varName != null && !varName.isEmpty() && symbolTable.containsKey(varName)); }
+    public boolean isDefined(String varName){ return (varName != null && !varName.isEmpty() && getSymbolTable().containsKey(varName)); }
     /**
      * Register an array with a name, a type and a size.
       * @param varName the name of the array to register
@@ -81,7 +81,7 @@ public class Scope {
         if(size==null || size.size() > 2 || size.size() < 1){
             throw new CompilationException("Array size dimension not 1 or 2.");
         }else{
-            sizeOfArray.put(varName, size);
+            getArraySizeTable().put(varName, size);
         }
     }
     /**
@@ -91,13 +91,13 @@ public class Scope {
      * @throws CompilationException if the name of the variable has already been registered
      */
     public void putType(String varName, Class type) {
-        LOG.trace("Saving "+varName+" as "+type.getTypeName() + " in "+System.identityHashCode(typeTable));
+        LOG.trace("Saving "+varName+" as "+type.getTypeName() + " in "+System.identityHashCode(getTypeTable()));
         putVar(varName);
-        if(this.typeTable.containsKey(varName)){
+        if(getTypeTable().containsKey(varName)){
             throwAlreadyUsedException(varName);
         }else{
-            typeTable.put(varName, type);
-            LOG.trace("TypeTable now contains "+typeTable);
+            getTypeTable().put(varName, type);
+            LOG.trace("TypeTable now contains "+getTypeTable());
         }
     }
 
@@ -109,10 +109,10 @@ public class Scope {
      * @return the type of the variable
      */
     public Class getType(String varName) {
-        LOG.trace("TypeTable contains "+typeTable + " in "+System.identityHashCode(typeTable));
-        if(typeTable.containsKey(varName)){
-            LOG.trace("Found variable "+varName +" as "+typeTable.get(varName).getSimpleName());
-            return typeTable.get(varName);
+        LOG.trace("TypeTable contains "+getTypeTable() + " in "+System.identityHashCode(getTypeTable()));
+        if(getTypeTable().containsKey(varName)){
+            LOG.trace("Found variable "+varName +" as "+getTypeTable().get(varName).getSimpleName());
+            return getTypeTable().get(varName);
         }else{
             throw new CompilationException("Undefined variable: "+varName);
         }
@@ -132,6 +132,14 @@ public class Scope {
      */
     public int getCurrent() {
         return current;
+    }
+
+    /**
+     *
+     * @param current
+     */
+    public void setCurrent(int current) {
+        this.current = current;
     }
 
     /**

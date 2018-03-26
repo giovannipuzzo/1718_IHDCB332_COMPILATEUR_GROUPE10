@@ -2,7 +2,6 @@ package be.unamur.info.b314.compiler.models;
 
 import be.unamur.info.b314.compiler.exception.CompilationException;
 import be.unamur.info.b314.compiler.utilities.Operator;
-import be.unamur.info.b314.compiler.utilities.PrinterUtilities;
 import be.unamur.info.b314.compiler.utilities.Properties;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -43,12 +42,15 @@ public class Stack {
         return resolved;
     }
 
+    public void setResolved(TypeForB314 resolved) {
+        this.resolved = resolved;
+    }
     /**
      * Add a type to the Stack
      * @param typeForB314 The type to be added
      */
     public void addType(TypeForB314 typeForB314) {
-        stack.add(typeForB314);
+        getStack().add(typeForB314);
     }
 
     /**
@@ -56,7 +58,7 @@ public class Stack {
      * @param oper The operator to be added
      */
     public void addOperator(Operator oper){
-        stack.add(oper);
+        getStack().add(oper);
     }
 
     /**
@@ -65,25 +67,25 @@ public class Stack {
      */
     public TypeForB314 decompose() {
         decomposeStack();
-        if(stack.size()>1){
+        if(getStack().size()>1){
             throw new CompilationException("Stack corruption during parsing");
         }
-        resolved = (TypeForB314) stack.get(0);
+        setResolved((TypeForB314)getStack().get(0));
         LOG.trace("END OF LINE");
-        LOG.trace("RESOLVED: "+resolved);
-        return resolved;
+        LOG.trace("RESOLVED: "+getResolved());
+        return getResolved();
     }
 
     /**
      *
      */
     private void decomposeStack() {
-        LOG.trace("Stack "+this+": "+stack);
+        LOG.trace("Stack "+this+": "+getStack());
         for (String s : operators) {
             int index = 0;
-            LOG.trace("Stack before operator "+s+" "+stack);
-            while( index < stack.size()){
-                if(stack.get(index).toString().equals(s)){
+            LOG.trace("Stack before operator "+s+" "+getStack());
+            while( index < getStack().size()){
+                if(getStack().get(index).toString().equals(s)){
                     switch (s){
                         case Properties.MODULO:
                         case Properties.DIVISION:
@@ -103,7 +105,7 @@ public class Stack {
                             break;
                         case Properties.EQUALS:
                             removeStack(index);
-                            if(!(stack.get(index).equals(stack.get(index - 1)))){
+                            if(!(getStack().get(index).equals(getStack().get(index - 1)))){
                                 incompatibleType(index,s);
                             }
                             setStack(index,Boolean.class);
@@ -112,7 +114,7 @@ public class Stack {
                         case Properties.OR:
                         case Properties.AND:
                             removeStack(index);
-                            if(stack.get(index).toString().equals("not")){
+                            if(getStack().get(index).toString().equals("not")){
                                removeStack(index);
                                isBooleanStack(index,s);
                             }
@@ -132,29 +134,29 @@ public class Stack {
 
 
             }
-            LOG.trace("Stack after: "+stack);
+            LOG.trace("Stack after: "+getStack());
         }
     }
 
     private void removeStack(int index){
-        if(index >=0) stack.remove(index);
+        if(index >=0) getStack().remove(index);
         else throw new CompilationException("Stack index negative");
     }
 
     private void setStack(int index, Class type) {
-        stack.set(index -1, new TypeForB314(type));
+        getStack().set(index -1, new TypeForB314(type));
     }
 
     private void equalsType(int index,String s,TypeForB314 type) {
-        LOG.trace("Type "+stack.get(index)+" = "+stack.get(index-1)+" = "+type);
-        if(!(((TypeForB314)stack.get(index)).isSameType(((TypeForB314)stack.get(index-1))) && ((TypeForB314)stack.get(index)).isSameType(type)&& ((TypeForB314)stack.get(index-1)).isSameType(type))){
+        LOG.trace("Type "+getStack().get(index)+" = "+getStack().get(index-1)+" = "+type);
+        if(!(((TypeForB314)getStack().get(index)).isSameType(((TypeForB314)getStack().get(index-1))) && ((TypeForB314)getStack().get(index)).isSameType(type)&& ((TypeForB314)getStack().get(index-1)).isSameType(type))){
             incompatibleType(index,s);
         }
     }
 
     private void incompatibleType(int index , String s){
         throw new CompilationException(operatorMessage(index,s)+" and "+
-                stack.get(index-1).toString());
+                getStack().get(index-1).toString());
     }
 
     private  void isBooleanStack(int index,String s) {
@@ -164,10 +166,14 @@ public class Stack {
     }
 
     private String operatorMessage(int index, String s){
-        return "Operator "+s+" used for incompatible type: "+stack.get(index).toString();
+        return "Operator "+s+" used for incompatible type: "+getStack().get(index).toString();
     }
 
     private boolean type (int index ,TypeForB314 type) {
-        return ((TypeForB314)stack.get(index)).isSameType(type);
+        return ((TypeForB314)getStack().get(index)).isSameType(type);
+    }
+
+    public ArrayList<Pushable> getStack() {
+        return stack;
     }
 }
