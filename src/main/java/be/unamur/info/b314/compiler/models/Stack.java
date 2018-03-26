@@ -77,13 +77,13 @@ public class Stack {
                         case "-":
                         case "+":
                             removeStack(index);
-                            equalsType(index,s,true);
+                            equalsType(index,s,new TypeForB314(Integer.class));
                             removeStack(index);
                             break;
                         case ">":
                         case "<":
                             removeStack(index);
-                            equalsType(index,s,true);
+                            equalsType(index,s,new TypeForB314(Integer.class));
                             setStack(index,Boolean.class);
                             removeStack(index);
                             break;
@@ -99,10 +99,10 @@ public class Stack {
                         case "and":
                             removeStack(index);
                             if(stack.get(index).toString().equals("not")){
-                                removeStack(index);
+                               removeStack(index);
                                isBooleanStack(index,s);
                             }
-                            equalsType(index,s,false);
+                            equalsType(index,s,new TypeForB314(Boolean.class));
                             setStack(index,Boolean.class);
                             removeStack(index);
                             break;
@@ -131,8 +131,9 @@ public class Stack {
         stack.set(index -1, new TypeForB314(type));
     }
 
-    private void equalsType(int index,String s,boolean type) {
-        if(!typeOf(index,type)){
+    private void equalsType(int index,String s,TypeForB314 type) {
+        LOG.trace("Type "+stack.get(index)+" = "+stack.get(index-1)+" = "+type);
+        if(!(((TypeForB314)stack.get(index)).isSameType(((TypeForB314)stack.get(index-1))) && ((TypeForB314)stack.get(index)).isSameType(type)&& ((TypeForB314)stack.get(index-1)).isSameType(type))){
             incompatibleType(index,s);
         }
     }
@@ -143,7 +144,7 @@ public class Stack {
     }
 
     private  void isBooleanStack(int index,String s) {
-        if(!type(index,false)){
+        if(!type(index,new TypeForB314(Boolean.class))){
             throw new CompilationException(operatorMessage(index,s));
         }
     }
@@ -152,12 +153,7 @@ public class Stack {
         return "Operator "+s+" used for incompatible type: "+stack.get(index).toString();
     }
 
-    private boolean typeOf(int index,boolean type){
-        return stack.get(index).equals(stack.get(index - 1)) && type(index,type);
-    }
-
-    private boolean type (int index ,boolean type) {
-        if(type) return ((TypeForB314)stack.get(index)).isInteger();
-        else return ((TypeForB314)stack.get(index)).isBoolean();
+    private boolean type (int index ,TypeForB314 type) {
+        return ((TypeForB314)stack.get(index)).isSameType(type);
     }
 }
