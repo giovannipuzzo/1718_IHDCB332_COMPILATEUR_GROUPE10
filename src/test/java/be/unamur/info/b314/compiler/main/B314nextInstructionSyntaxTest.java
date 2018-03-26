@@ -23,7 +23,6 @@ public class B314nextInstructionSyntaxTest {
             LOG.info(String.format("Starting test: %s()...",
                     description.getMethodName()));
         }
-        ;
     };
 
     //
@@ -73,9 +72,24 @@ public class B314nextInstructionSyntaxTest {
     //
     // Serie next KO
     //
-    /*@Test
-    public void testifthenelse_if_number_ko() throws Exception {
-        CompilerTestHelper.launchCompilation("/syntax/ifthenelse/ko/if_number.b314", testFolder.newFile(), false, "ifthenelse: if_number");
-    }*/
+    @Test
+    public void next_do_fruit_ko() throws Exception{
+        CompilerTestHelper.launchCompilation("/syntax/next/ko/next_do_fruit_ko.b314", testFolder.newFile(), false, "next_do_fruit_ko");
+    } @Test
+    public void next_do_int_ko() throws Exception{
+        CompilerTestHelper.launchCompilation("/syntax/next/ko/next_do_int_ko.b314", testFolder.newFile(), false, "next: next_do_int_ko");
+    } @Test
+    public void next_do_true_ko() throws Exception{
+        CompilerTestHelper.launchCompilation("/syntax/next/ko/next_do_true_ko.b314", testFolder.newFile(), false, "next: next_use_radar");
+    } @Test
+    public void next_move_fruit_ko() throws Exception{
+        CompilerTestHelper.launchCompilation("/syntax/next/ko/next_move_fruit_ko.b314", testFolder.newFile(), false, "next: next_move_fruit_ko");
+    } @Test
+    public void next_move_int_ko() throws Exception{
+        CompilerTestHelper.launchCompilation("/syntax/next/ko/next_move_int_ko.b314", testFolder.newFile(), false, "next: next_move_int_ko");
+    } @Test
+    public void next_shoot_fruit_ko() throws Exception{
+        CompilerTestHelper.launchCompilation("/syntax/next/ko/next_shoot_fruit_ko.b314", testFolder.newFile(), false, "next: next_shoot_fruit_ko");
+    }
 
 }

@@ -13,7 +13,6 @@ import java.util.ArrayList;
 
 public class TypeUtilities {
     private static final TypeUtilities instance = new TypeUtilities();
-    //private ArrayList<Integer> size = new ArrayList<>();
     private static final Logger LOG = LoggerFactory.getLogger(TypeUtilities.class);
     private TypeUtilities() {}
 
