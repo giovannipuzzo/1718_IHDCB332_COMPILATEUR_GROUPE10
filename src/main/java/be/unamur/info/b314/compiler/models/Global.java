@@ -33,9 +33,9 @@ public class Global extends Scope{
     @Override
     public boolean isDefined(String varName) {
         if(isInFunction()){
-            if(Current().isDefined(varName)){
+            if(current().isDefined(varName)){
                 LOG.trace(varName+ " defined in function.");
-                return Current().isDefined(varName);
+                return current().isDefined(varName);
             }else{
                 LOG.trace(varName+ " not defined in function, asking global.");
                 return super.isDefined(varName);
@@ -46,16 +46,16 @@ public class Global extends Scope{
 
     @Override
     public ArrayList<Integer> getSizeOfArray(String varName) {
-        if(isInFunction() && Current().isDefined(varName)){
-            return Current().getSizeOfArray(varName);
+        if(isInFunction() && current().isDefined(varName)){
+            return current().getSizeOfArray(varName);
         }
         return super.getSizeOfArray(varName);
     }
 
     @Override
     public boolean isArray(String name) {
-        if(isInFunction() && Current().isDefined(name)){
-            return Current().isArray(name);
+        if(isInFunction() && current().isDefined(name)){
+            return current().isArray(name);
         }
         return super.isArray(name);
     }
@@ -63,7 +63,7 @@ public class Global extends Scope{
     @Override
     public void putArray(String varName, Class type, ArrayList<Integer> size) {
         if(isInFunction()){
-            Current().putArray(varName, type, size);
+            current().putArray(varName, type, size);
         }else{
             super.putArray(varName, type, size);
         }
@@ -73,7 +73,7 @@ public class Global extends Scope{
     public void putType(String varName, Class type) {
         if(isInFunction()){
             LOG.trace("Saving "+varName+" in function scope");
-            Current().putType(varName, type);
+            current().putType(varName, type);
         }else {
             LOG.trace("Saving "+varName+" in global scope");
             super.putType(varName, type);
@@ -82,8 +82,8 @@ public class Global extends Scope{
 
     @Override
     public Class getType(String varName) {
-        if(isInFunction() && Current().isDefined(varName)){
-            return Current().getType(varName);
+        if(isInFunction() && current().isDefined(varName)){
+            return current().getType(varName);
         }
         return super.getType(varName);
     }
@@ -95,7 +95,7 @@ public class Global extends Scope{
      * @throws CompilationException when a function with the same name has already been declared.
      */
     public void declareFunction(String name, Class type){
-        if(getFunction_names().containsKey(name)){
+        if(function_Names().containsKey(name)){
             throw new CompilationException("The function with name "+name+" already exists!");
         }
         if(this.isDefined(name)){
@@ -108,16 +108,16 @@ public class Global extends Scope{
     }
 
     private void putFunct(String name, Class type) {
-        if(!getFunction_names().containsKey(name)){
-            getFunction_names().put(name, type);
+        if(!function_Names().containsKey(name)){
+            function_Names().put(name, type);
         }else{
             throw new CompilationException("A function with name "+name+" has already been declared.");
         }
     }
 
     private void putScope(String name, Scope scope) {
-        if(!getFunction_scopes().containsKey(name)){
-            getFunction_scopes().put(name, scope);
+        if(!functionScopes().containsKey(name)){
+            functionScopes().put(name, scope);
             scope.putVar(name);
         }else{
             throw new CompilationException("A scope with name "+name+" has already been declared.");
@@ -131,9 +131,9 @@ public class Global extends Scope{
      * @throws CompilationException when the function hasn't been declared
      */
     public Class getFuncType(String name){
-        if(getFunction_names().containsKey(name)){
-            LOG.trace("Found type of function "+name+  " as "+ getFunction_names().get(name).getSimpleName());
-            return getFunction_names().get(name);
+        if(function_Names().containsKey(name)){
+            LOG.trace("Found type of function "+name+  " as "+ function_Names().get(name).getSimpleName());
+            return function_Names().get(name);
         }else{
             throw new CompilationException("Function "+name+" hasn't been declared.");
         }
@@ -145,13 +145,13 @@ public class Global extends Scope{
      * @return the scope of the function
      */
     private Scope getFunctionScope(String name){
-        if(!getFunction_names().containsKey(name)){
+        if(!function_Names().containsKey(name)){
             throw new CompilationException("Function "+name+" is not defined.");
         }
-        if(!getFunction_scopes().containsKey(name)){
+        if(!functionScopes().containsKey(name)){
             throw new CompilationException("No scope defined for function "+name);
         }
-        return getFunction_scopes().get(name);
+        return functionScopes().get(name);
 }
 
     /**
@@ -159,25 +159,25 @@ public class Global extends Scope{
      * @return true if in function, false if not
      */
     private boolean isInFunction() {
-        return ! (Current()==null);
+        return ! (current()==null);
     }
 
     public void startFunction(String functionName) {
-       setCurrent(getFunctionScope(functionName));
+        modCurrent(getFunctionScope(functionName));
     }
 
     public void endFunction(){
-        if(Current() == null){
+        if(current() == null){
             throw new CompilationException("End of function while not in function");
         }
-        setCurrent(null);
+        modCurrent(null);
     }
 
-    private Map<String, Scope> getScopesTable() {
+    private Map<String, Scope> ScopesTable() {
         return function_scopes;
     }
 
-    private Map<String, Class> getFuncsTable() {
+    private Map<String, Class> FuncsTable() {
         return function_names;
     }
 
@@ -187,38 +187,38 @@ public class Global extends Scope{
         if (!(o instanceof Global)) return false;
         if (!super.equals(o)) return false;
         Global global = (Global) o;
-        return Objects.equals(getCurrent(), global.getCurrent()) &&
-                Objects.equals(getScopesTable(), global.getScopesTable()) &&
-                Objects.equals(getFuncsTable(), global.getFuncsTable());
+        return Objects.equals(current(), global.current()) &&
+                Objects.equals(ScopesTable(), global.ScopesTable()) &&
+                Objects.equals(FuncsTable(), global.FuncsTable());
     }
 
     @Override
     public int hashCode() {
 
-        return Objects.hash(super.hashCode(), getCurrent(), getScopesTable(), getFuncsTable());
+        return Objects.hash(super.hashCode(), current(), ScopesTable(), FuncsTable());
     }
 
-    public Map<String, Scope> getFunction_scopes() {
+    private Map<String, Scope> functionScopes() {
         return function_scopes;
     }
 
-    public void setFunction_scopes(Map<String, Scope> function_scopes) {
+    private void modFunction_scopes(Map<String, Scope> function_scopes) {
         this.function_scopes = function_scopes;
     }
 
-    public Map<String, Class> getFunction_names() {
+    private Map<String, Class> function_Names() {
         return function_names;
     }
 
-    public void setFunction_names(Map<String, Class> function_names) {
+    private void modFunction_names(Map<String, Class> function_names) {
         this.function_names = function_names;
     }
 
-    public Scope Current() {
-        return this.current;
+    private Scope current() {
+        return current;
     }
 
-    public void setCurrent(Scope current) {
+    private void modCurrent(Scope current) {
         this.current = current;
     }
 

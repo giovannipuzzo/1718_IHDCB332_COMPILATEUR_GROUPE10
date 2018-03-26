@@ -122,7 +122,7 @@ public class Scope {
      *
      * @return
      */
-    public Map<String, ArrayList<Integer>> getArraySizeTable() {
+    private Map<String, ArrayList<Integer>> getArraySizeTable() {
         return sizeOfArray;
     }
 
@@ -130,7 +130,7 @@ public class Scope {
      * Getter
      * @return
      */
-    public int getCurrent() {
+    private int getCurrent() {
         return current;
     }
 
@@ -138,7 +138,7 @@ public class Scope {
      *
      * @param current
      */
-    public void setCurrent(int current) {
+    private void setCurrent(int current) {
         this.current = current;
     }
 
@@ -146,7 +146,7 @@ public class Scope {
      * Getter
      * @return
      */
-    public Map<String, Integer> getSymbolTable() {
+    private Map<String, Integer> getSymbolTable() {
         return symbolTable;
     }
 
@@ -154,7 +154,7 @@ public class Scope {
      * Getter
      * @return
      */
-    public Map<String, Class> getTypeTable() {
+    private Map<String, Class> getTypeTable() {
         return typeTable;
     }
 
