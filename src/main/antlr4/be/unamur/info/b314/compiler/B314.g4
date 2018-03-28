@@ -15,7 +15,7 @@ b314World : DECLARE AND RETAIN (varDecl SEMICOLON | fctDecl)* declareArena (varD
 
 declareArena:  ARENA AS SQUARE LBRACKET POSITIVE COMMA POSITIVE RBRACKET SEMICOLON;
 
-importFile: DECLARE AND RETAIN (varDecl SEMICOLON | fctDecl)+;
+importFile: DECLARE AND RETAIN (varDecl SEMICOLON | fctDecl)+ EOF;
 
 worldInstruction:ifInstrWorld
     | whileInstrWorld
