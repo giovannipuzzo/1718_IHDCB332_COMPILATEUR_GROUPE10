@@ -181,9 +181,11 @@ public class Global extends Scope{
         current = s;
         putScope(name, s);
     }
-    public void endWhen(){if(current() == null){
-        throw new CompilationException("End of when while not in when");
-    }
+    public void endWhen(){
+        if(current() == null){
+            throw new CompilationException("End of when while not in when");
+        }
+        LOG.trace("End when");
         current = null;
     }
 
