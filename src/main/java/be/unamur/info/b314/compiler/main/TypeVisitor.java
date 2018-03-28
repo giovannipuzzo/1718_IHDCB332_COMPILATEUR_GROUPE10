@@ -222,6 +222,9 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
         if(!visit(ctx.exprD()).isBoolean()){
             throw new CompilationException("Condition of if must be boolean");
         }
+        for(B314Parser.InstructionContext instr : ctx.instruction()){
+            visit(instr);
+        }
         return new TypeForB314(Void.class);
     }
 

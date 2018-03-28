@@ -1,0 +1,16 @@
+declare and retain
+i as integer;
+j as boolean;
+k as integer;
+l as boolean;
+when your turn by default do
+    if 1 < 3 then
+        if i < k then
+            set i to false /* i is integer and not boolean */
+        done
+    else
+        if  j or l then
+            skip
+        done
+    done
+done
