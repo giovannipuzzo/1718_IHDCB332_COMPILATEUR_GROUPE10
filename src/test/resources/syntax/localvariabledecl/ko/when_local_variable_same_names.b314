@@ -1,0 +1,65 @@
+/*comments*/
+declare and retain
+    int1 as integer;
+    int2 as integer;
+    bool1 as boolean;
+    bool2 as boolean;
+    tab as boolean [3,4];
+    sq as square;
+
+    func1 as function():square
+    do
+        skip
+        return sq
+    done
+
+    func2 as function(i as integer,b as boolean):integer
+    do
+        skip
+        return int1
+    done
+
+    func3 as function():boolean
+    do
+        skip
+        return bool1
+    done
+
+    func4 as function(i as integer, b as boolean,squ as square):integer
+    do
+        skip
+        return int2
+    done
+
+    when your turn
+        when false
+            declare local
+                var1 as integer;
+                var2 as boolean;
+                var2 as boolean /*duplicated variable*/
+                tab as integer[4];
+                do
+                compute var1 + 4 + tab[1+1 - int1] = 4 and not var2
+                done
+
+                when not graal is north and int2 > 2
+                do
+                compute func1()
+                set sq to func1()
+                    if func4(int2,sq = ammo , ennmi) > 1 then
+                    do
+                    skip
+                    done
+                    while func3()
+                    do
+                    skip
+                    done
+                    next move north
+                done
+
+         by default
+         declare local
+            i as integer
+         do
+            compute i + 2 - 1
+         done

@@ -29,11 +29,6 @@ public class B314declareSyntaxTest {
     //
     // Serie declare OK
     //
-
-    @Test
-    public void testdeclare_function_access_global_variable_ok() throws Exception{
-        CompilerTestHelper.launchCompilation("/syntax/declare/ok/declare_function_access_global_variable.b314", testFolder.newFile(), true, "declare: declare_function_access_global_variable");
-    }
     @Test
     public void testdeclare_declare_function_basic_ok() throws Exception{
         CompilerTestHelper.launchCompilation("/syntax/declare/ok/declare_function_basic.b314", testFolder.newFile(), true, "declare: declare_function_basic");
@@ -50,6 +45,11 @@ public class B314declareSyntaxTest {
     }
 
     @Test
+    public void testdeclare_declare_function_access_global_variable_ok() throws Exception{
+        CompilerTestHelper.launchCompilation("/syntax/declare/ok/declare_function_access_global_variable.b314", testFolder.newFile(), true, "declare: declare_function_access_global_variable");
+    }
+
+    @Test
     public void testdeclare_declare_function_parameters_ok() throws Exception{
         CompilerTestHelper.launchCompilation("/syntax/declare/ok/declare_function_parameters.b314", testFolder.newFile(), true, "declare: declare_function_parameters");
     }
@@ -62,28 +62,24 @@ public class B314declareSyntaxTest {
     //
     // Serie declare KO
     //
-
-    @Test
-    public void testdeclare_function_variable_access_from_outside_ko() throws Exception {
-        CompilerTestHelper.launchCompilation("/syntax/declare/ko/declare_function_variable_access_from_outside.b314", testFolder.newFile(), false, "declare: declare_function_variable_access_from_outside");
-    }
-    @Test
-    public void testdeclare_cannot_return_function_name_if_void_ko() throws Exception {
-        CompilerTestHelper.launchCompilation("/syntax/declare/ko/declare_cannot_return_function_name_if_void.b314", testFolder.newFile(), false, "declare: declare_cannot_return_function_name_if_void");
-    }
-
-    @Test
-    public void testdeclare_bad_variable_usage_in_function_ko() throws Exception {
-        CompilerTestHelper.launchCompilation("/syntax/declare/ko/declare_bad_variable_usage_in_function.b314", testFolder.newFile(), false, "declare: declare_bad_variable_usage_in_function");
-    }
     @Test
     public void testdeclare_declare_function_bad_return_type_ko() throws Exception {
         CompilerTestHelper.launchCompilation("/syntax/declare/ko/declare_function_bad_return_type.b314", testFolder.newFile(), false, "declare: declare_function_bad_return_type");
     }
 
     @Test
+    public void testdeclare_declare_bad_variable_usage_in_function_ko() throws Exception {
+        CompilerTestHelper.launchCompilation("/syntax/declare/ko/declare_bad_variable_usage_in_function.b314", testFolder.newFile(), false, "declare: declare_bad_variable_usage_in_function");
+    }
+
+    @Test
     public void testdeclare_declare_bad_surcharge_global_ko() throws Exception {
         CompilerTestHelper.launchCompilation("/syntax/declare/ko/declare_bad_surcharge_global.b314", testFolder.newFile(), false, "declare: declare_bad_surcharge_global");
+    }
+
+    @Test
+    public void testdeclare_declare_cannot_return_function_name_if_void_ko() throws Exception {
+        CompilerTestHelper.launchCompilation("/syntax/declare/ko/declare_cannot_return_function_name_if_void.b314", testFolder.newFile(), false, "declare: declare_cannot_return_function_name_if_void");
     }
 
     @Test
@@ -94,6 +90,11 @@ public class B314declareSyntaxTest {
     @Test
     public void testdeclare_declare_function_bad_parameters_ko() throws Exception {
         CompilerTestHelper.launchCompilation("/syntax/declare/ko/declare_function_bad_parameters.b314", testFolder.newFile(), false, "declare: declare_function_bad_parameters");
+    }
+
+    @Test
+    public void testdeclare_declare_function_variable_access_from_outside_ko() throws Exception {
+        CompilerTestHelper.launchCompilation("/syntax/declare/ko/declare_function_variable_access_from_outside.b314", testFolder.newFile(), false, "declare: declare_function_variable_access_from_outside");
     }
 
     @Test

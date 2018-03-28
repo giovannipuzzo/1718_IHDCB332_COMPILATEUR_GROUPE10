@@ -1,0 +1,40 @@
+/*
+test
+*/
+declare and retain
+    bool1 as boolean;
+    bool2 as boolean;
+    tab1 as boolean[2,4];
+    tab2 as integer[10];
+    int1  as integer;
+    int2 as integer;
+
+    funct1 as function():boolean
+    do
+        set bool1 to true
+        return bool1
+    done
+
+    when your turn
+        when not bool1 do
+            set bool1 to true
+            next move east
+        done
+
+        when bool1
+            declare local
+                bool1 as integer;
+                int1 as boolean;
+                tab as integer[2];
+                sq as square;
+            do
+
+           set bool1 to 2
+           set int1 to bool1 > 1 and int1
+           set int1 to true
+        done
+
+        by default
+        do
+             next do nothing
+        done
