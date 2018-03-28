@@ -107,6 +107,7 @@ public class Global extends Scope{
 
     }
 
+
     private void putFunct(String name, Class type) {
         if(!function_Names().containsKey(name)){
             function_Names().put(name, type);
@@ -173,6 +174,19 @@ public class Global extends Scope{
         modCurrent(null);
     }
 
+    public void startWhen(String name){
+        //TODO know if we must check if two when MUST be different
+        LOG.trace("Declaring when as "+name);
+        Scope s = new Scope();
+        current = s;
+        putScope(name, s);
+    }
+    public void endWhen(){if(current() == null){
+        throw new CompilationException("End of when while not in when");
+    }
+        current = null;
+    }
+
     private Map<String, Scope> ScopesTable() { return function_scopes; }
 
     private Map<String, Class> FuncsTable() { return function_names; }
@@ -202,5 +216,7 @@ public class Global extends Scope{
     private Scope current() { return current; }
 
     private void modCurrent(Scope cur) { current = cur; }
+
+
 
 }

@@ -233,6 +233,9 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
         if(!visit(ctx.exprD()).isBoolean()){
             throw new CompilationException("Condition of while must be boolean");
         }
+        for(B314Parser.InstructionContext instr : ctx.instruction()){
+            visit(instr);
+        }
         return new TypeForB314(Void.class);
     }
 
@@ -297,6 +300,10 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
         if(!visit(ctx.exprD()).isBoolean()){
             throw new CompilationException("Condition of when must be boolean");
         }
+        String name = "when@"+ctx.exprD().getText();
+        scope.startWhen(name);
+        visit(ctx.instrBloc());
+        scope.endWhen();
         return new TypeForB314(Void.class);
     }
 
@@ -477,5 +484,6 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
         if(ctx == null) throw new NullPointerException();
         return ctx.parent.getParent().getChildCount();
     }
+
 
 }

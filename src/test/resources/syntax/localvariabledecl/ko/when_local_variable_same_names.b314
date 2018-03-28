@@ -36,30 +36,29 @@ declare and retain
             declare local
                 var1 as integer;
                 var2 as boolean;
-                var2 as boolean /*duplicated variable*/
+                var2 as boolean; /*duplicated variable*/
                 tab as integer[4];
-                do
+            do
                 compute var1 + 4 + tab[1+1 - int1] = 4 and not var2
-                done
+            done
 
-                when not graal is north and int2 > 2
-                do
+         when not graal is north and int2 > 2
+              do
                 compute func1()
                 set sq to func1()
-                    if func4(int2,sq = ammo , ennmi) > 1 then
-                    do
+                if func4(int2,sq = ammo , ennmi) > 1 then
                     skip
-                    done
-                    while func3()
-                    do
-                    skip
-                    done
-                    next move north
                 done
+                while func3()
+                do
+                    skip
+                done
+                    next move north
+         done
 
          by default
          declare local
-            i as integer
+            i as integer;
          do
             compute i + 2 - 1
          done
