@@ -6,6 +6,7 @@ import B314Words;
 
 b314 : b314Strategy #Strategy
 | b314World         #World
+| importFile        #Import
 ;
 
 // declare and retain arena as square[x, x];
@@ -13,6 +14,8 @@ b314World : DECLARE AND RETAIN (varDecl SEMICOLON | fctDecl)* declareArena (varD
 ;
 
 declareArena:  ARENA AS SQUARE LBRACKET POSITIVE COMMA POSITIVE RBRACKET SEMICOLON;
+
+importFile: DECLARE AND RETAIN (varDecl SEMICOLON | fctDecl)+;
 
 worldInstruction:ifInstrWorld
     | whileInstrWorld
