@@ -30,7 +30,7 @@ public class B314nextInstructionSyntaxTest {
     //
     @Test
     public void next_move_est_ok() throws Exception{
-        CompilerTestHelper.launchCompilation("/syntax/next/ok/next_move_est.b314", testFolder.newFile(), true, "next: next_move_est");
+        CompilerTestHelper.launchCompilation("/syntax/next/ok/next_move_east.b314", testFolder.newFile(), true, "next: next_move_est");
     }@Test
     public void next_move_west_ok() throws Exception{
         CompilerTestHelper.launchCompilation("/syntax/next/ok/next_move_west.b314", testFolder.newFile(), true, "next: next_move_west");

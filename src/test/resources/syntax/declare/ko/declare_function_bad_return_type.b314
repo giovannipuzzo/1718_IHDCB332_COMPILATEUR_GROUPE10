@@ -1,8 +1,8 @@
 declare and retain
 
-    fcomplex as function(boo as integer ): boolean /* same name as global */
+    fcomplex as function(boo as integer ): boolean
         do
-            return boo
+            return boo /*bad return type*/
     done
     when your turn
         by default

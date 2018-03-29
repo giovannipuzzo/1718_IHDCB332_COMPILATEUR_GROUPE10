@@ -40,6 +40,11 @@ public class B314nextSyntaxTest {
     }
 
     @Test
+    public void testnext_next_move_east_ok() throws Exception{
+        CompilerTestHelper.launchCompilation("/syntax/next/ok/next_move_east.b314", testFolder.newFile(), true, "next: next_move_east");
+    }
+
+    @Test
     public void testnext_next_use_soda_ok() throws Exception{
         CompilerTestHelper.launchCompilation("/syntax/next/ok/next_use_soda.b314", testFolder.newFile(), true, "next: next_use_soda");
     }
@@ -72,11 +77,6 @@ public class B314nextSyntaxTest {
     @Test
     public void testnext_next_move_south_ok() throws Exception{
         CompilerTestHelper.launchCompilation("/syntax/next/ok/next_move_south.b314", testFolder.newFile(), true, "next: next_move_south");
-    }
-
-    @Test
-    public void testnext_next_move_est_ok() throws Exception{
-        CompilerTestHelper.launchCompilation("/syntax/next/ok/next_move_est.b314", testFolder.newFile(), true, "next: next_move_est");
     }
 
     @Test

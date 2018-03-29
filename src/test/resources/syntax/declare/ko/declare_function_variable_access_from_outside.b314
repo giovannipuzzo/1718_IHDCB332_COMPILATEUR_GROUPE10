@@ -1,5 +1,5 @@
 declare and retain
-        fcomplex as function (boo1 as boolean  , boo2 as integer ): void /* twice the same parameter name */
+        fcomplex as function (boo1 as boolean  , boo2 as integer ): void
             declare local
                 lap as integer;
         do
@@ -9,5 +9,5 @@ declare and retain
     when your turn
         by default
         do
-            set lap to 1
+            set lap to 1 /*access outside*/
         done

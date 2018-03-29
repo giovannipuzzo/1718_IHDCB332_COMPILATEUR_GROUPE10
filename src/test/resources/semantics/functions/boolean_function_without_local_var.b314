@@ -1,0 +1,24 @@
+/*
+
+0
+
+0,0,0
+
+0,0,0,0,0
+*/
+declare and retain
+        a as boolean;
+    func as function():boolean
+        do
+             set a to true
+        return a
+        done
+    when your turn
+    by default
+        do
+            if func() then
+                next move north
+            done
+             next shoot north
+             next do nothing
+         done

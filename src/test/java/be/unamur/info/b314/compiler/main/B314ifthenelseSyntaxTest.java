@@ -30,11 +30,13 @@ public class B314ifthenelseSyntaxTest {
     // Serie ifthenelse OK
     //
     @Test
+    public void testifthenelse_if_in_if_ok() throws Exception{
+        CompilerTestHelper.launchCompilation("/syntax/ifthenelse/ok/if_in_if.b314", testFolder.newFile(), true, "ifthenelse: if_in_if");
+    }
+
+    @Test
     public void testifthenelse_if_true_ok() throws Exception{
         CompilerTestHelper.launchCompilation("/syntax/ifthenelse/ok/if_true.b314", testFolder.newFile(), true, "ifthenelse: if_true");
-    } @Test
-    public void testifthenelse_if_in_if_ok() throws Exception{
-        CompilerTestHelper.launchCompilation("/syntax/ifthenelse/ok/if_in_if.b314", testFolder.newFile(), true, "ifthenelse: in_in_if");
     }
 
     //
@@ -43,7 +45,9 @@ public class B314ifthenelseSyntaxTest {
     @Test
     public void testifthenelse_if_number_ko() throws Exception {
         CompilerTestHelper.launchCompilation("/syntax/ifthenelse/ko/if_number.b314", testFolder.newFile(), false, "ifthenelse: if_number");
-    }@Test
+    }
+
+    @Test
     public void testifthenelse_if_set_ko() throws Exception {
         CompilerTestHelper.launchCompilation("/syntax/ifthenelse/ko/if_set.b314", testFolder.newFile(), false, "ifthenelse: if_set");
     }
