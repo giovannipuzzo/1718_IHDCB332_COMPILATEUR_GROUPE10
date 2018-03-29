@@ -1,0 +1,9 @@
+declare and retain
+    bool as boolean[5,5];
+    when your turn
+        by default
+            set bool[0,0] to true
+            if bool[0] then /*it's not one dim array*/
+                skip
+            done
+         done

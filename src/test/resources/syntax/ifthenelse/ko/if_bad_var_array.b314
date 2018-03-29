@@ -1,0 +1,9 @@
+declare and retain
+    bool as boolean[5];
+    when your turn
+        by default
+            set bool[0] to true
+            if bool then /*missing bracket*/
+                skip
+            done
+         done

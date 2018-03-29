@@ -1,0 +1,9 @@
+declare and retain
+     maVariable as integer;
+    when your turn
+        by default
+            set maVariable to 10 - 5
+            if maVariable[0] then /*it does not is array*/
+                skip
+            done
+         done

@@ -43,6 +43,21 @@ public class B314ifthenelseSyntaxTest {
     // Serie ifthenelse KO
     //
     @Test
+    public void testifthenelse_if_bad_var_array_ko() throws Exception {
+        CompilerTestHelper.launchCompilation("/syntax/ifthenelse/ko/if_bad_var_array.b314", testFolder.newFile(), false, "ifthenelse: if_bad_var_array");
+    }
+
+    @Test
+    public void testifthenelse_if_bad_var_array_twoDim_ko() throws Exception {
+        CompilerTestHelper.launchCompilation("/syntax/ifthenelse/ko/if_bad_var_array_twoDim.b314", testFolder.newFile(), false, "ifthenelse: if_bad_var_array_twoDim");
+    }
+
+    @Test
+    public void testifthenelse_if_not_array_ko() throws Exception {
+        CompilerTestHelper.launchCompilation("/syntax/ifthenelse/ko/if_not_array.b314", testFolder.newFile(), false, "ifthenelse: if_not_array");
+    }
+
+    @Test
     public void testifthenelse_if_number_ko() throws Exception {
         CompilerTestHelper.launchCompilation("/syntax/ifthenelse/ko/if_number.b314", testFolder.newFile(), false, "ifthenelse: if_number");
     }

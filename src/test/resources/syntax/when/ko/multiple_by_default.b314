@@ -1,0 +1,24 @@
+/*
+
+1
+
+1,1,1
+
+1,1,1,1,1
+*/
+declare and retain
+        i as integer;
+        b as boolean;
+        tabInt as integer[23];
+        tabBool as boolean[4,5];
+        tab2Dim as integer[2,3];
+
+      when your turn
+
+        by default do
+            skip
+        done
+
+        by default do /*multiple by default*/
+            skip
+        done

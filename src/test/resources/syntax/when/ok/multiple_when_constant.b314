@@ -1,0 +1,36 @@
+/*
+
+1
+
+1,1,1
+
+1,1,1,1,1
+*/
+declare and retain
+        i as integer;
+        b as boolean;
+        tabInt as integer[23];
+        tabBool as boolean[4,5];
+        tab2Dim as integer[2,3];
+
+        func as function():boolean
+         do
+            	skip
+            	return true
+         done
+
+      when your turn
+
+        when false
+        do
+            next move north
+        done
+
+        when true
+        do
+            next move south
+        done
+
+        by default do
+            next do nothing
+        done
