@@ -156,7 +156,7 @@ direction: NORTH #NameOfNorth
 
 fctDecl : ID AS FUNCTION LPAREN (varDecl (COMMA varDecl)*)? RPAREN COLON (scalar | VOID )
 (DECLARE LOCAL (varDecl SEMICOLON)+) ?
-DO (instruction)+ (RETURN (exprD | VOID))? DONE
+DO (instruction)+ RETURN (exprD | VOID) DONE
 ;
 
 impDecl : IMPORT fileDecl;
