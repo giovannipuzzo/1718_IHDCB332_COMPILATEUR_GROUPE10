@@ -33,7 +33,7 @@ declare and retain
 
         when false /*same condition*/
         do
-            next move to east
+            next move east
         done
 
         by default do
