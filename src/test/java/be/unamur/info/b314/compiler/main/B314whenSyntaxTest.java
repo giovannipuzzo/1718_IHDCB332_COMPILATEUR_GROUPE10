@@ -38,11 +38,6 @@ public class B314whenSyntaxTest {
     // Serie when KO
     //
     @Test
-    public void testwhen_multiple_by_default_ko() throws Exception {
-        CompilerTestHelper.launchCompilation("/syntax/when/ko/multiple_by_default.b314", testFolder.newFile(), false, "when: multiple_by_default");
-    }
-
-    @Test
     public void testwhen_multiple_when_constant_with_same_condition_ko() throws Exception {
         CompilerTestHelper.launchCompilation("/syntax/when/ko/multiple_when_constant_with_same_condition.b314", testFolder.newFile(), false, "when: multiple_when_constant_with_same_condition");
     }
