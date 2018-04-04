@@ -394,13 +394,16 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
         }else {
             returned = visit(ctx.exprD());
         }
-        if(!returned.equals(type)){
-            throw new CompilationException("Bad return type for function! Declared "+type+" but returned "+returned);
-        }
-//CHECK FUNCTION INSTRUCTIONS
-        for(B314Parser.InstructionContext instr : ctx.instruction()){
-            visit(instr);
-        }
+          if(ctx.RETURN() != null) {
+              if (!returned.equals(type)) {
+                  throw new CompilationException("Bad return type for function! Declared " + type + " but returned " + returned);
+              }
+              //CHECK FUNCTION INSTRUCTIONS
+              for(B314Parser.InstructionContext instr : ctx.instruction()){
+                  visit(instr);
+              }
+          }
+
         scope.endFunction();
 
         return type;
