@@ -32,4 +32,19 @@ public class B314functionsSyntaxTest {
     //
     // Serie functions KO
     //
+    @Test
+    public void testfunctions_wrong_number_of_parameters_calling_function_ko() throws Exception {
+        CompilerTestHelper.launchCompilation("/syntax/functions/ko/wrong_number_of_parameters_calling_function.b314", testFolder.newFile(), false, "functions: wrong_number_of_parameters_calling_function");
+    }
+
+    @Test
+    public void testfunctions_wrong_type_parameters_calling_function_ko() throws Exception {
+        CompilerTestHelper.launchCompilation("/syntax/functions/ko/wrong_type_parameters_calling_function.b314", testFolder.newFile(), false, "functions: wrong_type_parameters_calling_function");
+    }
+
+    @Test
+    public void testfunctions_wrong_condition_calling_function_in_while_ko() throws Exception {
+        CompilerTestHelper.launchCompilation("/syntax/functions/ko/wrong_condition_calling_function_in_while.b314", testFolder.newFile(), false, "functions: wrong_condition_calling_function_in_while");
+    }
+
 }

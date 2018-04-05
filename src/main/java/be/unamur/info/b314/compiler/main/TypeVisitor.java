@@ -13,6 +13,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 import java.util.Objects;
 
 /**
@@ -104,6 +106,13 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
         if(ctx.ID() != null && ctx.LPAREN() != null && ctx.RPAREN() != null){
             LOG.trace("Assumed function: "+ctx.ID());
              t =  new TypeForB314(scope.getFuncType(ctx.ID().getText()));
+             String concat= "";
+            for (ParseTree vdc: ctx.children){
+              concat += vdc.getText();
+            }
+            String s = concat.substring(concat.indexOf('(')+1,concat.lastIndexOf(')'));
+            List<String> listOfParams = Arrays.asList(s.split(","));
+            scope.callFuncNumberOfparams(listOfParams.size());
         }
         int idx = 0;
 
@@ -221,6 +230,12 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
     public TypeForB314 visitIfInstr(B314Parser.IfInstrContext ctx) {
         if(!visit(ctx.exprD()).isBoolean()){
             throw new CompilationException("Condition of if must be boolean");
+        }
+        if(ctx.exprD().ID() != null) {
+            if (scope.getFunctionScope(ctx.exprD().ID().toString()) != null) {
+                 if (scope.numberOfParams() != scope.callFuncNumberOfparams())
+                    throw new CompilationException("Wrong number of parameters calling function");
+            }
         }
         for(B314Parser.InstructionContext instr : ctx.instruction()){
             visit(instr);
@@ -369,6 +384,7 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
     @Override
     public TypeForB314 visitFctDecl(B314Parser.FctDeclContext ctx) {
         TypeForB314 type;
+        int nbrParams = 0;
         if(ctx.scalar()==null){
             if(ctx.VOID()==null){
                 throw new CompilationException("No return type for function");
@@ -386,6 +402,7 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
         for (B314Parser.VarDeclContext vdc: ctx.varDecl()) {
             LOG.trace("Checking in-function declaration "+vdc.getText());
             visit(vdc);
+            scope.numberOfParams(++nbrParams);
         }
 //COMPARE RETURN TYPE AND ANNOUNCED RETURN TYPE
         TypeForB314 returned;

@@ -1,0 +1,17 @@
+declare and retain
+	b as boolean;
+    func5 as function():integer
+        declare local
+            i as integer;
+    	do
+    		set i to i + 1
+    		return i
+    	done
+when your turn
+by default
+    do
+        /* condition of while must be boolean */
+    	while func5() do
+    		skip
+    	done
+    done

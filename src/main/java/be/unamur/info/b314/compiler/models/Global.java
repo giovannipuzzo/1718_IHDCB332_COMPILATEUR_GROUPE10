@@ -145,7 +145,7 @@ public class Global extends Scope{
      * @param name the name of the function
      * @return the scope of the function
      */
-    private Scope getFunctionScope(String name){
+    public Scope getFunctionScope(String name){
         if(!function_Names().containsKey(name)){
             throw new CompilationException("Function "+name+" is not defined.");
         }

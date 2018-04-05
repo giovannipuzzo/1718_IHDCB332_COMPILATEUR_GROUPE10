@@ -1,0 +1,23 @@
+declare and retain
+	b as boolean;
+    func5 as function(i as integer, bo as boolean, s as square):integer
+    	do
+    		if i = 2 then
+    			while i < 4 do
+    				set i to i + 1
+    			done
+    		else
+    			if s = ammo then
+    				next do nothing
+    			done
+    		done
+    		return i
+    	done
+when your turn
+by default
+    do
+        /* wrong number of parameters */
+    	if func5(4 + 2, true , 5 - 1,false) > 2 then
+    		skip
+    	done
+    done
