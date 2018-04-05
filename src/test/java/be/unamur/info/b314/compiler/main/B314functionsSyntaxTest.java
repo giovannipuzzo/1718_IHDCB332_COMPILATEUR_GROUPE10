@@ -29,6 +29,11 @@ public class B314functionsSyntaxTest {
     //
     // Serie functions OK
     //
+    @Test
+    public void testfunctions_square_function_no_local_var_ok() throws Exception{
+        CompilerTestHelper.launchCompilation("/syntax/functions/ok/square_function_no_local_var.b314", testFolder.newFile(), true, "functions: square_function_no_local_var");
+    }
+
     //
     // Serie functions KO
     //

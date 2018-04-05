@@ -1,0 +1,12 @@
+declare and retain
+f as square;
+    func as function():square
+    do
+    set func to map
+return square
+done
+when your turn
+    by default
+ do
+    skip
+ done

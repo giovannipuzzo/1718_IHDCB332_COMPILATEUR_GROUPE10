@@ -70,6 +70,7 @@ public class Stack {
         if(stack().size()>1){
             throw new CompilationException("Stack corruption during parsing");
         }
+        if(stack().size() > 0)
         setResolved((TypeForB314)stack().get(0));
         LOG.trace("END OF LINE");
         LOG.trace("RESOLVED: "+getResolved());

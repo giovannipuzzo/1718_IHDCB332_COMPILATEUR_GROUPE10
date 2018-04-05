@@ -81,7 +81,7 @@ array : scalar LBRACKET POSITIVE (COMMA POSITIVE)? RBRACKET;
 varDecl : ID AS type;
 
 exprD : (exprEnt | exprCase | exprG | ID LPAREN( exprD (COMMA exprD)*)? RPAREN //Function or Variable, not array
-| LPAREN exprD RPAREN | exprBool )
+| LPAREN exprD RPAREN | exprBool | primitive)
 ((operation | operator) exprD)?
 ;
 

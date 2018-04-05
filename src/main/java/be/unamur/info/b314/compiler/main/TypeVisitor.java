@@ -145,6 +145,12 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
             LOG.trace("Last type: "+t);
         }
 
+        if(ctx.primitive()!= null) {
+            LOG.trace("primitive here "+ctx.primitive().getText());
+            t = visit(ctx.primitive());
+           stack = new Stack();
+        }
+
         if(t==null) {
             throw new CompilationException("No compatible type for exprD.");
         }else{
@@ -411,7 +417,7 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
         }else {
             returned = visit(ctx.exprD());
         }
-          if(ctx.RETURN() != null) {
+          if(ctx.RETURN() != null && returned != null) {
               if (!returned.equals(type)) {
                   throw new CompilationException("Bad return type for function! Declared " + type + " but returned " + returned);
               }
