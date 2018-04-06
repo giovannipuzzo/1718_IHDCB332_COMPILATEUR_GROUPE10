@@ -18,8 +18,6 @@ public class Scope {
     private final Map<String,Integer> symbolTable;
     private Map<String,Class> typeTable;
     private Map<String,ArrayList<Integer>>  sizeOfArray;
-    private int funcnumberOfParameters;
-    private int callFuncNumberOfparameters;
 
     /**
      * Create an empty scope
@@ -176,20 +174,4 @@ public class Scope {
         return Objects.hash(current(), symbolTable(),typeTable(), arraySizeTable());
     }
 
-
-    public int numberOfParams(){
-        return funcnumberOfParameters;
-    }
-
-    public void numberOfParams(int nbrParameters){
-        funcnumberOfParameters = nbrParameters;
-    }
-
-    public int callFuncNumberOfparams(){
-        return callFuncNumberOfparameters;
-    }
-
-    public void callFuncNumberOfparams(int callFuncNumberOfparams){
-        callFuncNumberOfparameters = callFuncNumberOfparams;
-    }
 }

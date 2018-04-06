@@ -104,16 +104,7 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
         if(ctx.ID() != null && ctx.LPAREN() != null && ctx.RPAREN() != null){
             LOG.trace("Assumed function: "+ctx.ID());
              t =  new TypeForB314(scope.getFuncType(ctx.ID().getText()));
-             String concat= "";
-            for (ParseTree vdc: ctx.children){
-              concat += vdc.getText();
-            }
-            String s = concat.substring(concat.indexOf('(')+1,concat.lastIndexOf(')'));
-            List<String> listOfParams = new LinkedList<>();
-            if(!s.isEmpty()) {
-                listOfParams = Arrays.asList(s.split(","));
-            }
-            scope.callFuncNumberOfparams(listOfParams.size());
+            scope.dictionnaryOfParameters(ctx.ID().toString(),giveNumberOfParams(ctx.children));
         }
         int idx = 0;
 
@@ -240,8 +231,11 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
         }
         if(ctx.exprD().ID() != null) {
             if (scope.getFunctionScope(ctx.exprD().ID().toString()) != null) {
-                 if (scope.numberOfParams() != scope.callFuncNumberOfparams())
-                    throw new CompilationException("Wrong number of parameters calling function");
+                Integer value = (Integer)scope.dictionnaryOfParameters().get(ctx.exprD().ID().toString()).toArray()[0];
+                for (Integer entry : scope.dictionnaryOfParameters().get(ctx.exprD().ID().toString())) {
+                    if (entry != value)
+                        throw new CompilationException("Wrong number of parameters calling function");
+                }
             }
         }
         for(B314Parser.InstructionContext instr : ctx.instruction()){
@@ -391,7 +385,6 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
     @Override
     public TypeForB314 visitFctDecl(B314Parser.FctDeclContext ctx) {
         TypeForB314 type;
-        int nbrParams = 0;
         if(ctx.scalar()==null){
             if(ctx.VOID()==null){
                 throw new CompilationException("No return type for function");
@@ -409,8 +402,8 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
         for (B314Parser.VarDeclContext vdc: ctx.varDecl()) {
             LOG.trace("Checking in-function declaration "+vdc.getText());
             visit(vdc);
-            scope.numberOfParams(++nbrParams);
         }
+        scope.dictionnaryOfParameters(ctx.ID().toString(),giveNumberOfParams(ctx.children));
 //COMPARE RETURN TYPE AND ANNOUNCED RETURN TYPE
         TypeForB314 returned;
         if(ctx.exprD()==null){
@@ -510,6 +503,19 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
     private int getChildCount(B314Parser.OperatorContext ctx){
         if(ctx == null) throw new NullPointerException();
         return ctx.parent.getParent().getChildCount();
+    }
+
+    private int giveNumberOfParams(List<ParseTree> children){
+        String concat= "";
+        for (ParseTree vdc: children){
+            concat += vdc.getText();
+        }
+        String s = concat.substring(concat.indexOf('(')+1,concat.lastIndexOf(')'));
+        List<String> listOfParams = new LinkedList<>();
+        if(!s.isEmpty()) {
+            listOfParams = Arrays.asList(s.split(","));
+        }
+        return listOfParams.size();
     }
 
 

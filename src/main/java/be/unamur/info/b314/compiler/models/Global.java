@@ -1,6 +1,8 @@
 package be.unamur.info.b314.compiler.models;
 
 import be.unamur.info.b314.compiler.exception.CompilationException;
+import com.google.common.collect.ArrayListMultimap;
+import com.google.common.collect.Multimap;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -8,6 +10,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
+import java.util.stream.IntStream;
 
 /**
  *
@@ -18,7 +21,7 @@ public class Global extends Scope{
     private Map<String, Scope> function_scopes;
     private Map<String,Class> function_names;
     private static final Logger LOG = LoggerFactory.getLogger(Global.class);
-
+    private Multimap<String,Integer> dictionnaryOfParameters;
 
     /**
      * Creates an empty Global scope
@@ -28,6 +31,7 @@ public class Global extends Scope{
         this.current = null ;
         this.function_scopes = new HashMap<>();
         this.function_names = new HashMap<>();
+        this.dictionnaryOfParameters = ArrayListMultimap.create();
     }
 
     @Override
@@ -219,6 +223,13 @@ public class Global extends Scope{
 
     private void modCurrent(Scope cur) { current = cur; }
 
+    public Multimap<String, Integer> dictionnaryOfParameters() { return dictionnaryOfParameters; }
+
+    public void dictionnaryOfParameters(String key , Integer value) {
+        if(!key.isEmpty()) {
+            dictionnaryOfParameters.put(key, value);
+        }
+    }
 
 
 }
