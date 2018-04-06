@@ -2,6 +2,7 @@ package be.unamur.info.b314.compiler.main;
 
 import be.unamur.info.b314.compiler.exception.CompilationException;
 import be.unamur.info.b314.compiler.models.*;
+import be.unamur.info.b314.compiler.models.Stack;
 import be.unamur.info.b314.compiler.utilities.Operator;
 import be.unamur.info.b314.compiler.utilities.PrinterUtilities;
 import be.unamur.info.b314.compiler.B314BaseVisitor;
@@ -12,10 +13,7 @@ import org.antlr.v4.runtime.tree.TerminalNode;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Objects;
+import java.util.*;
 
 /**
  * TypeVisitor working with Type For B314.
@@ -111,7 +109,10 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
               concat += vdc.getText();
             }
             String s = concat.substring(concat.indexOf('(')+1,concat.lastIndexOf(')'));
-            List<String> listOfParams = Arrays.asList(s.split(","));
+            List<String> listOfParams = new LinkedList<>();
+            if(!s.isEmpty()) {
+                listOfParams = Arrays.asList(s.split(","));
+            }
             scope.callFuncNumberOfparams(listOfParams.size());
         }
         int idx = 0;
