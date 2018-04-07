@@ -8,12 +8,16 @@ import be.unamur.info.b314.compiler.utilities.PrinterUtilities;
 import be.unamur.info.b314.compiler.B314BaseVisitor;
 import be.unamur.info.b314.compiler.B314Parser;
 import be.unamur.info.b314.compiler.utilities.TypeUtilities;
+import com.google.common.collect.Lists;
+import org.antlr.v4.runtime.ParserRuleContext;
 import org.antlr.v4.runtime.tree.ParseTree;
 import org.antlr.v4.runtime.tree.TerminalNode;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.lang.reflect.Array;
 import java.util.*;
+import java.util.stream.Collectors;
 
 /**
  * TypeVisitor working with Type For B314.
@@ -104,7 +108,7 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
         if(ctx.ID() != null && ctx.LPAREN() != null && ctx.RPAREN() != null){
             LOG.trace("Assumed function: "+ctx.ID());
              t =  new TypeForB314(scope.getFuncType(ctx.ID().getText()));
-            scope.dictionnaryOfParameters(ctx.ID().toString(),giveNumberOfParams(ctx.children));
+            scope.dictionnaryOfParameters(ctx.ID().toString(),ctx.exprDFuncVar().size());
         }
         int idx = 0;
 
@@ -397,14 +401,12 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
         }
         LOG.trace("Will now declare function "+ctx.ID() +" as "+type);
         scope.declareFunction(ctx.ID().toString(), type.getForB314());
-//STORE LOCAL DECLARATIONS IN FUNCTION SCOPE
+        //STORE LOCAL DECLARATIONS IN FUNCTION SCOPE
         scope.startFunction(ctx.ID().getText());
-        for (B314Parser.VarDeclContext vdc: ctx.varDecl()) {
-            LOG.trace("Checking in-function declaration "+vdc.getText());
-            visit(vdc);
-        }
-        scope.dictionnaryOfParameters(ctx.ID().toString(),giveNumberOfParams(ctx.children));
-//COMPARE RETURN TYPE AND ANNOUNCED RETURN TYPE
+        fetchFuncDecl(ctx.varDecl().stream().collect(Collectors.<ParserRuleContext> toList()),"Checking in-function declaration ");
+        fetchFuncDecl(ctx.varFuncDecl().stream().collect(Collectors.<ParserRuleContext> toList()),"Checking function parameters " );
+        scope.dictionnaryOfParameters(ctx.ID().toString(),ctx.varFuncDecl().size());
+        //COMPARE RETURN TYPE AND ANNOUNCED RETURN TYPE
         TypeForB314 returned;
         if(ctx.exprD()==null){
             returned = TypeForB314.NOTHING;
@@ -505,18 +507,11 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
         return ctx.parent.getParent().getChildCount();
     }
 
-    private int giveNumberOfParams(List<ParseTree> children){
-        String concat= "";
-        for (ParseTree vdc: children){
-            concat += vdc.getText();
-        }
-        String s = concat.substring(concat.indexOf('(')+1,concat.lastIndexOf(')'));
-        List<String> listOfParams = new LinkedList<>();
-        if(!s.isEmpty()) {
-            listOfParams = Arrays.asList(s.split(","));
-        }
-        return listOfParams.size();
+    private void fetchFuncDecl (List<ParserRuleContext> ctx, String log) {
+        ctx.stream().forEach(item -> {
+            LOG.trace(log + item.getText());
+            visit(item);
+        });
     }
-
 
 }

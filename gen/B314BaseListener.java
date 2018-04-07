@@ -339,6 +339,18 @@ public class B314BaseListener implements B314Listener {
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
+	@Override public void enterExprDFuncVar(B314Parser.ExprDFuncVarContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitExprDFuncVar(B314Parser.ExprDFuncVarContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
 	@Override public void enterExprD(B314Parser.ExprDContext ctx) { }
 	/**
 	 * {@inheritDoc}
@@ -910,6 +922,18 @@ public class B314BaseListener implements B314Listener {
 	 * <p>The default implementation does nothing.</p>
 	 */
 	@Override public void exitNameOfWest(B314Parser.NameOfWestContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterVarFuncDecl(B314Parser.VarFuncDeclContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitVarFuncDecl(B314Parser.VarFuncDeclContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *

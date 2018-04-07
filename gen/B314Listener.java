@@ -297,6 +297,16 @@ public interface B314Listener extends ParseTreeListener {
 	 */
 	void exitVarDecl(B314Parser.VarDeclContext ctx);
 	/**
+	 * Enter a parse tree produced by {@link B314Parser#exprDFuncVar}.
+	 * @param ctx the parse tree
+	 */
+	void enterExprDFuncVar(B314Parser.ExprDFuncVarContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link B314Parser#exprDFuncVar}.
+	 * @param ctx the parse tree
+	 */
+	void exitExprDFuncVar(B314Parser.ExprDFuncVarContext ctx);
+	/**
 	 * Enter a parse tree produced by {@link B314Parser#exprD}.
 	 * @param ctx the parse tree
 	 */
@@ -870,6 +880,16 @@ public interface B314Listener extends ParseTreeListener {
 	 * @param ctx the parse tree
 	 */
 	void exitNameOfWest(B314Parser.NameOfWestContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link B314Parser#varFuncDecl}.
+	 * @param ctx the parse tree
+	 */
+	void enterVarFuncDecl(B314Parser.VarFuncDeclContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link B314Parser#varFuncDecl}.
+	 * @param ctx the parse tree
+	 */
+	void exitVarFuncDecl(B314Parser.VarFuncDeclContext ctx);
 	/**
 	 * Enter a parse tree produced by {@link B314Parser#fctDecl}.
 	 * @param ctx the parse tree

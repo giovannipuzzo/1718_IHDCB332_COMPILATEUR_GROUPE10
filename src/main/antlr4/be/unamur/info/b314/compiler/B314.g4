@@ -80,7 +80,10 @@ array : scalar LBRACKET POSITIVE (COMMA POSITIVE)? RBRACKET;
 //[12, 51, 13 ,555]
 varDecl : ID AS type;
 
-exprD : (exprEnt | exprCase | exprG | ID LPAREN( exprD (COMMA exprD)*)? RPAREN //Function or Variable, not array
+exprDFuncVar : exprD
+;
+
+exprD : (exprEnt | exprCase | exprG | ID LPAREN( exprDFuncVar (COMMA exprDFuncVar)*)? RPAREN //Function or Variable, not array
 | LPAREN exprD RPAREN | exprBool | primitive)
 ((operation | operator) exprD)?
 ;
@@ -154,7 +157,10 @@ direction: NORTH #NameOfNorth
 | WEST #NameOfWest
 ;
 
-fctDecl : ID AS FUNCTION LPAREN (varDecl (COMMA varDecl)*)? RPAREN COLON (scalar | VOID )
+varFuncDecl : varDecl
+;
+
+fctDecl : ID AS FUNCTION LPAREN (varFuncDecl (COMMA varFuncDecl)*)? RPAREN COLON (scalar | VOID )
 (DECLARE LOCAL (varDecl SEMICOLON)+) ?
 DO (instruction)+ (RETURN (exprD | VOID))? DONE
 ;

@@ -182,6 +182,12 @@ public interface B314Visitor<T> extends ParseTreeVisitor<T> {
 	 */
 	T visitVarDecl(B314Parser.VarDeclContext ctx);
 	/**
+	 * Visit a parse tree produced by {@link B314Parser#exprDFuncVar}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitExprDFuncVar(B314Parser.ExprDFuncVarContext ctx);
+	/**
 	 * Visit a parse tree produced by {@link B314Parser#exprD}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
@@ -516,6 +522,12 @@ public interface B314Visitor<T> extends ParseTreeVisitor<T> {
 	 * @return the visitor result
 	 */
 	T visitNameOfWest(B314Parser.NameOfWestContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link B314Parser#varFuncDecl}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitVarFuncDecl(B314Parser.VarFuncDeclContext ctx);
 	/**
 	 * Visit a parse tree produced by {@link B314Parser#fctDecl}.
 	 * @param ctx the parse tree

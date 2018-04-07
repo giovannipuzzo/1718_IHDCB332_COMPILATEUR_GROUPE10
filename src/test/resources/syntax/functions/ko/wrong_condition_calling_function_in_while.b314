@@ -1,6 +1,6 @@
 declare and retain
 	b as boolean;
-    func5 as function():integer
+    func5 as function(i as integer, bo as boolean, s as square):integer
         declare local
             i as integer;
     	do
@@ -11,7 +11,7 @@ when your turn
 by default
     do
         /* condition of while must be boolean */
-    	while func5() do
+    	while func5(4,true,map) do
     		skip
     	done
     done
