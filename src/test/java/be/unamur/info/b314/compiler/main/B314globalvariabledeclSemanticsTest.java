@@ -27,7 +27,6 @@ public class B314globalvariabledeclSemanticsTest {
             LOG.info(String.format("Starting test: %s()...",
                     description.getMethodName()));
         }
-    ;
     };
 
     @Test

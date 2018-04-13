@@ -403,8 +403,8 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
         scope.declareFunction(ctx.ID().toString(), type.getForB314());
         //STORE LOCAL DECLARATIONS IN FUNCTION SCOPE
         scope.startFunction(ctx.ID().getText());
-        fetchFuncDecl(ctx.varDecl().stream().collect(Collectors.<ParserRuleContext> toList()),"Checking in-function declaration ");
-        fetchFuncDecl(ctx.varFuncDecl().stream().collect(Collectors.<ParserRuleContext> toList()),"Checking function parameters " );
+        fetchFuncDecl(ctx.varDecl().stream().collect(Collectors.toList()),"Checking in-function declaration ");
+        fetchFuncDecl(ctx.varFuncDecl().stream().collect(Collectors.toList()),"Checking function parameters " );
         scope.dictionnaryOfParameters(ctx.ID().toString(),ctx.varFuncDecl().size());
         //COMPARE RETURN TYPE AND ANNOUNCED RETURN TYPE
         TypeForB314 returned;

@@ -27,7 +27,6 @@ public class B314commentsSemanticsTest {
             LOG.info(String.format("Starting test: %s()...",
                     description.getMethodName()));
         }
-    ;
     };
 
     @Test

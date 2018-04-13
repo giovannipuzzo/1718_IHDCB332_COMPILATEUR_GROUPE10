@@ -31,7 +31,7 @@ class CompilerTestHelper {
      * src/test/resources.
      * @throws IOException If the method fails to create ta temporary output file in testFolder.
      */
-    public static void launchCompilation(String input, File outputFile, boolean ok, String message) throws URISyntaxException, IOException {
+    public static void launchCompilation(String input, File outputFile, boolean ok, String message) throws URISyntaxException {
         File inputFile = new File(CompilerTestHelper.class.getResource(input).toURI());
         ByteArrayOutputStream errContent = new ByteArrayOutputStream();
         System.setErr(new PrintStream(errContent));
