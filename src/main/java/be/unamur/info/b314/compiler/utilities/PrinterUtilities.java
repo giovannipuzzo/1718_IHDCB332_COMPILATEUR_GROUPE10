@@ -23,8 +23,11 @@ public class PrinterUtilities {
 
 
     public void endProgram(PCodePrinter printer){
-        printer.printComments("END PROGRAM");
+        printer.printComments("RETURN ZERO");
+        printer.printDefineLabel("skip");
         printer.printLoadConstant(PCodePrinter.PCodeTypes.Int, 0);
+        printer.printComments("END PROGRAM");
+        printer.printUnconditionalJump("stop");
         printer.printDefineLabel("stop");
         printer.printStop();
     }
