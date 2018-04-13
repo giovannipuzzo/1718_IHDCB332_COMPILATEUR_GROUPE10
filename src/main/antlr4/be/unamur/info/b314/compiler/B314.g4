@@ -162,7 +162,7 @@ varFuncDecl : varDecl
 
 fctDecl : ID AS FUNCTION LPAREN (varFuncDecl (COMMA varFuncDecl)*)? RPAREN COLON (scalar | VOID )
 (DECLARE LOCAL (varDecl SEMICOLON)+) ?
-DO (instruction)+ (RETURN (exprD | VOID))? DONE
+DO (instruction)+ RETURN (exprD | VOID) DONE
 ;
 
 impDecl : IMPORT fileDecl;

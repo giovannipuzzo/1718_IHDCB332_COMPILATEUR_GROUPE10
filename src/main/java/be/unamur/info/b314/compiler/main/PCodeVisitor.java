@@ -10,6 +10,8 @@ import be.unamur.info.b314.compiler.utilities.Properties;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.util.Objects;
+
 
 public class PCodeVisitor extends B314BaseVisitor<Object>{
 
@@ -19,6 +21,7 @@ public class PCodeVisitor extends B314BaseVisitor<Object>{
 
     public PCodeVisitor( PCodePrinter printer, Global scope)
     {
+        Objects.requireNonNull(printer);
         this.scope = scope;
         this.printer = printer;
     }
@@ -26,18 +29,18 @@ public class PCodeVisitor extends B314BaseVisitor<Object>{
     @Override
     public Object visitWorld(B314Parser.WorldContext ctx) {
         LOG.trace(Properties.PCODE+"World declaration");
-        printerUtilitiesInstance(printer,true);
+        PrinterUtilities.getInstance().beginProgram(printer);
          super.visitWorld(ctx);
-         printerUtilitiesInstance(printer,false);
+        PrinterUtilities.getInstance().endProgram(printer);
         return TypeForB314.NOTHING;
     }
 
     @Override
     public Object visitStrategy(B314Parser.StrategyContext ctx) {
         LOG.trace(Properties.PCODE+"Strategy declaration");
-        printerUtilitiesInstance(printer,true);
+        PrinterUtilities.getInstance().beginProgram(printer);
         super.visitStrategy(ctx);
-        printerUtilitiesInstance(printer,false);
+        PrinterUtilities.getInstance().endProgram(printer);
         return TypeForB314.NOTHING;
     }
 
@@ -54,15 +57,8 @@ public class PCodeVisitor extends B314BaseVisitor<Object>{
     @Override
     public Object visitInstruction(B314Parser.InstructionContext ctx) {
         if(ctx.NOINSTR()!=null){
-            printer.printUnconditionalJump("stop");
+           // printer.printUnconditionalJump("stop");
         }
         return TypeForB314.NOTHING;
     }
-
-    private void printerUtilitiesInstance(PCodePrinter printer, boolean instance){
-        if(printer == null) throw new NullPointerException();
-        if(instance != false) PrinterUtilities.getInstance().beginProgram(printer);
-        else PrinterUtilities.getInstance().endProgram(printer);
-    }
-
 }
