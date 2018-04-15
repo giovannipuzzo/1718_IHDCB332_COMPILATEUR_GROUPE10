@@ -10,18 +10,17 @@ declare and retain
         i as integer;
     func as function():integer
         do
-             set i to 234
-        return i
+            set i to 234
+            return i
         done
     when your turn
     by default
         do
             if func() > 200 then
-                if(func() = 234 then
+                if func() = 234 then
                   next move north
+                done
+            else
+                next do nothing
             done
-           else
-             next do nothing
-             done
-         done
-      done
+        done

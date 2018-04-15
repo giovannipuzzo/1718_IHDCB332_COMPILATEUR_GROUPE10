@@ -16,7 +16,7 @@ declare and retain
     when your turn
     by default
     do
-        if(func() = map then
+        if func() = map then
             next move south
             next use soda
         done
