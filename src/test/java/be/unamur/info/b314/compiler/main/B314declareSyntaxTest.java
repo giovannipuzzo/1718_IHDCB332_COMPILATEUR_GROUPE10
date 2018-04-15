@@ -57,6 +57,10 @@ public class B314declareSyntaxTest {
     public void testdeclare_declare_function_locale_ok() throws Exception{
         CompilerTestHelper.launchCompilation("/syntax/declare/ok/declare_function_locale.b314", testFolder.newFile(), true, "declare: declare_function_locale");
     }
+    @Test
+    public void testdeclare_declare_overloading_ok() throws Exception{
+        CompilerTestHelper.launchCompilation("/syntax/declare/ok/declare_overloading.b314", testFolder.newFile(), true, "declare: declare_overloading");
+    }
 
     //
     // Serie declare KO

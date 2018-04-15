@@ -322,7 +322,16 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
         }
         String name = "when@"+ctx.exprD().getText();
         scope.startWhen(name);
-        visit(ctx.instrBloc());
+        super.visitClauseWhen(ctx);
+        scope.endWhen();
+        return new TypeForB314(Void.class);
+    }
+
+    @Override
+    public TypeForB314 visitClauseDefault(B314Parser.ClauseDefaultContext ctx) {
+        String name = "when@"+ctx.DEFAULT().getText();
+        scope.startWhen(name);
+        super.visitClauseDefault(ctx);
         scope.endWhen();
         return new TypeForB314(Void.class);
     }

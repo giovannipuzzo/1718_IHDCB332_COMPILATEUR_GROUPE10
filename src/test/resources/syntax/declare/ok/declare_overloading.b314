@@ -1,0 +1,36 @@
+declare and retain
+    a as integer;
+    b as boolean;
+    dafuc1 as function(): boolean
+           declare local
+               a as integer;
+               b as boolean;
+           do
+                skip
+           return b
+       done
+when your turn
+
+when b
+declare local
+    a as integer;
+    b as boolean;
+    do
+        skip
+    done
+
+when not b
+declare local
+    a as integer;
+    b as boolean;
+    do
+        skip
+    done
+
+by default
+declare local
+    a as integer;
+    b as boolean;
+    do
+        skip
+    done
