@@ -9,14 +9,17 @@
 declare and retain
        fact as function(n as integer):integer
        do
-        if n < 2 then return n
-        else return n*fact(n-1)
-       done
+        if n < 2 then
+            set n to n
+        else
+            set n to n*fact(n-1)
+        done
+        return n
       done
-     when your turn
-     by default
-        declare local
-            var as integer;
-     do
+      when your turn
+      by default
+      declare local
+        var as integer;
+      do
         set var to fact(4)
-     done
+      done
