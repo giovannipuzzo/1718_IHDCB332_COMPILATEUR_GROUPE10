@@ -33,11 +33,11 @@ public class Scope {
      * @param varName
      */
     public void putVar(String varName) {
-        if(symbolTable().containsKey(varName)) {
+        if(symbolTable.containsKey(varName)) {
             throwAlreadyUsedException(varName);
         }
         else {
-            symbolTable().put(varName, current());
+            symbolTable.put(varName, current());
             current(current()+1);
         }
     }
@@ -48,13 +48,13 @@ public class Scope {
      * @throws CompilationException if the variable doesn't exist or hasn't a size
      */
     public ArrayList<Integer> getSizeOfArray(String varName) {
-        if(!typeTable().containsKey(varName)){
+        if(!typeTable.containsKey(varName)){
             throw new CompilationException("Array "+varName+" has not been declared.");
         }
-        if(!arraySizeTable().containsKey(varName)) {
+        if(!sizeOfArray.containsKey(varName)) {
             throw new CompilationException("Array "+varName+ " doesn't have a size.");
         }else{
-            return arraySizeTable().get(varName);
+            return sizeOfArray.get(varName);
         }
     }
     /**
@@ -62,13 +62,13 @@ public class Scope {
      * @param name the name of the variable to check
      * @return true if array, false if not
      */
-    public boolean isArray(String name){ return ((name != null && !name.isEmpty()) && arraySizeTable().containsKey(name)); }
+    public boolean isArray(String name){ return ((name != null && !name.isEmpty()) && sizeOfArray.containsKey(name)); }
     /**
      * Check if a symbol is defined
      * @param varName the symbol to research
      * @return true if the symbol exists, false if not
      */
-    public boolean isDefined(String varName){ return (varName != null && !varName.isEmpty() && symbolTable().containsKey(varName)); }
+    public boolean isDefined(String varName){ return (varName != null && !varName.isEmpty() && symbolTable.containsKey(varName)); }
     /**
      * Register an array with a name, a type and a size.
       * @param varName the name of the array to register
@@ -81,7 +81,22 @@ public class Scope {
         if(size==null || size.size() > 2 || size.size() < 1){
             throw new CompilationException("Array size dimension not 1 or 2.");
         }else{
-            arraySizeTable().put(varName, size);
+            sizeOfArray.put(varName, size);
+            if(size.size() == 1){
+                for(int i=0;i<size.get(0);i++){
+                    putVar(varName+"_"+i);
+                }
+            }else if(size.size() == 2){
+
+                for(int i=0;i<size.get(0);i++){
+                    for(int j=0;j<size.get(1);j++){
+                        putVar(varName+"_"+i+"_"+j);
+                    }
+                }
+            }
+            else{
+                throw new CompilationException("Bad size for array!");
+            }
         }
     }
     /**
@@ -91,13 +106,13 @@ public class Scope {
      * @throws CompilationException if the name of the variable has already been registered
      */
     public void putType(String varName, Class type) {
-        LOG.trace("Saving "+varName+" as "+type.getTypeName() + " in "+System.identityHashCode(typeTable()));
+        LOG.trace("Saving "+varName+" as "+type.getTypeName() + " in "+System.identityHashCode(typeTable));
         putVar(varName);
-        if(typeTable().containsKey(varName)){
+        if(typeTable.containsKey(varName)){
             throwAlreadyUsedException(varName);
         }else{
-            typeTable().put(varName, type);
-            LOG.trace("TypeTable now contains "+typeTable());
+            typeTable.put(varName, type);
+            LOG.trace("TypeTable now contains "+typeTable);
         }
     }
 
@@ -109,20 +124,14 @@ public class Scope {
      * @return the type of the variable
      */
     public Class getType(String varName) {
-        LOG.trace("TypeTable contains "+typeTable() + " in "+System.identityHashCode(typeTable()));
-        if(typeTable().containsKey(varName)){
-            LOG.trace("Found variable "+varName +" as "+typeTable().get(varName).getSimpleName());
-            return typeTable().get(varName);
+        LOG.trace("TypeTable contains "+typeTable + " in "+System.identityHashCode(typeTable));
+        if(typeTable.containsKey(varName)){
+            LOG.trace("Found variable "+varName +" as "+typeTable.get(varName).getSimpleName());
+            return typeTable.get(varName);
         }else{
             throw new CompilationException("Undefined variable: "+varName);
         }
     }
-
-    /**
-     *
-     * @return
-     */
-    private Map<String, ArrayList<Integer>> arraySizeTable() { return sizeOfArray; }
 
     /**
      *
@@ -136,34 +145,19 @@ public class Scope {
      */
     private void current(int cur) { current = cur; }
 
-    /**
-     *
-     * @return
-     */
-    private Map<String, Integer> symbolTable() { return symbolTable; }
+ public int getSymbolTableSize(){
+        return symbolTable.size();
+ }
 
     /**
-     *
-     * @return
+     * Returns the position of the declaration as integer (the offset).
+     * @param var the name of the variable
+     * @return the position of the offset
      */
-    private Map<String, Class> typeTable() { return typeTable; }
+ public int getOffset(String var){
+     return symbolTable.get(var);
+ }
 
-
-    /**
-     * Compare object
-     * @param o
-     * @return
-     */
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (!(o instanceof Scope)) return false;
-        Scope scope = (Scope) o;
-        return current() == scope.current() &&
-                Objects.equals(symbolTable(), scope.symbolTable()) &&
-                Objects.equals(typeTable(), scope.typeTable()) &&
-                Objects.equals(arraySizeTable(), scope.arraySizeTable());
-    }
 
     /**
      * generate hashCode
@@ -171,7 +165,7 @@ public class Scope {
      */
     @Override
     public int hashCode() {
-        return Objects.hash(current(), symbolTable(),typeTable(), arraySizeTable());
+        return Objects.hash(current(), symbolTable, typeTable, sizeOfArray);
     }
 
 }

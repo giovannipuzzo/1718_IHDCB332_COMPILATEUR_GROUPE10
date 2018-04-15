@@ -242,6 +242,23 @@ public class Global extends Scope{
         unloadWhenScope(name);
     }
 
+    @Override
+    public int getSymbolTableSize() {
+        if(isInSubScope()){
+            return super.getSymbolTableSize()+current.getSymbolTableSize();
+        }else{
+            return super.getSymbolTableSize();
+        }
+    }
+
+    @Override
+    public int getOffset(String var) {
+        if(isInSubScope()) {
+            return current.getOffset(var);
+        }else{
+            return super.getOffset(var);
+        }
+    }
 
     public void loadWhenScope(String name){
         LOG.trace("Loading scope of "+name);

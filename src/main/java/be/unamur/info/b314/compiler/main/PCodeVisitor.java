@@ -10,6 +10,7 @@ import be.unamur.info.b314.compiler.utilities.Properties;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.lang.reflect.Type;
 import java.util.Objects;
 
 
@@ -28,15 +29,27 @@ public class PCodeVisitor extends B314BaseVisitor<Object>{
 
     @Override
     public Object visitVarDecl(B314Parser.VarDeclContext ctx) {
-        LOG.trace("@@@PCODE "+ctx.ID().getSymbol().getText());
-        return super.visitVarDecl(ctx);
+        String var = ctx.ID().getSymbol().getText();
+        PrinterUtilities.getInstance().printVariableDeclaration(var,scope, printer);
+            return TypeForB314.NOTHING;
     }
 
     @Override
     public Object visitWorld(B314Parser.WorldContext ctx) {
         LOG.trace(Properties.PCODE+"World declaration");
         PrinterUtilities.getInstance().beginProgram(printer);
+        PrinterUtilities.getInstance().printStackSize(scope.getSymbolTableSize(), printer);
         super.visitWorld(ctx);
+        PrinterUtilities.getInstance().endProgram(printer);
+        return TypeForB314.NOTHING;
+    }
+
+    @Override
+    public Object visitStrategy(B314Parser.StrategyContext ctx) {
+        LOG.trace(Properties.PCODE+"Strategy declaration");
+        PrinterUtilities.getInstance().beginProgram(printer);
+        PrinterUtilities.getInstance().printStackSize(scope.getSymbolTableSize(), printer);
+        super.visitStrategy(ctx);
         PrinterUtilities.getInstance().endProgram(printer);
         return TypeForB314.NOTHING;
     }
@@ -61,14 +74,7 @@ public class PCodeVisitor extends B314BaseVisitor<Object>{
 
 
 
-    @Override
-    public Object visitStrategy(B314Parser.StrategyContext ctx) {
-        LOG.trace(Properties.PCODE+"Strategy declaration");
-        PrinterUtilities.getInstance().beginProgram(printer);
-        super.visitStrategy(ctx);
-        PrinterUtilities.getInstance().endProgram(printer);
-        return TypeForB314.NOTHING;
-    }
+
 
 
     @Override
