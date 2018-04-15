@@ -57,8 +57,9 @@ public class PCodeVisitor extends B314BaseVisitor<Object>{
     @Override
     public Object visitInstruction(B314Parser.InstructionContext ctx) {
         if(ctx.NOINSTR()!=null){
-           // printer.printUnconditionalJump("stop");
+            printer.printUnconditionalJump("skip");
         }
+        super.visitInstruction(ctx);
         return TypeForB314.NOTHING;
     }
 }
