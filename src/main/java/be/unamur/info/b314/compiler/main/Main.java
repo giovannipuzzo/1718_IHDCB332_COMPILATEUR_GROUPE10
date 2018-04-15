@@ -171,7 +171,7 @@ public class Main {
         ParseTree tree = b314Parser.b314();
         LOG.debug("Parsing tree input: done");
         LOG.trace ("Print tree as text");
-        LOG.debug(tree.toStringTree(b314Parser));
+        LOG.trace(tree.toStringTree(b314Parser));
         return tree;
     }
 

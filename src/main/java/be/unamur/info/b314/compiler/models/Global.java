@@ -10,7 +10,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
-import java.util.stream.IntStream;
 
 /**
  *
@@ -36,7 +35,7 @@ public class Global extends Scope{
 
     @Override
     public boolean isDefined(String varName) {
-        if(isInFunction()){
+        if(isInSubScope()){
             if(current().isDefined(varName)){
                 LOG.trace(varName+ " defined in function.");
                 return current().isDefined(varName);
@@ -50,7 +49,7 @@ public class Global extends Scope{
 
     @Override
     public ArrayList<Integer> getSizeOfArray(String varName) {
-        if(isInFunction() && current().isDefined(varName)){
+        if(isInSubScope() && current().isDefined(varName)){
             return current().getSizeOfArray(varName);
         }
         return super.getSizeOfArray(varName);
@@ -58,7 +57,7 @@ public class Global extends Scope{
 
     @Override
     public boolean isArray(String name) {
-        if(isInFunction() && current().isDefined(name)){
+        if(isInSubScope() && current().isDefined(name)){
             return current().isArray(name);
         }
         return super.isArray(name);
@@ -66,7 +65,7 @@ public class Global extends Scope{
 
     @Override
     public void putArray(String varName, Class type, ArrayList<Integer> size) {
-        if(isInFunction()){
+        if(isInSubScope()){
             current().putArray(varName, type, size);
         }else{
             super.putArray(varName, type, size);
@@ -75,7 +74,7 @@ public class Global extends Scope{
 
     @Override
     public void putType(String varName, Class type) {
-        if(isInFunction()){
+        if(isInSubScope()){
             LOG.trace("Saving "+varName+" in function scope");
             current().putType(varName, type);
         }else {
@@ -86,7 +85,7 @@ public class Global extends Scope{
 
     @Override
     public Class getType(String varName) {
-        if(isInFunction() && current().isDefined(varName)){
+        if(isInSubScope() && current().isDefined(varName)){
             return current().getType(varName);
         }
         return super.getType(varName);
@@ -163,7 +162,7 @@ public class Global extends Scope{
      * Check if currently analyzing a function
      * @return true if in function, false if not
      */
-    private boolean isInFunction() {
+    private boolean isInSubScope() {
         return ! (current()==null);
     }
 
@@ -231,5 +230,35 @@ public class Global extends Scope{
         }
     }
 
+    public void loadFunctionScope(String name){
+        loadWhenScope(name);
+        if(!function_names.containsKey(name)){
+            throw new CompilationException("PCODE generation failed: "+name+" : not a function (when)");
+        }
+    }
+
+
+    public void unloadFunctionScope(String name){
+        unloadWhenScope(name);
+    }
+
+
+    public void loadWhenScope(String name){
+        LOG.trace("Loading scope of "+name);
+        if(function_scopes.containsKey(name)){
+            current = function_scopes.get(name);
+        }else{
+            throw new CompilationException("PCODE generation failed: "+name+" : no such context");
+        }
+    }
+
+    public void unloadWhenScope(String name){
+        LOG.trace("Unloading scope of "+name);
+        if(current != null) {
+            current = null;
+        }else{
+            throw new CompilationException("PCODE generation failed: "+name+" : cannot discharge when not in scope");
+        }
+    }
 
 }
