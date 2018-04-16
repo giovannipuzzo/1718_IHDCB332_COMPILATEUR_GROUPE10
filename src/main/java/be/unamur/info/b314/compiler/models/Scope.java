@@ -37,8 +37,8 @@ public class Scope {
             throwAlreadyUsedException(varName);
         }
         else {
-            symbolTable.put(varName, current());
-            current(current()+1);
+            symbolTable.put(varName, current);
+            current = current+ 1;
         }
     }
     /**
@@ -133,17 +133,7 @@ public class Scope {
         }
     }
 
-    /**
-     *
-     * @return
-     */
-    private int current() { return current; }
 
-    /**
-     *
-     * @param cur
-     */
-    private void current(int cur) { current = cur; }
 
  public int getSymbolTableSize(){
         return symbolTable.size();
@@ -165,7 +155,7 @@ public class Scope {
      */
     @Override
     public int hashCode() {
-        return Objects.hash(current(), symbolTable, typeTable, sizeOfArray);
+        return Objects.hash(current, symbolTable, typeTable, sizeOfArray);
     }
 
 }

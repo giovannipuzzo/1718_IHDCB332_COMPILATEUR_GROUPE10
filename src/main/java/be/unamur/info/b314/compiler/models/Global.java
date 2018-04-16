@@ -231,6 +231,7 @@ public class Global extends Scope{
     }
 
     public void loadFunctionScope(String name){
+        LOG.trace("PCODE Loading scope of "+name);
         loadWhenScope(name);
         if(!function_names.containsKey(name)){
             throw new CompilationException("PCODE generation failed: "+name+" : not a function (when)");

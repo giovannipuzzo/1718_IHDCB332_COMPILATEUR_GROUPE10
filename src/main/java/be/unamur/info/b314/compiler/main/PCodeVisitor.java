@@ -20,7 +20,13 @@ public class PCodeVisitor extends B314BaseVisitor<Object>{
     private Global scope;
     private static final Logger LOG = LoggerFactory.getLogger(PCodeVisitor.class);
 
-    public PCodeVisitor( PCodePrinter printer, Global scope)
+
+    @Override
+    public Object visitExprD(B314Parser.ExprDContext ctx) {
+        return super.visitExprD(ctx);
+    }
+
+    public PCodeVisitor(PCodePrinter printer, Global scope)
     {
         Objects.requireNonNull(printer);
         this.scope = scope;
@@ -38,7 +44,7 @@ public class PCodeVisitor extends B314BaseVisitor<Object>{
     public Object visitWorld(B314Parser.WorldContext ctx) {
         LOG.trace(Properties.PCODE+"World declaration");
         PrinterUtilities.getInstance().beginProgram(printer);
-        PrinterUtilities.getInstance().printStackSize(scope.getSymbolTableSize(), printer);
+        PrinterUtilities.getInstance().printStackSize(scope.getSymbolTableSize(), printer, "Global");
         super.visitWorld(ctx);
         PrinterUtilities.getInstance().endProgram(printer);
         return TypeForB314.NOTHING;
@@ -48,25 +54,27 @@ public class PCodeVisitor extends B314BaseVisitor<Object>{
     public Object visitStrategy(B314Parser.StrategyContext ctx) {
         LOG.trace(Properties.PCODE+"Strategy declaration");
         PrinterUtilities.getInstance().beginProgram(printer);
-        PrinterUtilities.getInstance().printStackSize(scope.getSymbolTableSize(), printer);
+        PrinterUtilities.getInstance().printStackSize(scope.getSymbolTableSize(), printer, "Global");
         super.visitStrategy(ctx);
         PrinterUtilities.getInstance().endProgram(printer);
         return TypeForB314.NOTHING;
     }
 
-    @Override
+   /* @Override
     public Object visitFctDecl(B314Parser.FctDeclContext ctx) {
         String name = ctx.ID().getText();
         scope.loadFunctionScope(name);
+        PrinterUtilities.getInstance().printStackSize(scope.getSymbolTableSize(), printer, name);
         super.visitFctDecl(ctx);
         scope.unloadFunctionScope(name);
         return TypeForB314.NOTHING;
     }
 
-    @Override
+        @Override
     public Object visitClauseWhen(B314Parser.ClauseWhenContext ctx) {
         String name = "when@"+ctx.exprD().getText();
         scope.loadWhenScope(name);
+        PrinterUtilities.getInstance().printStackSize(scope.getSymbolTableSize(), printer, name);
         super.visitClauseWhen(ctx);
         scope.unloadWhenScope(name);
         return TypeForB314.NOTHING;
@@ -88,7 +96,7 @@ public class PCodeVisitor extends B314BaseVisitor<Object>{
         scope.unloadWhenScope(name);
         return TypeForB314.NOTHING;
     }
-
+*/
     @Override
     public Object visitInstruction(B314Parser.InstructionContext ctx) {
         if(ctx.NOINSTR()!=null){

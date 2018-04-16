@@ -57,7 +57,7 @@ public class PrinterUtilities {
         for(int i=0;i<PARAMETERS;i++){
             if(i < 9){
                 printer.printLoadAdress(PCodePrinter.PCodeTypes.Int, 0, i);
-                printer.printRead();
+                printer.printLoadConstant(PCodePrinter.PCodeTypes.Int, 0);
                 printer.printStore(PCodePrinter.PCodeTypes.Int);
             }
             if(i > 8 && i < 17){
@@ -86,14 +86,14 @@ public class PrinterUtilities {
     }
 
 
-    public void printStackSize(int symbolTableSize, PCodePrinter printer) {
+    public void printStackSize(int symbolTableSize, PCodePrinter printer, String name) {
         printer.printComments("Initial size of "+PARAMETERS);
-        printer.printComments("Scopes size of "+symbolTableSize);
+        printer.printComments("Scopes of "+name+" -> size "+symbolTableSize);
         printer.printSetStackPointer(PARAMETERS+symbolTableSize);
     }
 
     private void printSingleVariable (PCodePrinter printer, PCodePrinter.PCodeTypes type, int pos) {
-        printer.printLoadAdress(type, 0, pos);
+        printer.printLoadAdress(type, 0, pos+PARAMETERS);
         printer.printLoadConstant(type, 0);
         printer.printStore(type);
     }
