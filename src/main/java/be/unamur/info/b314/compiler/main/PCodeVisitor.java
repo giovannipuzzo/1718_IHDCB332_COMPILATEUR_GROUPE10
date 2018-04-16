@@ -60,7 +60,7 @@ public class PCodeVisitor extends B314BaseVisitor<Object>{
         return TypeForB314.NOTHING;
     }
 
-   /* @Override
+    @Override
     public Object visitFctDecl(B314Parser.FctDeclContext ctx) {
         String name = ctx.ID().getText();
         scope.loadFunctionScope(name);
@@ -96,7 +96,7 @@ public class PCodeVisitor extends B314BaseVisitor<Object>{
         scope.unloadWhenScope(name);
         return TypeForB314.NOTHING;
     }
-*/
+
     @Override
     public Object visitInstruction(B314Parser.InstructionContext ctx) {
         if(ctx.NOINSTR()!=null){
