@@ -67,6 +67,11 @@ public class PCodeVisitor extends B314BaseVisitor<Object>{
         PrinterUtilities.getInstance().printStackSize(scope.getSymbolTableSize(), printer, name);
         super.visitFctDecl(ctx);
         scope.unloadFunctionScope(name);
+        if(ctx.VOID() == null){
+            printer.printReturnFromProcedure();
+        }else{
+            printer.printReturnFromFunction();
+        }
         return TypeForB314.NOTHING;
     }
 
