@@ -23,6 +23,7 @@ public class B314affectInstructionSyntaxTest {
             LOG.info(String.format("Starting test: %s()...",
                     description.getMethodName()));
         }
+    
     };
 
     //

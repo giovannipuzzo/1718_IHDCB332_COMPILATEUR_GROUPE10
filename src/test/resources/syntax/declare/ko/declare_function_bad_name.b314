@@ -2,7 +2,7 @@ declare and retain
     fcomplex as boolean;
     fcomplex as function(boo as boolean ): boolean /* same name as global */
         do
-            return boo
+            return boo;
     done
     when your turn
         by default

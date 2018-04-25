@@ -3990,6 +3990,11 @@ public class B314Parser extends Parser {
 		public TerminalNode RPAREN() { return getToken(B314Parser.RPAREN, 0); }
 		public TerminalNode COLON() { return getToken(B314Parser.COLON, 0); }
 		public TerminalNode DO() { return getToken(B314Parser.DO, 0); }
+		public TerminalNode RETURN() { return getToken(B314Parser.RETURN, 0); }
+		public List<TerminalNode> SEMICOLON() { return getTokens(B314Parser.SEMICOLON); }
+		public TerminalNode SEMICOLON(int i) {
+			return getToken(B314Parser.SEMICOLON, i);
+		}
 		public TerminalNode DONE() { return getToken(B314Parser.DONE, 0); }
 		public ScalarContext scalar() {
 			return getRuleContext(ScalarContext.class,0);
@@ -3997,6 +4002,9 @@ public class B314Parser extends Parser {
 		public List<TerminalNode> VOID() { return getTokens(B314Parser.VOID); }
 		public TerminalNode VOID(int i) {
 			return getToken(B314Parser.VOID, i);
+		}
+		public ExprDContext exprD() {
+			return getRuleContext(ExprDContext.class,0);
 		}
 		public List<VarFuncDeclContext> varFuncDecl() {
 			return getRuleContexts(VarFuncDeclContext.class);
@@ -4012,10 +4020,6 @@ public class B314Parser extends Parser {
 		public InstructionContext instruction(int i) {
 			return getRuleContext(InstructionContext.class,i);
 		}
-		public TerminalNode RETURN() { return getToken(B314Parser.RETURN, 0); }
-		public ExprDContext exprD() {
-			return getRuleContext(ExprDContext.class,0);
-		}
 		public List<TerminalNode> COMMA() { return getTokens(B314Parser.COMMA); }
 		public TerminalNode COMMA(int i) {
 			return getToken(B314Parser.COMMA, i);
@@ -4025,10 +4029,6 @@ public class B314Parser extends Parser {
 		}
 		public VarDeclContext varDecl(int i) {
 			return getRuleContext(VarDeclContext.class,i);
-		}
-		public List<TerminalNode> SEMICOLON() { return getTokens(B314Parser.SEMICOLON); }
-		public TerminalNode SEMICOLON(int i) {
-			return getToken(B314Parser.SEMICOLON, i);
 		}
 		public FctDeclContext(ParserRuleContext parent, int invokingState) {
 			super(parent, invokingState);
@@ -4158,61 +4158,55 @@ public class B314Parser extends Parser {
 				_errHandler.sync(this);
 				_la = _input.LA(1);
 			} while ( (((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << IF) | (1L << WHILE) | (1L << NOINSTR) | (1L << NEXT) | (1L << COMPUTE) | (1L << SET))) != 0) );
-			setState(485);
+			setState(480);
+			match(RETURN);
+			setState(483);
 			_errHandler.sync(this);
-			_la = _input.LA(1);
-			if (_la==RETURN) {
+			switch (_input.LA(1)) {
+			case SQUARE:
+			case POSITIVE:
+			case BOOLEAN:
+			case INTEGER:
+			case ID:
+			case LPAREN:
+			case MINUS:
+			case LATITUDE:
+			case LONGITUDE:
+			case GRID:
+			case AMMO:
+			case LIFE:
+			case TRUE:
+			case FALSE:
+			case ENNEMI:
+			case GRAAL:
+			case NOT:
+			case NEARBY:
+			case ZOMBIE:
+			case PLAYER:
+			case DIRT:
+			case ROCK:
+			case VINES:
+			case MAP:
+			case RADIO:
+			case FRUITS:
+			case SODA:
 				{
-				setState(480);
-				match(RETURN);
-				setState(483);
-				_errHandler.sync(this);
-				switch (_input.LA(1)) {
-				case SQUARE:
-				case POSITIVE:
-				case BOOLEAN:
-				case INTEGER:
-				case ID:
-				case LPAREN:
-				case MINUS:
-				case LATITUDE:
-				case LONGITUDE:
-				case GRID:
-				case AMMO:
-				case LIFE:
-				case TRUE:
-				case FALSE:
-				case ENNEMI:
-				case GRAAL:
-				case NOT:
-				case NEARBY:
-				case ZOMBIE:
-				case PLAYER:
-				case DIRT:
-				case ROCK:
-				case VINES:
-				case MAP:
-				case RADIO:
-				case FRUITS:
-				case SODA:
-					{
-					setState(481);
-					exprD();
-					}
-					break;
-				case VOID:
-					{
-					setState(482);
-					match(VOID);
-					}
-					break;
-				default:
-					throw new NoViableAltException(this);
+				setState(481);
+				exprD();
 				}
+				break;
+			case VOID:
+				{
+				setState(482);
+				match(VOID);
 				}
+				break;
+			default:
+				throw new NoViableAltException(this);
 			}
-
-			setState(487);
+			setState(485);
+			match(SEMICOLON);
+			setState(486);
 			match(DONE);
 			}
 		}
@@ -4257,9 +4251,9 @@ public class B314Parser extends Parser {
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(489);
+			setState(488);
 			match(IMPORT);
-			setState(490);
+			setState(489);
 			fileDecl();
 			}
 		}
@@ -4304,9 +4298,9 @@ public class B314Parser extends Parser {
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(492);
+			setState(491);
 			fileName();
-			setState(493);
+			setState(492);
 			match(EXTENSION);
 			}
 		}
@@ -4348,7 +4342,7 @@ public class B314Parser extends Parser {
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(495);
+			setState(494);
 			match(ID);
 			}
 		}
@@ -4364,7 +4358,7 @@ public class B314Parser extends Parser {
 	}
 
 	public static final String _serializedATN =
-		"\3\u608b\ua72a\u8133\ub9ed\u417c\u3be7\u7786\u5964\3R\u01f4\4\2\t\2\4"+
+		"\3\u608b\ua72a\u8133\ub9ed\u417c\u3be7\u7786\u5964\3R\u01f3\4\2\t\2\4"+
 		"\3\t\3\4\4\t\4\4\5\t\5\4\6\t\6\4\7\t\7\4\b\t\b\4\t\t\t\4\n\t\n\4\13\t"+
 		"\13\4\f\t\f\4\r\t\r\4\16\t\16\4\17\t\17\4\20\t\20\4\21\t\21\4\22\t\22"+
 		"\4\23\t\23\4\24\t\24\4\25\t\25\4\26\t\26\4\27\t\27\4\30\t\30\4\31\t\31"+
@@ -4400,47 +4394,47 @@ public class B314Parser extends Parser {
 		"\n#\3$\3$\3$\3$\5$\u01ba\n$\3%\3%\3&\3&\3&\3&\3&\3&\3&\7&\u01c5\n&\f&"+
 		"\16&\u01c8\13&\5&\u01ca\n&\3&\3&\3&\3&\5&\u01d0\n&\3&\3&\3&\3&\3&\6&\u01d7"+
 		"\n&\r&\16&\u01d8\5&\u01db\n&\3&\3&\6&\u01df\n&\r&\16&\u01e0\3&\3&\3&\5"+
-		"&\u01e6\n&\5&\u01e8\n&\3&\3&\3\'\3\'\3\'\3(\3(\3(\3)\3)\3)\2\2*\2\4\6"+
-		"\b\n\f\16\20\22\24\26\30\32\34\36 \"$&(*,.\60\62\64\668:<>@BDFHJLNP\2"+
-		"\2\2\u0229\2U\3\2\2\2\4W\3\2\2\2\6x\3\2\2\2\b\u0082\3\2\2\2\n\u0094\3"+
-		"\2\2\2\f\u0096\3\2\2\2\16\u00a8\3\2\2\2\20\u00b2\3\2\2\2\22\u00c4\3\2"+
-		"\2\2\24\u00d5\3\2\2\2\26\u00d7\3\2\2\2\30\u00da\3\2\2\2\32\u00e4\3\2\2"+
-		"\2\34\u00e9\3\2\2\2\36\u0102\3\2\2\2 \u0106\3\2\2\2\"\u0113\3\2\2\2$\u011f"+
-		"\3\2\2\2&\u0121\3\2\2\2(\u0126\3\2\2\2*\u0128\3\2\2\2,\u0131\3\2\2\2."+
-		"\u0135\3\2\2\2\60\u014d\3\2\2\2\62\u0165\3\2\2\2\64\u016c\3\2\2\2\66\u0173"+
-		"\3\2\2\28\u017f\3\2\2\2:\u0189\3\2\2\2<\u0192\3\2\2\2>\u0197\3\2\2\2@"+
-		"\u01a3\3\2\2\2B\u01ad\3\2\2\2D\u01b3\3\2\2\2F\u01b9\3\2\2\2H\u01bb\3\2"+
-		"\2\2J\u01bd\3\2\2\2L\u01eb\3\2\2\2N\u01ee\3\2\2\2P\u01f1\3\2\2\2RV\5\34"+
-		"\17\2SV\5\4\3\2TV\5\b\5\2UR\3\2\2\2US\3\2\2\2UT\3\2\2\2V\3\3\2\2\2WX\7"+
-		"\3\2\2XY\7\4\2\2Y`\7\5\2\2Z[\5,\27\2[\\\7\6\2\2\\_\3\2\2\2]_\5J&\2^Z\3"+
-		"\2\2\2^]\3\2\2\2_b\3\2\2\2`^\3\2\2\2`a\3\2\2\2ac\3\2\2\2b`\3\2\2\2cj\5"+
-		"\6\4\2de\5,\27\2ef\7\6\2\2fi\3\2\2\2gi\5J&\2hd\3\2\2\2hg\3\2\2\2il\3\2"+
-		"\2\2jh\3\2\2\2jk\3\2\2\2km\3\2\2\2lj\3\2\2\2mn\7\7\2\2no\7\b\2\2oq\7\t"+
-		"\2\2pr\5\n\6\2qp\3\2\2\2rs\3\2\2\2sq\3\2\2\2st\3\2\2\2tu\3\2\2\2uv\7\n"+
-		"\2\2vw\7\2\2\3w\5\3\2\2\2xy\7\13\2\2yz\7\f\2\2z{\7\r\2\2{|\7\16\2\2|}"+
-		"\7\17\2\2}~\7\20\2\2~\177\7\17\2\2\177\u0080\7\21\2\2\u0080\u0081\7\6"+
-		"\2\2\u0081\7\3\2\2\2\u0082\u0083\7\3\2\2\u0083\u0084\7\4\2\2\u0084\u0089"+
-		"\7\5\2\2\u0085\u0086\5,\27\2\u0086\u0087\7\6\2\2\u0087\u008a\3\2\2\2\u0088"+
-		"\u008a\5J&\2\u0089\u0085\3\2\2\2\u0089\u0088\3\2\2\2\u008a\u008b\3\2\2"+
-		"\2\u008b\u0089\3\2\2\2\u008b\u008c\3\2\2\2\u008c\u008d\3\2\2\2\u008d\u008e"+
-		"\7\2\2\3\u008e\t\3\2\2\2\u008f\u0095\5\20\t\2\u0090\u0095\5\22\n\2\u0091"+
-		"\u0095\5\30\r\2\u0092\u0095\5\32\16\2\u0093\u0095\7\22\2\2\u0094\u008f"+
-		"\3\2\2\2\u0094\u0090\3\2\2\2\u0094\u0091\3\2\2\2\u0094\u0092\3\2\2\2\u0094"+
-		"\u0093\3\2\2\2\u0095\13\3\2\2\2\u0096\u0097\7\23\2\2\u0097\u0098\5\60"+
-		"\31\2\u0098\u009a\7\24\2\2\u0099\u009b\5\24\13\2\u009a\u0099\3\2\2\2\u009b"+
-		"\u009c\3\2\2\2\u009c\u009a\3\2\2\2\u009c\u009d\3\2\2\2\u009d\u00a4\3\2"+
-		"\2\2\u009e\u00a0\7\25\2\2\u009f\u00a1\5\24\13\2\u00a0\u009f\3\2\2\2\u00a1"+
-		"\u00a2\3\2\2\2\u00a2\u00a0\3\2\2\2\u00a2\u00a3\3\2\2\2\u00a3\u00a5\3\2"+
-		"\2\2\u00a4\u009e\3\2\2\2\u00a4\u00a5\3\2\2\2\u00a5\u00a6\3\2\2\2\u00a6"+
-		"\u00a7\7\n\2\2\u00a7\r\3\2\2\2\u00a8\u00a9\7\26\2\2\u00a9\u00aa\5\60\31"+
-		"\2\u00aa\u00ac\7\t\2\2\u00ab\u00ad\5\24\13\2\u00ac\u00ab\3\2\2\2\u00ad"+
-		"\u00ae\3\2\2\2\u00ae\u00ac\3\2\2\2\u00ae\u00af\3\2\2\2\u00af\u00b0\3\2"+
-		"\2\2\u00b0\u00b1\7\n\2\2\u00b1\17\3\2\2\2\u00b2\u00b3\7\23\2\2\u00b3\u00b4"+
-		"\5\60\31\2\u00b4\u00b6\7\24\2\2\u00b5\u00b7\5\n\6\2\u00b6\u00b5\3\2\2"+
-		"\2\u00b7\u00b8\3\2\2\2\u00b8\u00b6\3\2\2\2\u00b8\u00b9\3\2\2\2\u00b9\u00c0"+
-		"\3\2\2\2\u00ba\u00bc\7\25\2\2\u00bb\u00bd\5\n\6\2\u00bc\u00bb\3\2\2\2"+
-		"\u00bd\u00be\3\2\2\2\u00be\u00bc\3\2\2\2\u00be\u00bf\3\2\2\2\u00bf\u00c1"+
-		"\3\2\2\2\u00c0\u00ba\3\2\2\2\u00c0\u00c1\3\2\2\2\u00c1\u00c2\3\2\2\2\u00c2"+
+		"&\u01e6\n&\3&\3&\3&\3\'\3\'\3\'\3(\3(\3(\3)\3)\3)\2\2*\2\4\6\b\n\f\16"+
+		"\20\22\24\26\30\32\34\36 \"$&(*,.\60\62\64\668:<>@BDFHJLNP\2\2\2\u0227"+
+		"\2U\3\2\2\2\4W\3\2\2\2\6x\3\2\2\2\b\u0082\3\2\2\2\n\u0094\3\2\2\2\f\u0096"+
+		"\3\2\2\2\16\u00a8\3\2\2\2\20\u00b2\3\2\2\2\22\u00c4\3\2\2\2\24\u00d5\3"+
+		"\2\2\2\26\u00d7\3\2\2\2\30\u00da\3\2\2\2\32\u00e4\3\2\2\2\34\u00e9\3\2"+
+		"\2\2\36\u0102\3\2\2\2 \u0106\3\2\2\2\"\u0113\3\2\2\2$\u011f\3\2\2\2&\u0121"+
+		"\3\2\2\2(\u0126\3\2\2\2*\u0128\3\2\2\2,\u0131\3\2\2\2.\u0135\3\2\2\2\60"+
+		"\u014d\3\2\2\2\62\u0165\3\2\2\2\64\u016c\3\2\2\2\66\u0173\3\2\2\28\u017f"+
+		"\3\2\2\2:\u0189\3\2\2\2<\u0192\3\2\2\2>\u0197\3\2\2\2@\u01a3\3\2\2\2B"+
+		"\u01ad\3\2\2\2D\u01b3\3\2\2\2F\u01b9\3\2\2\2H\u01bb\3\2\2\2J\u01bd\3\2"+
+		"\2\2L\u01ea\3\2\2\2N\u01ed\3\2\2\2P\u01f0\3\2\2\2RV\5\34\17\2SV\5\4\3"+
+		"\2TV\5\b\5\2UR\3\2\2\2US\3\2\2\2UT\3\2\2\2V\3\3\2\2\2WX\7\3\2\2XY\7\4"+
+		"\2\2Y`\7\5\2\2Z[\5,\27\2[\\\7\6\2\2\\_\3\2\2\2]_\5J&\2^Z\3\2\2\2^]\3\2"+
+		"\2\2_b\3\2\2\2`^\3\2\2\2`a\3\2\2\2ac\3\2\2\2b`\3\2\2\2cj\5\6\4\2de\5,"+
+		"\27\2ef\7\6\2\2fi\3\2\2\2gi\5J&\2hd\3\2\2\2hg\3\2\2\2il\3\2\2\2jh\3\2"+
+		"\2\2jk\3\2\2\2km\3\2\2\2lj\3\2\2\2mn\7\7\2\2no\7\b\2\2oq\7\t\2\2pr\5\n"+
+		"\6\2qp\3\2\2\2rs\3\2\2\2sq\3\2\2\2st\3\2\2\2tu\3\2\2\2uv\7\n\2\2vw\7\2"+
+		"\2\3w\5\3\2\2\2xy\7\13\2\2yz\7\f\2\2z{\7\r\2\2{|\7\16\2\2|}\7\17\2\2}"+
+		"~\7\20\2\2~\177\7\17\2\2\177\u0080\7\21\2\2\u0080\u0081\7\6\2\2\u0081"+
+		"\7\3\2\2\2\u0082\u0083\7\3\2\2\u0083\u0084\7\4\2\2\u0084\u0089\7\5\2\2"+
+		"\u0085\u0086\5,\27\2\u0086\u0087\7\6\2\2\u0087\u008a\3\2\2\2\u0088\u008a"+
+		"\5J&\2\u0089\u0085\3\2\2\2\u0089\u0088\3\2\2\2\u008a\u008b\3\2\2\2\u008b"+
+		"\u0089\3\2\2\2\u008b\u008c\3\2\2\2\u008c\u008d\3\2\2\2\u008d\u008e\7\2"+
+		"\2\3\u008e\t\3\2\2\2\u008f\u0095\5\20\t\2\u0090\u0095\5\22\n\2\u0091\u0095"+
+		"\5\30\r\2\u0092\u0095\5\32\16\2\u0093\u0095\7\22\2\2\u0094\u008f\3\2\2"+
+		"\2\u0094\u0090\3\2\2\2\u0094\u0091\3\2\2\2\u0094\u0092\3\2\2\2\u0094\u0093"+
+		"\3\2\2\2\u0095\13\3\2\2\2\u0096\u0097\7\23\2\2\u0097\u0098\5\60\31\2\u0098"+
+		"\u009a\7\24\2\2\u0099\u009b\5\24\13\2\u009a\u0099\3\2\2\2\u009b\u009c"+
+		"\3\2\2\2\u009c\u009a\3\2\2\2\u009c\u009d\3\2\2\2\u009d\u00a4\3\2\2\2\u009e"+
+		"\u00a0\7\25\2\2\u009f\u00a1\5\24\13\2\u00a0\u009f\3\2\2\2\u00a1\u00a2"+
+		"\3\2\2\2\u00a2\u00a0\3\2\2\2\u00a2\u00a3\3\2\2\2\u00a3\u00a5\3\2\2\2\u00a4"+
+		"\u009e\3\2\2\2\u00a4\u00a5\3\2\2\2\u00a5\u00a6\3\2\2\2\u00a6\u00a7\7\n"+
+		"\2\2\u00a7\r\3\2\2\2\u00a8\u00a9\7\26\2\2\u00a9\u00aa\5\60\31\2\u00aa"+
+		"\u00ac\7\t\2\2\u00ab\u00ad\5\24\13\2\u00ac\u00ab\3\2\2\2\u00ad\u00ae\3"+
+		"\2\2\2\u00ae\u00ac\3\2\2\2\u00ae\u00af\3\2\2\2\u00af\u00b0\3\2\2\2\u00b0"+
+		"\u00b1\7\n\2\2\u00b1\17\3\2\2\2\u00b2\u00b3\7\23\2\2\u00b3\u00b4\5\60"+
+		"\31\2\u00b4\u00b6\7\24\2\2\u00b5\u00b7\5\n\6\2\u00b6\u00b5\3\2\2\2\u00b7"+
+		"\u00b8\3\2\2\2\u00b8\u00b6\3\2\2\2\u00b8\u00b9\3\2\2\2\u00b9\u00c0\3\2"+
+		"\2\2\u00ba\u00bc\7\25\2\2\u00bb\u00bd\5\n\6\2\u00bc\u00bb\3\2\2\2\u00bd"+
+		"\u00be\3\2\2\2\u00be\u00bc\3\2\2\2\u00be\u00bf\3\2\2\2\u00bf\u00c1\3\2"+
+		"\2\2\u00c0\u00ba\3\2\2\2\u00c0\u00c1\3\2\2\2\u00c1\u00c2\3\2\2\2\u00c2"+
 		"\u00c3\7\n\2\2\u00c3\21\3\2\2\2\u00c4\u00c5\7\26\2\2\u00c5\u00c6\5\60"+
 		"\31\2\u00c6\u00c8\7\t\2\2\u00c7\u00c9\5\n\6\2\u00c8\u00c7\3\2\2\2\u00c9"+
 		"\u00ca\3\2\2\2\u00ca\u00c8\3\2\2\2\u00ca\u00cb\3\2\2\2\u00cb\u00cc\3\2"+
@@ -4540,17 +4534,16 @@ public class B314Parser extends Parser {
 		"\u01d8\3\2\2\2\u01d8\u01d6\3\2\2\2\u01d8\u01d9\3\2\2\2\u01d9\u01db\3\2"+
 		"\2\2\u01da\u01d1\3\2\2\2\u01da\u01db\3\2\2\2\u01db\u01dc\3\2\2\2\u01dc"+
 		"\u01de\7\t\2\2\u01dd\u01df\5\24\13\2\u01de\u01dd\3\2\2\2\u01df\u01e0\3"+
-		"\2\2\2\u01e0\u01de\3\2\2\2\u01e0\u01e1\3\2\2\2\u01e1\u01e7\3\2\2\2\u01e2"+
+		"\2\2\2\u01e0\u01de\3\2\2\2\u01e0\u01e1\3\2\2\2\u01e1\u01e2\3\2\2\2\u01e2"+
 		"\u01e5\7P\2\2\u01e3\u01e6\5\60\31\2\u01e4\u01e6\7O\2\2\u01e5\u01e3\3\2"+
-		"\2\2\u01e5\u01e4\3\2\2\2\u01e6\u01e8\3\2\2\2\u01e7\u01e2\3\2\2\2\u01e7"+
-		"\u01e8\3\2\2\2\u01e8\u01e9\3\2\2\2\u01e9\u01ea\7\n\2\2\u01eaK\3\2\2\2"+
-		"\u01eb\u01ec\7Q\2\2\u01ec\u01ed\5N(\2\u01edM\3\2\2\2\u01ee\u01ef\5P)\2"+
-		"\u01ef\u01f0\7R\2\2\u01f0O\3\2\2\2\u01f1\u01f2\7\"\2\2\u01f2Q\3\2\2\2"+
-		"8U^`hjs\u0089\u008b\u0094\u009c\u00a2\u00a4\u00ae\u00b8\u00be\u00c0\u00ca"+
-		"\u00d5\u00f1\u00f3\u00fc\u0111\u0113\u0119\u011f\u0126\u012d\u0141\u0144"+
-		"\u014d\u0151\u0155\u0158\u0161\u0165\u016c\u0173\u017f\u0189\u0192\u0197"+
-		"\u019f\u01a3\u01ad\u01b3\u01b9\u01c6\u01c9\u01cf\u01d8\u01da\u01e0\u01e5"+
-		"\u01e7";
+		"\2\2\u01e5\u01e4\3\2\2\2\u01e6\u01e7\3\2\2\2\u01e7\u01e8\7\6\2\2\u01e8"+
+		"\u01e9\7\n\2\2\u01e9K\3\2\2\2\u01ea\u01eb\7Q\2\2\u01eb\u01ec\5N(\2\u01ec"+
+		"M\3\2\2\2\u01ed\u01ee\5P)\2\u01ee\u01ef\7R\2\2\u01efO\3\2\2\2\u01f0\u01f1"+
+		"\7\"\2\2\u01f1Q\3\2\2\2\67U^`hjs\u0089\u008b\u0094\u009c\u00a2\u00a4\u00ae"+
+		"\u00b8\u00be\u00c0\u00ca\u00d5\u00f1\u00f3\u00fc\u0111\u0113\u0119\u011f"+
+		"\u0126\u012d\u0141\u0144\u014d\u0151\u0155\u0158\u0161\u0165\u016c\u0173"+
+		"\u017f\u0189\u0192\u0197\u019f\u01a3\u01ad\u01b3\u01b9\u01c6\u01c9\u01cf"+
+		"\u01d8\u01da\u01e0\u01e5";
 	public static final ATN _ATN =
 		new ATNDeserializer().deserialize(_serializedATN.toCharArray());
 	static {

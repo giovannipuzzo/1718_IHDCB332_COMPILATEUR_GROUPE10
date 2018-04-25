@@ -12,7 +12,7 @@ declare and retain
     funct1 as function():boolean
     do
         set bool1 to true
-        return bool1
+        return bool1;
     done
 
     when your turn

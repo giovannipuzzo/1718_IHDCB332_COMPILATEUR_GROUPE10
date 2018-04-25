@@ -3,7 +3,7 @@ f as square;
     func as function():square
     do
     set func to map
-return square
+return square;
 done
 when your turn
     by default

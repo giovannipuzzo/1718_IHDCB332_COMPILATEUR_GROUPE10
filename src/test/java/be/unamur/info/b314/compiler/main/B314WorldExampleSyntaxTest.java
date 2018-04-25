@@ -23,11 +23,17 @@ public class B314WorldExampleSyntaxTest {
             LOG.info(String.format("Starting test: %s()...",
                     description.getMethodName()));
         }
+    
     };
 
     //
     // Serie WorldExample OK
     //
+    @Test
+    public void testWorldExample_WorldExample_import_file_ok() throws Exception{
+        CompilerTestHelper.launchCompilation("/syntax/WorldExample/ok/WorldExample_import_file.b314", testFolder.newFile(), true, "WorldExample: WorldExample_import_file");
+    }
+
     @Test
     public void testWorldExample_simple_WorldExample_ok() throws Exception{
         CompilerTestHelper.launchCompilation("/syntax/WorldExample/ok/simple_WorldExample.b314", testFolder.newFile(), true, "WorldExample: simple_WorldExample");
@@ -49,6 +55,16 @@ public class B314WorldExampleSyntaxTest {
     @Test
     public void testWorldExample_simple_WorldExample_without_arena_ko() throws Exception {
         CompilerTestHelper.launchCompilation("/syntax/WorldExample/ko/simple_WorldExample_without_arena.b314", testFolder.newFile(), false, "WorldExample: simple_WorldExample_without_arena");
+    }
+
+    @Test
+    public void testWorldExample_WorldExample_import_whitout_extension_ko() throws Exception {
+        CompilerTestHelper.launchCompilation("/syntax/WorldExample/ko/WorldExample_import_whitout_extension.b314", testFolder.newFile(), false, "WorldExample: WorldExample_import_whitout_extension");
+    }
+
+    @Test
+    public void testWorldExample_WorldExample_import_without_filename_ko() throws Exception {
+        CompilerTestHelper.launchCompilation("/syntax/WorldExample/ko/WorldExample_import_without_filename.b314", testFolder.newFile(), false, "WorldExample: WorldExample_import_without_filename");
     }
 
     @Test

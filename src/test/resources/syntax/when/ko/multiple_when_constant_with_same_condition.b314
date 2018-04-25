@@ -16,7 +16,7 @@ declare and retain
         func as function():boolean
          do
             	skip
-            	return true
+            	return true;
          done
 
       when your turn

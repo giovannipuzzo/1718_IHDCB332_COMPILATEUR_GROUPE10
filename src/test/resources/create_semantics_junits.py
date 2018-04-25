@@ -42,7 +42,7 @@ for serie in [x for x in os.listdir(semanticsDir) if not x.startswith('.')]:
         fout.write('            LOG.info(String.format("Starting test: %s()...",\n')
         fout.write('                    description.getMethodName()));\n')
         fout.write('        }\n')
-        fout.write('    ;\n')
+        fout.write('    \n')
         fout.write('    };\n')
         fout.write('\n')
         for inputFile in [x for x in os.listdir(b314filesDir) if not x.startswith('.')]:
