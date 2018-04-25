@@ -58,6 +58,11 @@ public class B314WorldExampleSyntaxTest {
     }
 
     @Test
+    public void testWorldExample_WorldExample_multiple_import_file_ko() throws Exception {
+        CompilerTestHelper.launchCompilation("/syntax/WorldExample/ko/WorldExample_multiple_import_file.b314", testFolder.newFile(), false, "WorldExample: WorldExample_multiple_import_file");
+    }
+
+    @Test
     public void testWorldExample_WorldExample_import_whitout_extension_ko() throws Exception {
         CompilerTestHelper.launchCompilation("/syntax/WorldExample/ko/WorldExample_import_whitout_extension.b314", testFolder.newFile(), false, "WorldExample: WorldExample_import_whitout_extension");
     }
