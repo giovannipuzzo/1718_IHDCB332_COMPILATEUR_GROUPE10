@@ -32,19 +32,24 @@ class CompilerTestHelper {
      * @throws IOException If the method fails to create ta temporary output file in testFolder.
      */
     public static void launchCompilation(String input, File outputFile, boolean ok, String message) throws URISyntaxException {
-        File inputFile = new File(CompilerTestHelper.class.getResource(input).toURI());
-        ByteArrayOutputStream errContent = new ByteArrayOutputStream();
-        System.setErr(new PrintStream(errContent));
-        // Launch main method
-        Main.main(new String[]{"-i", inputFile.getAbsolutePath(), "-o", outputFile.getAbsolutePath()});
-        String expected;
-        if (ok) {
-            expected = String.format("OK%n"); // Using format to prevent EOL compatibility issues
-        } else {
-            expected = String.format("KO%n");
-        }
-        LOG.trace("Error string: "+ errContent.toString());
-        assertThat(message, errContent.toString(), endsWith(expected)); // Check that the output ends with OK/KO
+      try {
+          File inputFile = new File(CompilerTestHelper.class.getResource(input).toURI());
+          ByteArrayOutputStream errContent = new ByteArrayOutputStream();
+          System.setErr(new PrintStream(errContent));
+          // Launch main method
+          Main.main(new String[]{"-i", inputFile.getAbsolutePath(), "-o", outputFile.getAbsolutePath()});
+          String expected;
+          if (ok) {
+              expected = String.format("OK%n"); // Using format to prevent EOL compatibility issues
+          } else {
+              expected = String.format("KO%n");
+          }
+          LOG.trace("Error string: " + errContent.toString());
+          assertThat(message, errContent.toString(), endsWith(expected)); // Check that the output ends with OK/KO
+      }catch(NullPointerException n){
+          LOG.error("Exception NullPointerException !", n);
+          n.printStackTrace();
+      }
     }
 
 }
