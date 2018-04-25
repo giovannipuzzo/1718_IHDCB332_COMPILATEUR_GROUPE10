@@ -63,6 +63,11 @@ public class B314WorldExampleSyntaxTest {
     }
 
     @Test
+    public void testWorldExample_WorldExample_import_without_import_ko() throws Exception {
+        CompilerTestHelper.launchCompilation("/syntax/WorldExample/ko/WorldExample_import_without_import.b314", testFolder.newFile(), false, "WorldExample: WorldExample_import_without_import");
+    }
+
+    @Test
     public void testWorldExample_WorldExample_import_without_filename_ko() throws Exception {
         CompilerTestHelper.launchCompilation("/syntax/WorldExample/ko/WorldExample_import_without_filename.b314", testFolder.newFile(), false, "WorldExample: WorldExample_import_without_filename");
     }
