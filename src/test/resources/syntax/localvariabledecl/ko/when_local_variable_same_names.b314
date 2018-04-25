@@ -10,25 +10,25 @@ declare and retain
     func1 as function():square
     do
         skip
-        return sq;
+        return sq
     done
 
     func2 as function(i as integer,b as boolean):integer
     do
         skip
-        return int1;
+        return int1
     done
 
     func3 as function():boolean
     do
         skip
-        return bool1;
+        return bool1
     done
 
     func4 as function(i as integer, b as boolean,squ as square):integer
     do
         skip
-        return int2;
+        return int2
     done
 
     when your turn

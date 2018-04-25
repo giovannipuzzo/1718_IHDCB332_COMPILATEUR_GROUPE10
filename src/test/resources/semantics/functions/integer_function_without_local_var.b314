@@ -11,7 +11,7 @@ declare and retain
     func as function():integer
         do
             set i to 234
-            return i;
+            return i
         done
     when your turn
     by default

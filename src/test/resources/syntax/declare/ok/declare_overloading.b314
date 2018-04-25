@@ -7,7 +7,7 @@ declare and retain
                b as boolean;
            do
                 skip
-           return b;
+           return b
        done
 when your turn
 

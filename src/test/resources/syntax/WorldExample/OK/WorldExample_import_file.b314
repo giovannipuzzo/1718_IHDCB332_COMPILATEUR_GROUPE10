@@ -5,7 +5,7 @@ declare and retain
     do
         set t to true
          /*other instructions */
-        return t;
+        return t
     done
 when your turn
     by default /*Default*/
