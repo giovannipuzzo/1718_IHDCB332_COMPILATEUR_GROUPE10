@@ -10,7 +10,7 @@ b314 : b314Strategy #Strategy
 ;
 
 // declare and retain arena as square[x, x];
-b314World : DECLARE AND RETAIN (varDecl SEMICOLON | fctDecl)* declareArena (varDecl SEMICOLON | fctDecl)*  BY DEFAULT DO worldInstruction+ DONE EOF
+b314World : DECLARE AND RETAIN (varDecl SEMICOLON | fctDecl)* declareArena (varDecl SEMICOLON | fctDecl | clauseWhen)*  BY DEFAULT DO worldInstruction+ DONE EOF
 ;
 
 declareArena:  ARENA AS SQUARE LBRACKET POSITIVE COMMA POSITIVE RBRACKET SEMICOLON;
