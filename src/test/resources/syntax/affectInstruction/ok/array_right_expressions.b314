@@ -1,7 +1,7 @@
 declare and retain
     bo as boolean;
-    int as integer[12];
-    int2 as integer[12, 20];
+    int as integer[2];
+    int2 as integer[2, 3];
 when your turn
 by default
     do

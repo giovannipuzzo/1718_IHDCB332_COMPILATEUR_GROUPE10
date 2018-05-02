@@ -26,8 +26,8 @@ public class PCodeVisitor extends B314BaseVisitor<Object>{
 
     @Override
     public Object visitExprD(B314Parser.ExprDContext ctx) {
-        String varName = ctx.ID().getSymbol().getText();
-        Class type = scope.getType(varName);
+        //String varName = ctx.ID().getSymbol().getText();
+        //Class type = scope.getType(varName);
 
         return super.visitExprD(ctx);
     }
@@ -134,6 +134,18 @@ public class PCodeVisitor extends B314BaseVisitor<Object>{
     }
 
     @Override
+    public Object visitNameOfContent(B314Parser.NameOfContentContext ctx) {
+        if(ctx.content()!= null){
+            PrinterUtilities.getInstance().beginContent();
+            super.visitNameOfContent(ctx);
+            PrinterUtilities.getInstance().endContent();
+
+        }
+        return TypeForB314.NOTHING;
+    }
+
+
+    @Override
     public Object visitNameOfDirt(B314Parser.NameOfDirtContext ctx) {
         return PrinterUtilities.getInstance().printObjectConstant(0, printer);
     }
@@ -194,6 +206,95 @@ public class PCodeVisitor extends B314BaseVisitor<Object>{
 
 
 
+    @Override
+    public Object visitNameOfMoveDirection(B314Parser.NameOfMoveDirectionContext ctx) {
+       String direction = ctx.direction().getText().toString();
+       char first = direction.charAt(0); //nswe
+        switch (first){
+            case 'n':
+                printer.printComments("Move North");
+                PrinterUtilities.getInstance().endWithReturnCode(printer,1);
+                break;
+            case 's':
+                printer.printComments("Move South");
+                PrinterUtilities.getInstance().endWithReturnCode(printer,2);
+                break;
+            case 'w':
+                printer.printComments("Move West");
+                PrinterUtilities.getInstance().endWithReturnCode(printer,3);
+                break;
+            case 'e':
+                printer.printComments("Move East");
+                PrinterUtilities.getInstance().endWithReturnCode(printer,4);
+                break;
+            default:
+                throw new CompilationException("PCode invalid direction");
+        }
+
+        return TypeForB314.NOTHING;
+    }
+
+    @Override
+    public Object visitNameOfShootDirection(B314Parser.NameOfShootDirectionContext ctx) {
+        String direction = ctx.direction().getText().toString();
+        char first = direction.charAt(0); //nswe
+        switch (first){
+            case 'n':
+                printer.printComments("Shoot North");
+                PrinterUtilities.getInstance().endWithReturnCode(printer,5);
+                break;
+            case 's':
+                printer.printComments("Shoot South");
+                PrinterUtilities.getInstance().endWithReturnCode(printer,6);
+                break;
+            case 'w':
+                printer.printComments("Shoot West");
+                PrinterUtilities.getInstance().endWithReturnCode(printer,7);
+                break;
+            case 'e':
+                printer.printComments("Shoot East");
+                PrinterUtilities.getInstance().endWithReturnCode(printer,8);
+                break;
+            default:
+                throw new CompilationException("PCode invalid direction");
+        }
+
+        return TypeForB314.NOTHING;
+    }
+
+    @Override
+    public Object visitNameOfUseUsable(B314Parser.NameOfUseUsableContext ctx) {
+        String usable = ctx.usable().getText().toString();
+        char first = usable.charAt(0); //mrfs
+        switch (first){
+            case 'm':
+                printer.printComments("Use Map");
+                PrinterUtilities.getInstance().endWithReturnCode(printer,9);
+                break;
+            case 'r':
+                printer.printComments("Use Radio");
+                PrinterUtilities.getInstance().endWithReturnCode(printer,10);
+                break;
+            case 'f':
+                printer.printComments("Use Fruits");
+                PrinterUtilities.getInstance().endWithReturnCode(printer,11);
+                break;
+            case 's':
+                printer.printComments("Use Soda");
+                PrinterUtilities.getInstance().endWithReturnCode(printer,12);
+                break;
+            default:
+                throw new CompilationException("PCode invalid usable");
+        }
+
+        return TypeForB314.NOTHING;
+
+    }
+
+    @Override
+    public Object visitNameOfDoNothing(B314Parser.NameOfDoNothingContext ctx) {
+        return super.visitNameOfDoNothing(ctx);
+    }
 
     @Override
     public Object visitInstruction(B314Parser.InstructionContext ctx) {

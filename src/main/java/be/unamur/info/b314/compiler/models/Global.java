@@ -212,11 +212,9 @@ public class Global extends Scope{
 
     private Map<String, Scope> functionScopes() { return function_scopes; }
 
-    private void modFunction_scopes(Map<String, Scope> functscopes) { function_scopes = functscopes; }
 
     private Map<String, Class> function_Names() { return function_names; }
 
-    private void modFunction_names(Map<String, Class> funcNames) { function_names = funcNames; }
 
     private Scope current() { return current; }
 
@@ -254,7 +252,7 @@ public class Global extends Scope{
 
     @Override
     public int getOffset(String var) {
-        if(isInSubScope()) {
+        if(isInSubScope() && current.isDefined(var)) {
             return current.getOffset(var);
         }else{
             return super.getOffset(var);

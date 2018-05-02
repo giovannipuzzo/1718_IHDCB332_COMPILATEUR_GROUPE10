@@ -37,6 +37,7 @@ public class Scope {
             throwAlreadyUsedException(varName);
         }
         else {
+            LOG.trace("register offset of "+current+" for "+varName);
             symbolTable.put(varName, current);
             current = current+ 1;
         }
@@ -145,7 +146,7 @@ public class Scope {
      * @return the position of the offset
      */
  public int getOffset(String var){
-     return symbolTable.get(var);
+return symbolTable.get(var);
  }
 
 

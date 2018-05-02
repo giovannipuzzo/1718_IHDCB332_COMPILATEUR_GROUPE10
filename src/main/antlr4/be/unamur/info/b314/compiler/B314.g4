@@ -112,8 +112,8 @@ operator: AND #NameOfAnd
 
 exprBool : TRUE #NameOfTrue
 | FALSE #NameOfFalse
-| ENNEMI IS ( direction) #NameOfEnnemiIsDirection
-| GRAAL IS ( direction) #NameOfGraalIsDirection
+| ENNEMI IS direction #NameOfEnnemiIsDirection
+| GRAAL IS direction #NameOfGraalIsDirection
 | NOT exprD #NameOfNotExprD
 ;
 
@@ -139,9 +139,9 @@ exprG : ID #NameOfID
 | ID LBRACKET exprD(COMMA exprD)? RBRACKET #NameOfExprG
 ;
 
-action : MOVE ( direction) #NameOfMoveDirection
-| SHOOT (direction) #NameOfShootDirection
-| USE (usable) #NameOfUseUsable
+action : MOVE direction #NameOfMoveDirection
+| SHOOT direction #NameOfShootDirection
+| USE usable #NameOfUseUsable
 | DO NOTHING #NameOfDoNothing
 ;
 

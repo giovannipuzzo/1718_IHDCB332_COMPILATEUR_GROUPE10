@@ -14,6 +14,7 @@ import java.util.ArrayList;
  * prints a set of PCode instructions depending on the context
  */
 public class PrinterUtilities {
+    private static boolean content = false;
     private final int PARAMETERS = 99;
     private static PrinterUtilities instance = new PrinterUtilities();
     private static final Logger LOG = LoggerFactory.getLogger(PrinterUtilities.class);
@@ -74,6 +75,14 @@ public class PrinterUtilities {
         }
     }
 
+    /**
+     * Returns from program and print the value desired
+     * @param rc the constant of the next move
+     */
+    public void endWithReturnCode(PCodePrinter printer, int rc){
+        printer.printLoadConstant(PCodePrinter.PCodeTypes.Adr, rc);
+        printer.printUnconditionalJump("stop");
+    }
 
     public void endProgram(PCodePrinter printer){
         printer.printComments("RETURN ZERO");
@@ -157,7 +166,16 @@ public class PrinterUtilities {
     }
 
     public Object printObjectConstant(int constant, PCodePrinter printer) {
-        printer.printLoadConstant(PCodePrinter.PCodeTypes.Adr, constant);
+        if(content) {
+            printer.printLoadConstant(PCodePrinter.PCodeTypes.Adr, constant);
+        }
         return TypeForB314.NOTHING;
+    }
+
+    public void beginContent() {
+        content = true;
+    }
+    public void endContent(){
+        content = false;
     }
 }

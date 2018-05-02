@@ -1,7 +1,7 @@
 /* comments */
 declare and retain 
-    b as boolean[42];
-    b2 as boolean[42,42];
+    b as boolean[2];
+    b2 as boolean[2,3];
     i as integer;
     s as square;
 when your turn
