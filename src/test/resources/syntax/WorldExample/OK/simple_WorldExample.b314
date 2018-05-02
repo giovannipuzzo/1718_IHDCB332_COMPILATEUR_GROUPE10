@@ -3,6 +3,7 @@ declare and retain
 i as integer ;
 j as integer ;
 arena as square [ 27 , 27 ];
+when your turn
 by default do
 while j < 17 do
         set arena [ i , j ] to vines

@@ -27,6 +27,7 @@ public class B314intexpressionsSemanticsTest {
             LOG.info(String.format("Starting test: %s()...",
                     description.getMethodName()));
         }
+    
     };
 
     @Test

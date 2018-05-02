@@ -1,0 +1,19 @@
+declare and retain
+    import .wld /*missing filename*/
+    t as boolean;
+    f as function():boolean
+    do
+        set t to true
+         /*other instructions */
+        return t
+    done
+when your turn
+    by default /*Default*/
+    declare local
+     b as boolean;
+do
+    /* b is false by default */
+    set b to f()
+    /* b is now true */
+    next move west
+done

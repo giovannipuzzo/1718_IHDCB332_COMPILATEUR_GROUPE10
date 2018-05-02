@@ -23,6 +23,7 @@ public class B314localvariabledeclSyntaxTest {
             LOG.info(String.format("Starting test: %s()...",
                     description.getMethodName()));
         }
+    
     };
 
     //

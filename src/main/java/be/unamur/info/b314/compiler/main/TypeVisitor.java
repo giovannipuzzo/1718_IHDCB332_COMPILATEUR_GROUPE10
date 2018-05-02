@@ -25,10 +25,12 @@ import java.util.stream.Collectors;
 public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
     private Global scope;
     private static final Logger LOG = LoggerFactory.getLogger(TypeVisitor.class);
+    private boolean importOnce;
 
    public  TypeVisitor(Global scope){
         this.scope = scope;
         PrinterUtilities.getInstance().initialize();
+        this.importOnce = false;
     }
 
 
@@ -436,6 +438,26 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
 
         return type;
     }
+
+
+    /**
+     * @requires ctx != null
+     * @effects throws CompilationException if one clause is missing in import declaration
+     * @return new type in B314 language
+     */
+    @Override
+   public TypeForB314 visitImpDecl(B314Parser.ImpDeclContext ctx){
+        if(ctx != null) {
+            if (importOnce != true) {
+                if (ctx.IMPORT() == null) throw new CompilationException("Missing import clause");
+                if (ctx.fileDecl().fileName().ID() == null) throw new CompilationException("Missing filename");
+                if (ctx.fileDecl().EXTENSION() == null) throw new CompilationException("Missing extension");
+                importOnce = true;
+            } else throw new CompilationException("Multiple import");
+        }
+
+        return new TypeForB314(Void.class);
+   }
 
     @Override
     public TypeForB314 visitNameOfPlus(B314Parser.NameOfPlusContext ctx) {

@@ -40,7 +40,7 @@ for serie in [x for x in os.listdir(syntaxDir) if not x.startswith('.')]:
         fout.write('            LOG.info(String.format("Starting test: %s()...",\n')
         fout.write('                    description.getMethodName()));\n')
         fout.write('        }\n')
-        fout.write('    ;\n')
+        fout.write('    \n')
         fout.write('    };\n')
         fout.write('\n')
         fout.write('    //\n')
