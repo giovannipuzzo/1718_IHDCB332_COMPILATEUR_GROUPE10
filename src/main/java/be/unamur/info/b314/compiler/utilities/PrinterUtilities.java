@@ -4,6 +4,7 @@ import be.unamur.info.b314.compiler.B314Parser;
 import be.unamur.info.b314.compiler.exception.CompilationException;
 import be.unamur.info.b314.compiler.models.Global;
 import be.unamur.info.b314.compiler.models.Square;
+import be.unamur.info.b314.compiler.models.TypeForB314;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -85,6 +86,18 @@ public class PrinterUtilities {
         printer.printStop();
     }
 
+    public PCodePrinter.PCodeTypes matchPCodeType(Class c){
+        if(c.equals(Boolean.class)){
+            return PCodePrinter.PCodeTypes.Bool;
+        }else if(c.equals(Square.class)){
+            return PCodePrinter.PCodeTypes.Adr;
+        }else if(c.equals(Integer.class)){
+            return PCodePrinter.PCodeTypes.Int;
+        }else{
+            throw new CompilationException("PCODE Unknown type: "+c);
+        }
+    }
+
 
     public void printStackSize(int symbolTableSize, PCodePrinter printer, String name) {
         printer.printComments("Initial size of "+PARAMETERS);
@@ -141,5 +154,10 @@ public class PrinterUtilities {
         }else{
             this.printSingleVariable(printer, type, scope.getOffset(var));
         }
+    }
+
+    public Object printObjectConstant(int constant, PCodePrinter printer) {
+        printer.printLoadConstant(PCodePrinter.PCodeTypes.Adr, constant);
+        return TypeForB314.NOTHING;
     }
 }

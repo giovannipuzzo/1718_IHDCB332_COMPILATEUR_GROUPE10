@@ -2,15 +2,18 @@ package be.unamur.info.b314.compiler.main;
 
 import be.unamur.info.b314.compiler.B314BaseVisitor;
 import be.unamur.info.b314.compiler.B314Parser;
+import be.unamur.info.b314.compiler.exception.CompilationException;
 import be.unamur.info.b314.compiler.models.Global;
 import be.unamur.info.b314.compiler.models.TypeForB314;
 import be.unamur.info.b314.compiler.utilities.PCodePrinter;
 import be.unamur.info.b314.compiler.utilities.PrinterUtilities;
 import be.unamur.info.b314.compiler.utilities.Properties;
+import javafx.print.Printer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.lang.reflect.Type;
+import java.util.ArrayList;
 import java.util.Objects;
 
 
@@ -23,6 +26,9 @@ public class PCodeVisitor extends B314BaseVisitor<Object>{
 
     @Override
     public Object visitExprD(B314Parser.ExprDContext ctx) {
+        String varName = ctx.ID().getSymbol().getText();
+        Class type = scope.getType(varName);
+
         return super.visitExprD(ctx);
     }
 
@@ -86,9 +92,34 @@ public class PCodeVisitor extends B314BaseVisitor<Object>{
     }
 
 
-
-
-
+    @Override
+    public Object visitNameOfExprG(B314Parser.NameOfExprGContext ctx) {
+        String varName = ctx.ID().getSymbol().getText().toString();
+        Class type = scope.getType(varName);
+        LOG.trace("PCODE EXPRG for :"+varName+" as "+type);
+        if(scope.isArray(varName)){
+            ArrayList<Integer> sizes = scope.getSizeOfArray(varName);
+            LOG.trace(varName + "is an array of "+sizes.size()+" dimensions.");
+            if(sizes.size() == 1 ){
+                printer.printLoadAdress(PrinterUtilities.getInstance().matchPCodeType(type),0, scope.getOffset(varName+"_0"));
+                visit(ctx.exprD().get(0));
+                printer.printIndexedAdressComputation(1);
+            }else if(sizes.size() == 2){
+                printer.printLoadAdress(PrinterUtilities.getInstance().matchPCodeType(type), 0, scope.getOffset(varName+"_0_0"));
+                visit(ctx.exprD().get(0));
+                printer.printIndexedAdressComputation(sizes.get(1));
+                visit(ctx.exprD().get(1));
+                printer.printIndexedAdressComputation(1);
+            }else{
+                throw new CompilationException("PCODE Invalid size of array");
+            }
+        }else{
+            LOG.trace(varName+"is a not an array.");
+            printer.printLoadAdress(PrinterUtilities.getInstance().matchPCodeType(type), 0, scope.getOffset(varName));
+            printer.printIndexedAdressComputation(1);
+        }
+        return TypeForB314.NOTHING;
+    }
 
     @Override
     public Object visitClauseDefault(B314Parser.ClauseDefaultContext ctx) {
@@ -101,6 +132,68 @@ public class PCodeVisitor extends B314BaseVisitor<Object>{
         scope.unloadWhenScope(name);
         return TypeForB314.NOTHING;
     }
+
+    @Override
+    public Object visitNameOfDirt(B314Parser.NameOfDirtContext ctx) {
+        return PrinterUtilities.getInstance().printObjectConstant(0, printer);
+    }
+
+    @Override
+    public Object visitNameOfRock(B314Parser.NameOfRockContext ctx) {
+        return PrinterUtilities.getInstance().printObjectConstant(1, printer);
+    }
+
+    @Override
+    public Object visitNameOfVines(B314Parser.NameOfVinesContext ctx) {
+        return PrinterUtilities.getInstance().printObjectConstant(2, printer);
+    }
+
+    @Override
+    public Object visitNameOfZombie(B314Parser.NameOfZombieContext ctx) {
+        return PrinterUtilities.getInstance().printObjectConstant(3, printer);
+    }
+
+    @Override
+    public Object visitNameOfEnnemi(B314Parser.NameOfEnnemiContext ctx) {
+        return PrinterUtilities.getInstance().printObjectConstant(4, printer);
+    }
+
+    @Override
+    public Object visitNameOfPlayer(B314Parser.NameOfPlayerContext ctx) {
+        return PrinterUtilities.getInstance().printObjectConstant(5, printer);
+    }
+    @Override
+    public Object visitNameOfMap(B314Parser.NameOfMapContext ctx) {
+        return PrinterUtilities.getInstance().printObjectConstant(6, printer);
+    }
+
+    @Override
+    public Object visitNameOfRadio(B314Parser.NameOfRadioContext ctx) {
+        return PrinterUtilities.getInstance().printObjectConstant(7, printer);
+    }
+
+    @Override
+    public Object visitNameOfAmmo(B314Parser.NameOfAmmoContext ctx) {
+        return PrinterUtilities.getInstance().printObjectConstant(8, printer);
+    }
+
+    @Override
+    public Object visitNameOfFruits(B314Parser.NameOfFruitsContext ctx) {
+        return PrinterUtilities.getInstance().printObjectConstant(9, printer);
+    }
+
+    @Override
+    public Object visitNameOfSoda(B314Parser.NameOfSodaContext ctx) {
+        return PrinterUtilities.getInstance().printObjectConstant(10, printer);
+    }
+
+    @Override
+    public Object visitNameOfGraal(B314Parser.NameOfGraalContext ctx) {
+        return PrinterUtilities.getInstance().printObjectConstant(11, printer);
+    }
+
+
+
 
     @Override
     public Object visitInstruction(B314Parser.InstructionContext ctx) {
