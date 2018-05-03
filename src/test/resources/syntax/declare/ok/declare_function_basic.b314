@@ -6,6 +6,9 @@ declare and retain
         return t
     done
     when your turn
+        when true = not t do
+            next use fruits
+        done
         by default
             declare local
                 b as boolean;

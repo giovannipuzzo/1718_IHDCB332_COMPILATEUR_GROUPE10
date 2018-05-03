@@ -38,6 +38,10 @@ public class Stack {
         stack = new ArrayList<>();
     }
 
+    /**
+     * Get the type computed by the stack
+     * @return resolved the type computed
+     */
     public TypeForB314 getResolved() {
         return resolved;
     }
@@ -70,9 +74,10 @@ public class Stack {
         if(stack().size()>1){
             throw new CompilationException("Stack corruption during parsing");
         }
-        if(stack().size() > 0)
-        setResolved((TypeForB314)stack().get(0));
-        LOG.trace("END OF LINE");
+        if(stack().size() > 0) {
+            setResolved((TypeForB314) stack().get(0));
+        }
+        LOG.trace("END OF COMPUTING");
         LOG.trace("RESOLVED: "+getResolved());
         return getResolved();
     }
@@ -84,58 +89,58 @@ public class Stack {
         LOG.trace("Stack "+this+": "+stack());
         for (String s : operators) {
             int index = 0;
-            LOG.trace("Stack before operator "+s+" "+stack());
             while( index < stack().size()){
                 if(stack().get(index).toString().equals(s)){
+                    LOG.trace("Stack before operator "+s+" "+stack());
                     switch (s){
                         case Properties.MODULO:
                         case Properties.DIVISION:
                         case Properties.MULTI:
                         case Properties.MINUS:
                         case Properties.PLUS:
-                            removeStack(index);
-                            equalsType(index,s,new TypeForB314(Integer.class));
-                            removeStack(index);
+                            removeStack(index);                                     //REMOVE OPERATOR
+                            equalsType(index,s,new TypeForB314(Integer.class));     //CHECK INTEGER AFTER OPERATOR
+                            removeStack(index);                                     //REMOVE LAST INTEGER -> ORIGINAL INTEGER REMAINING
                             break;
                         case Properties.GREATERTHAN:
                         case Properties.LESSTHAN:
-                            removeStack(index);
-                            equalsType(index,s,new TypeForB314(Integer.class));
-                            setStack(index,Boolean.class);
-                            removeStack(index);
+                            removeStack(index);                                     //REMOVE OPERATOR
+                            equalsType(index,s,new TypeForB314(Integer.class));     //CHECK COMPARISON BETWEEN INTEGER
+                            setStack(index,Boolean.class);                          //CHANGE TYPE FOR INTEGER
+                            removeStack(index);                                     //REMOVE LAST INTEGER
                             break;
                         case Properties.EQUALS:
-                            removeStack(index);
+                            removeStack(index);                                     //REMOVE THE OPERATOR
                             if(!(stack().get(index).equals(stack().get(index - 1)))){
-                                incompatibleType(index,s);
+                                incompatibleType(index,s);                          //CHECK BOTH TYPE ARE THE SAME
                             }
-                            setStack(index,Boolean.class);
-                            removeStack(index);
+                            setStack(index,Boolean.class);                          //SET FIRST ELEMENT AS BOOLEAN
+                            removeStack(index);                                     //REMOVE SECOND ELEMENT
                             break;
                         case Properties.OR:
                         case Properties.AND:
-                            removeStack(index);
-                            if(stack().get(index).toString().equals("not")){
-                               removeStack(index);
-                               isBooleanStack(index,s);
+                            removeStack(index);                                     //REMOVE THE OPERATOR
+                            if(stack().get(index).toString().equals("not")){        //IF NOT REMOVE IT (doesn't change type)
+                               removeStack(index);                                  //
+                               isBooleanStack(index,s);                             //CHECK BOOLEAN
                             }
-                            equalsType(index,s,new TypeForB314(Boolean.class));
-                            setStack(index,Boolean.class);
-                            removeStack(index);
+                            equalsType(index,s,new TypeForB314(Boolean.class));     //CHECK BOOLEAN
+                            setStack(index,Boolean.class);                          //SET AS BOOLEAN
+                            removeStack(index);                                     //REMOVE SECOND ELEMENT
                             break;
                         case Properties.NOT:
-                            removeStack(index);
-                            isBooleanStack(index,s);
+                            removeStack(index);                                     //REMOVE THE NOT
+                            isBooleanStack(index,s);                                //ASSERT NOT IS FOLLOWED BY BOOLEAN
                             break;
 
                     }
+                    LOG.trace("Stack after: "+stack());
                 }else {
                     index++;
                 }
 
 
             }
-            LOG.trace("Stack after: "+stack());
         }
     }
 
