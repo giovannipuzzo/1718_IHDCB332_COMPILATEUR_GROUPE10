@@ -20,7 +20,7 @@ public class Global extends Scope{
     private Map<String, Scope> function_scopes;
     private Map<String,Class> function_names;
     private static final Logger LOG = LoggerFactory.getLogger(Global.class);
-    private Multimap<String,Integer> dictionnaryOfParameters;
+    //private Multimap<String,Integer> dictionaryOfParameters;
 
     /**
      * Creates an empty Global scope
@@ -30,7 +30,7 @@ public class Global extends Scope{
         this.current = null ;
         this.function_scopes = new HashMap<>();
         this.function_names = new HashMap<>();
-        this.dictionnaryOfParameters = ArrayListMultimap.create();
+        //this.dictionaryOfParameters = ArrayListMultimap.create();
     }
 
     @Override
@@ -220,13 +220,13 @@ public class Global extends Scope{
 
     private void modCurrent(Scope cur) { current = cur; }
 
-    public Multimap<String, Integer> dictionnaryOfParameters() { return dictionnaryOfParameters; }
+    //public Multimap<String, Integer> dictionnaryOfParameters() { return dictionaryOfParameters; }
 
-    public void dictionnaryOfParameters(String key , Integer value) {
+   /* public void dictionnaryOfParameters(String key , Integer value) {
         if(!key.isEmpty()) {
-            dictionnaryOfParameters.put(key, value);
+            dictionaryOfParameters.put(key, value);
         }
-    }
+    }*/
 
     public void loadFunctionScope(String name){
         LOG.trace("PCODE Loading scope of "+name);

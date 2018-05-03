@@ -110,7 +110,7 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
         if(ctx.ID() != null && ctx.LPAREN() != null && ctx.RPAREN() != null){
             LOG.trace("Assumed function: "+ctx.ID());
              t =  new TypeForB314(scope.getFuncType(ctx.ID().getText()));
-            scope.dictionnaryOfParameters(ctx.ID().toString(),ctx.exprDFuncVar().size());
+            //scope.dictionnaryOfParameters(ctx.ID().toString(),ctx.exprDFuncVar().size());
         }
         int idx = 0;
 
@@ -235,6 +235,7 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
         if(!visit(ctx.exprD()).isBoolean()){
             throw new CompilationException("Condition of if must be boolean");
         }
+        /*
         if(ctx.exprD().ID() != null) {
             if (scope.getFunctionScope(ctx.exprD().ID().toString()) != null) {
                 Integer value = (Integer)scope.dictionnaryOfParameters().get(ctx.exprD().ID().toString()).toArray()[0];
@@ -243,7 +244,7 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
                         throw new CompilationException("Wrong number of parameters calling function");
                 }
             }
-        }
+        }*/
         for(B314Parser.InstructionContext instr : ctx.instruction()){
             visit(instr);
         }
@@ -416,7 +417,7 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
         scope.startFunction(ctx.ID().getText());
         fetchFuncDecl(ctx.varDecl().stream().collect(Collectors.toList()),"Checking in-function declaration ");
         fetchFuncDecl(ctx.varFuncDecl().stream().collect(Collectors.toList()),"Checking function parameters " );
-        scope.dictionnaryOfParameters(ctx.ID().toString(),ctx.varFuncDecl().size());
+        //scope.dictionnaryOfParameters(ctx.ID().toString(),ctx.varFuncDecl().size());
         //COMPARE RETURN TYPE AND ANNOUNCED RETURN TYPE
         TypeForB314 returned;
         if(ctx.exprD()==null){
