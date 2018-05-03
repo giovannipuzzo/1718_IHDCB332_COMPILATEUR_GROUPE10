@@ -1,10 +1,7 @@
 package be.unamur.info.b314.compiler.utilities;
 
-import be.unamur.info.b314.compiler.B314Parser;
 import be.unamur.info.b314.compiler.exception.CompilationException;
-import be.unamur.info.b314.compiler.models.Pushable;
 import be.unamur.info.b314.compiler.models.Square;
-import be.unamur.info.b314.compiler.models.TypeForB314;
 import org.antlr.v4.runtime.tree.ParseTree;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -45,7 +42,7 @@ public class TypeUtilities {
                 return Integer.class;
             case Properties.BOOL:
                 return Boolean.class;
-            case Properties.EQUARE:
+            case Properties.SQUARE:
                 return Square.class;
             default:
                 throw new CompilationException(text+" is not a known type.");
@@ -58,7 +55,7 @@ public class TypeUtilities {
      * @param type the class to check
      * @return true if boolean, false if not
      */
-    public boolean isBooleanType(Class type) {
+    private boolean isBooleanType(Class type) {
         return type.equals(Boolean.class);
     }
 
@@ -67,14 +64,14 @@ public class TypeUtilities {
      * @param type the class to check
      * @return true if integer, false if not
      */
-    public boolean isIntegerType(Class type) {
+    private boolean isIntegerType(Class type) {
         return type.equals( Integer.class);
     }/**
      * Check if a primitive type is square
      * @param type the class to check
      * @return true if square, false if not
      */
-    public boolean isSquareType(Class type){
+    private boolean isSquareType(Class type){
         return type.equals(Square.class);
     }
 
@@ -102,9 +99,13 @@ public class TypeUtilities {
         return size;
     }
 
-    private boolean add(int index ,ParseTree type, ArrayList<Integer> size){
-        if(type != null && size != null) return size.add(Integer.parseInt(type.getChild(index).getText()));
-        else throw new CompilationException("ArrayList null");
+    private void add(int index ,ParseTree type, ArrayList<Integer> size){
+        if(type != null && size != null) {
+            size.add(Integer.parseInt(type.getChild(index).getText()));
+        }
+        else{
+            throw new CompilationException("ArrayList null");
+        }
     }
 
 

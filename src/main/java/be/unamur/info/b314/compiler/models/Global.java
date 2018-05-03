@@ -1,8 +1,6 @@
 package be.unamur.info.b314.compiler.models;
 
 import be.unamur.info.b314.compiler.exception.CompilationException;
-import com.google.common.collect.ArrayListMultimap;
-import com.google.common.collect.Multimap;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -36,9 +34,9 @@ public class Global extends Scope{
     @Override
     public boolean isDefined(String varName) {
         if(isInSubScope()){
-            if(current().isDefined(varName)){
+            if(current.isDefined(varName)){
                 LOG.trace(varName+ " defined in function.");
-                return current().isDefined(varName);
+                return current.isDefined(varName);
             }else{
                 LOG.trace(varName+ " not defined in function, asking global.");
                 return super.isDefined(varName);
@@ -49,16 +47,16 @@ public class Global extends Scope{
 
     @Override
     public ArrayList<Integer> getSizeOfArray(String varName) {
-        if(isInSubScope() && current().isDefined(varName)){
-            return current().getSizeOfArray(varName);
+        if(isInSubScope() && current.isDefined(varName)){
+            return current.getSizeOfArray(varName);
         }
         return super.getSizeOfArray(varName);
     }
 
     @Override
     public boolean isArray(String name) {
-        if(isInSubScope() && current().isDefined(name)){
-            return current().isArray(name);
+        if(isInSubScope() && current.isDefined(name)){
+            return current.isArray(name);
         }
         return super.isArray(name);
     }
@@ -66,7 +64,7 @@ public class Global extends Scope{
     @Override
     public void putArray(String varName, Class type, ArrayList<Integer> size) {
         if(isInSubScope()){
-            current().putArray(varName, type, size);
+            current.putArray(varName, type, size);
         }else{
             super.putArray(varName, type, size);
         }
@@ -76,7 +74,7 @@ public class Global extends Scope{
     public void putType(String varName, Class type) {
         if(isInSubScope()){
             LOG.trace("Saving "+varName+" in function scope");
-            current().putType(varName, type);
+            current.putType(varName, type);
         }else {
             LOG.trace("Saving "+varName+" in global scope");
             super.putType(varName, type);
@@ -85,8 +83,8 @@ public class Global extends Scope{
 
     @Override
     public Class getType(String varName) {
-        if(isInSubScope() && current().isDefined(varName)){
-            return current().getType(varName);
+        if(isInSubScope() && current.isDefined(varName)){
+            return current.getType(varName);
         }
         return super.getType(varName);
     }
@@ -148,7 +146,7 @@ public class Global extends Scope{
      * @param name the name of the function
      * @return the scope of the function
      */
-    public Scope getFunctionScope(String name){
+    private Scope getFunctionScope(String name){
         if(!function_Names().containsKey(name)){
             throw new CompilationException("Function "+name+" is not defined.");
         }
@@ -163,18 +161,18 @@ public class Global extends Scope{
      * @return true if in function, false if not
      */
     private boolean isInSubScope() {
-        return ! (current()==null);
+        return ! (current==null);
     }
 
     public void startFunction(String functionName) {
-        modCurrent(getFunctionScope(functionName));
+        current = getFunctionScope(functionName);
     }
 
     public void endFunction(){
-        if(current() == null){
+        if(current == null){
             throw new CompilationException("End of function while not in function");
         }
-        modCurrent(null);
+        current = null;
     }
 
     public void startWhen(String name){
@@ -185,16 +183,12 @@ public class Global extends Scope{
         putScope(name, s);
     }
     public void endWhen(){
-        if(current() == null){
+        if(current== null){
             throw new CompilationException("End of when while not in when");
         }
         LOG.trace("End when");
         current = null;
     }
-
-    private Map<String, Scope> ScopesTable() { return function_scopes; }
-
-    private Map<String, Class> FuncsTable() { return function_names; }
 
     @Override
     public boolean equals(Object o) {
@@ -202,23 +196,19 @@ public class Global extends Scope{
         if (!(o instanceof Global)) return false;
         if (!super.equals(o)) return false;
         Global global = (Global) o;
-        return Objects.equals(current(), global.current()) &&
-                Objects.equals(ScopesTable(), global.ScopesTable()) &&
-                Objects.equals(FuncsTable(), global.FuncsTable());
+        return Objects.equals(current, global.current) &&
+                Objects.equals(function_scopes, global.function_scopes) &&
+                Objects.equals(function_names, global.function_names);
     }
 
     @Override
-    public int hashCode() { return Objects.hash(super.hashCode(), current(), ScopesTable(), FuncsTable()); }
+    public int hashCode() { return Objects.hash(super.hashCode(), current, function_scopes, function_names); }
 
     private Map<String, Scope> functionScopes() { return function_scopes; }
 
 
     private Map<String, Class> function_Names() { return function_names; }
 
-
-    private Scope current() { return current; }
-
-    private void modCurrent(Scope cur) { current = cur; }
 
     //public Multimap<String, Integer> dictionnaryOfParameters() { return dictionaryOfParameters; }
 

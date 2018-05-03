@@ -8,11 +8,9 @@ import be.unamur.info.b314.compiler.models.TypeForB314;
 import be.unamur.info.b314.compiler.utilities.PCodePrinter;
 import be.unamur.info.b314.compiler.utilities.PrinterUtilities;
 import be.unamur.info.b314.compiler.utilities.Properties;
-import javafx.print.Printer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.lang.reflect.Type;
 import java.util.ArrayList;
 import java.util.Objects;
 
@@ -32,7 +30,7 @@ public class PCodeVisitor extends B314BaseVisitor<Object>{
         return super.visitExprD(ctx);
     }
 
-    public PCodeVisitor(PCodePrinter printer, Global scope)
+     PCodeVisitor(PCodePrinter printer, Global scope)
     {
         Objects.requireNonNull(printer);
         this.scope = scope;
@@ -94,7 +92,7 @@ public class PCodeVisitor extends B314BaseVisitor<Object>{
 
     @Override
     public Object visitNameOfExprG(B314Parser.NameOfExprGContext ctx) {
-        String varName = ctx.ID().getSymbol().getText().toString();
+        String varName = ctx.ID().getSymbol().getText();
         Class type = scope.getType(varName);
         LOG.trace("PCODE EXPRG for :"+varName+" as "+type);
         if(scope.isArray(varName)){
@@ -208,7 +206,7 @@ public class PCodeVisitor extends B314BaseVisitor<Object>{
 
     @Override
     public Object visitNameOfMoveDirection(B314Parser.NameOfMoveDirectionContext ctx) {
-       String direction = ctx.direction().getText().toString();
+       String direction = ctx.direction().getText();
        char first = direction.charAt(0); //nswe
         switch (first){
             case 'n':
@@ -236,7 +234,7 @@ public class PCodeVisitor extends B314BaseVisitor<Object>{
 
     @Override
     public Object visitNameOfShootDirection(B314Parser.NameOfShootDirectionContext ctx) {
-        String direction = ctx.direction().getText().toString();
+        String direction = ctx.direction().getText();
         char first = direction.charAt(0); //nswe
         switch (first){
             case 'n':
@@ -264,7 +262,7 @@ public class PCodeVisitor extends B314BaseVisitor<Object>{
 
     @Override
     public Object visitNameOfUseUsable(B314Parser.NameOfUseUsableContext ctx) {
-        String usable = ctx.usable().getText().toString();
+        String usable = ctx.usable().getText();
         char first = usable.charAt(0); //mrfs
         switch (first){
             case 'm':

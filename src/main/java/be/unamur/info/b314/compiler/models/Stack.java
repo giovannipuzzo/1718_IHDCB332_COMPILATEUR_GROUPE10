@@ -39,17 +39,6 @@ public class Stack {
     }
 
     /**
-     * Get the type computed by the stack
-     * @return resolved the type computed
-     */
-    public TypeForB314 getResolved() {
-        return resolved;
-    }
-
-    public void setResolved(TypeForB314 resolved) {
-        this.resolved = resolved;
-    }
-    /**
      * Add a type to the Stack
      * @param typeForB314 The type to be added
      */
@@ -75,11 +64,11 @@ public class Stack {
             throw new CompilationException("Stack corruption during parsing");
         }
         if(stack().size() > 0) {
-            setResolved((TypeForB314) stack().get(0));
+            resolved = (TypeForB314) stack().get(0);
         }
         LOG.trace("END OF COMPUTING");
-        LOG.trace("RESOLVED: "+getResolved());
-        return getResolved();
+        LOG.trace("RESOLVED: "+resolved);
+        return resolved;
     }
 
     /**

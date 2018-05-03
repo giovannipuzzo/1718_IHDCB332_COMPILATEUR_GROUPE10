@@ -3,7 +3,7 @@ package be.unamur.info.b314.compiler.utilities;
 public class Properties {
     public static final String INTEGER = "integer";
     public static final String BOOL = "boolean";
-    public static final String EQUARE = "square";
+    public static final String SQUARE = "square";
     public static final String MODULO = "%";
     public static final String DIVISION = "/";
     public static final String MULTI ="*";

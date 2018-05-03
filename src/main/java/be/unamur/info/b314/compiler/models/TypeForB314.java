@@ -3,8 +3,6 @@ package be.unamur.info.b314.compiler.models;
 import be.unamur.info.b314.compiler.exception.CompilationException;
 import be.unamur.info.b314.compiler.utilities.TypeUtilities;
 
-import java.lang.reflect.Type;
-
 /**
  * represents type in B314 language
  */
@@ -42,20 +40,12 @@ public class TypeForB314 extends Pushable{
 public boolean isSameType(TypeForB314 type){
         return (isInteger() && type.isInteger()) || (isBoolean() && type.isBoolean()) || (isSquare() && type.isSquare());
 }
-    /**
-     *
-     * @return
-     */
     @Override
     public String toString(){
         return "TYPE_"+type.getSimpleName();
     }
 
-    /***
-     *
-     * @param t
-     * @return
-     */
+
     @Override
     public boolean equals(Object t){
         if(!(t instanceof TypeForB314)){

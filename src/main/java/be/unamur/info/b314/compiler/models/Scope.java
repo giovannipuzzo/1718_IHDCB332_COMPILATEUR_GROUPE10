@@ -22,17 +22,15 @@ public class Scope {
     /**
      * Create an empty scope
      */
-    public Scope(){
+    Scope(){
         this.symbolTable = new HashMap<>();
         this.typeTable = new HashMap<>();
         this.sizeOfArray = new HashMap<>();
         this.current = 0;
     }
-    /**
-     *
-     * @param varName
-     */
-    public void putVar(String varName) {
+
+
+     void putVar(String varName) {
         if(symbolTable.containsKey(varName)) {
             throwAlreadyUsedException(varName);
         }
@@ -150,10 +148,6 @@ return symbolTable.get(var);
  }
 
 
-    /**
-     * generate hashCode
-     * @return
-     */
     @Override
     public int hashCode() {
         return Objects.hash(current, symbolTable, typeTable, sizeOfArray);

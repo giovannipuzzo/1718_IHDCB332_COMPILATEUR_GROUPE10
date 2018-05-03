@@ -8,16 +8,13 @@ import be.unamur.info.b314.compiler.utilities.PrinterUtilities;
 import be.unamur.info.b314.compiler.B314BaseVisitor;
 import be.unamur.info.b314.compiler.B314Parser;
 import be.unamur.info.b314.compiler.utilities.TypeUtilities;
-import com.google.common.collect.Lists;
 import org.antlr.v4.runtime.ParserRuleContext;
 import org.antlr.v4.runtime.tree.ParseTree;
 import org.antlr.v4.runtime.tree.TerminalNode;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.lang.reflect.Array;
 import java.util.*;
-import java.util.stream.Collectors;
 
 /**
  * TypeVisitor working with Type For B314.
@@ -27,7 +24,7 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
     private static final Logger LOG = LoggerFactory.getLogger(TypeVisitor.class);
     private boolean importOnce;
 
-   public  TypeVisitor(Global scope){
+   TypeVisitor(Global scope){
         this.scope = scope;
         PrinterUtilities.getInstance().initialize();
         this.importOnce = false;
@@ -415,8 +412,8 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
         scope.declareFunction(ctx.ID().toString(), type.getForB314());
         //STORE LOCAL DECLARATIONS IN FUNCTION SCOPE
         scope.startFunction(ctx.ID().getText());
-        fetchFuncDecl(ctx.varDecl().stream().collect(Collectors.toList()),"Checking in-function declaration ");
-        fetchFuncDecl(ctx.varFuncDecl().stream().collect(Collectors.toList()),"Checking function parameters " );
+        fetchFuncDecl(new ArrayList<>(ctx.varDecl()),"Checking in-function declaration ");
+        fetchFuncDecl(new ArrayList<>(ctx.varFuncDecl()),"Checking function parameters " );
         //scope.dictionnaryOfParameters(ctx.ID().toString(),ctx.varFuncDecl().size());
         //COMPARE RETURN TYPE AND ANNOUNCED RETURN TYPE
         TypeForB314 returned;
@@ -449,12 +446,14 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
     @Override
    public TypeForB314 visitImpDecl(B314Parser.ImpDeclContext ctx){
         if(ctx != null) {
-            if (importOnce != true) {
+            if (!importOnce) {
                 if (ctx.IMPORT() == null) throw new CompilationException("Missing import clause");
                 if (ctx.fileDecl().fileName().ID() == null) throw new CompilationException("Missing filename");
                 if (ctx.fileDecl().EXTENSION() == null) throw new CompilationException("Missing extension");
                 importOnce = true;
-            } else throw new CompilationException("Multiple import");
+            } else {
+                throw new CompilationException("Multiple import");
+            }
         }
 
         return new TypeForB314(Void.class);
@@ -519,8 +518,6 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
         return scope;
     }
 
-    private void Scope(Global scope) { this.scope = scope; }
-
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -540,7 +537,7 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
     }
 
     private void fetchFuncDecl (List<ParserRuleContext> ctx, String log) {
-        ctx.stream().forEach(item -> {
+        ctx.forEach(item -> {
             LOG.trace(log + item.getText());
             visit(item);
         });

@@ -1,6 +1,5 @@
 package be.unamur.info.b314.compiler.utilities;
 
-import be.unamur.info.b314.compiler.B314Parser;
 import be.unamur.info.b314.compiler.exception.CompilationException;
 import be.unamur.info.b314.compiler.models.Global;
 import be.unamur.info.b314.compiler.models.Square;
@@ -138,9 +137,6 @@ public class PrinterUtilities {
         if(varType.equals(Square.class)){
             printVariableDeclarationPcode(var, scope, printer, PCodePrinter.PCodeTypes.Adr);
         }
-    }
-
-    private void printBooleanDeclaration(String var, Global scope, PCodePrinter printer) {
     }
 
     private void printVariableDeclarationPcode(String var, Global scope, PCodePrinter printer, PCodePrinter.PCodeTypes type) {

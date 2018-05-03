@@ -128,8 +128,8 @@ public class Main {
         LOG.debug("Input file set to {}", inputFile.getPath());
 
         outputFile = new File(line.getOptionValue(OUTPUT));
-        if(!outputFile.exists()){
-            outputFile.createNewFile();
+        if(!outputFile.exists() && !outputFile.createNewFile()){
+            throw new ParseCancellationException("Impossible to create new output file...");
         }
         checkArgument(outputFile.exists() && outputFile.isFile(), "File %s not created!", outputFile.getName());
         LOG.debug("Output file set to {}", outputFile.getPath());
@@ -139,8 +139,8 @@ public class Main {
 
     /**
      * Compiler Methods, this is where the MAGIC happens !!! \o/
-     * @throws IOException
-     * @throws ParseCancellationException
+     * @throws IOException in case of error while reading input file
+     * @throws ParseCancellationException if file is null
      */
     private void compile() throws IOException, ParseCancellationException {
        // Put your code here !
@@ -151,7 +151,7 @@ public class Main {
     private CommonTokenStream Lexer() throws IOException, ParseCancellationException {
         // Get Lexer from input
         LOG.debug("Parsing lexer...");
-        if(this.inputFile == null) new ParseCancellationException("inputFile null");
+        if(this.inputFile == null){throw new ParseCancellationException("inputFile null");}
         InputStream inputS = new FileInputStream (this.inputFile);
         ANTLRInputStream antInputS = new ANTLRInputStream (inputS);
         B314Lexer b314Lexer = new B314Lexer (antInputS);
@@ -163,7 +163,7 @@ public class Main {
     }
 
     private ParseTree Parse(CommonTokenStream comTokenS) {
-        if(comTokenS == null) new ParseCancellationException("CommonTokenStream null");
+        if(comTokenS == null) {throw new ParseCancellationException("CommonTokenStream null");}
         // Get abstract syntax tree
         LOG.debug("Parsing tree...");
         B314Parser b314Parser = new B314Parser (comTokenS);
@@ -177,14 +177,14 @@ public class Main {
 
     /**
      * AST and Tables of Symbole
-     * @param tree
-     * @throws FileNotFoundException
+     * @param tree the tree to analyze
+     * @throws FileNotFoundException if the output file for the pcode does not exist.
      */
     private void parseTree(ParseTree tree) throws FileNotFoundException {
-        PCodePrinter printer = null;
-        if(tree == null) new ParseCancellationException("tree null");
+        PCodePrinter printer;
+        if(tree == null) {throw new ParseCancellationException("tree null");}
         if(this.outputFile != null) printer = new PCodePrinter(outputFile);
-        else new ParseCancellationException("OutputFile null");
+        else{throw new ParseCancellationException("OutputFile null");}
         Global scope = new Global();
         this.parseVisit(tree, scope);
         this.parsePCode(tree,printer, scope);
@@ -193,43 +193,29 @@ public class Main {
     }
 
     /**
-     * Check Type
-     * @param tree
+     * Check Type syntax
+     * @param tree the tree to analyse at syntax level
      */
     private void parseVisit(ParseTree tree, Global scope){
-        TypeVisitor typeVisitor = null;
-        if(tree == null) new ParseCancellationException("Tree null");
+        TypeVisitor typeVisitor;
+        if(tree == null){ throw new ParseCancellationException("Tree null");}
         if(scope != null) typeVisitor = new TypeVisitor(scope);
-        else new ParseCancellationException("scope null");
+        else {throw new ParseCancellationException("scope null");}
         typeVisitor.visit(tree);
     }
 
     /**
      * PCODE
-     * @param tree
-     * @param print
+     * @param tree the tree to analyse at pcode level
+     * @param print the PCodePrinter used to print the pcode
      */
     private void parsePCode(ParseTree tree, PCodePrinter print, Global scope){
         if(tree != null && print != null) {
             PCodeVisitor visitor = new PCodeVisitor(print, scope);
             visitor.visit(tree);
-        }else new ParseCancellationException("Tree or print null");
-    }
-
-    /**
-     * Get all tokens from input
-     * @param b314Lexer
-     * @return
-     */
-    private Object[] ChooseB314(B314Lexer b314Lexer){
-        try {
-            if(b314Lexer != null)  return b314Lexer.getAllTokens().toArray();
-            else  throw new Exception("Null object");
-        } catch (Exception e) {
-            e.printStackTrace();
-            return null;
+        }else {
+            throw new ParseCancellationException("Tree or print null");
         }
     }
-
 
 }
