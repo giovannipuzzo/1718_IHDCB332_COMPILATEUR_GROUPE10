@@ -210,14 +210,6 @@ public class Global extends Scope{
     private Map<String, Class> function_Names() { return function_names; }
 
 
-    //public Multimap<String, Integer> dictionnaryOfParameters() { return dictionaryOfParameters; }
-
-   /* public void dictionnaryOfParameters(String key , Integer value) {
-        if(!key.isEmpty()) {
-            dictionaryOfParameters.put(key, value);
-        }
-    }*/
-
     public void loadFunctionScope(String name){
         LOG.trace("PCODE Loading scope of "+name);
         loadWhenScope(name);
@@ -267,4 +259,22 @@ public class Global extends Scope{
         }
     }
 
+    public void addSignature(TypeForB314 visit) {
+        if(visit == null){
+            throw new CompilationException("Cannot register signature for null");
+        }
+        if(!isInSubScope()){
+            throw new CompilationException("Cannot register signature while not in function.");
+        }
+        current.addSignature(visit);
+    }
+
+    public void validFunctionParameter(TypeForB314 visit, int i, String id) {
+        if(!function_scopes.containsKey(id)){
+            throw new CompilationException("Invalid function "+id);
+        }
+        if(!function_scopes.get(id).isValidParameter(visit, i)){
+            throw new CompilationException("Invalid parameter for function "+id +" ["+visit+"] is not part of its signature.");
+        }
+    }
 }

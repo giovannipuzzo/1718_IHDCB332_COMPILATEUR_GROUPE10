@@ -14,8 +14,10 @@ import java.util.Objects;
  */
 public class Scope {
     private int current;
+    private int sign_index;
     private static final Logger LOG = LoggerFactory.getLogger(Scope.class);
     private final Map<String,Integer> symbolTable;
+    private Map<Integer, TypeForB314> signature;
     private Map<String,Class> typeTable;
     private Map<String,ArrayList<Integer>>  sizeOfArray;
 
@@ -26,10 +28,15 @@ public class Scope {
         this.symbolTable = new HashMap<>();
         this.typeTable = new HashMap<>();
         this.sizeOfArray = new HashMap<>();
+        this.signature = new HashMap<>();
         this.current = 0;
+        this.sign_index = 0;
     }
 
-
+    /**
+     * Assign a number to a symbol and put it in the symbol table
+     * @param varName the name of the variable to store in the symbol table (with a number)
+     */
      void putVar(String varName) {
         if(symbolTable.containsKey(varName)) {
             throwAlreadyUsedException(varName);
@@ -133,7 +140,10 @@ public class Scope {
     }
 
 
-
+    /**
+     * Returns the number of variables declared in this scope
+     * @return the size of the symbol table as integer.
+     */
  public int getSymbolTableSize(){
         return symbolTable.size();
  }
@@ -144,7 +154,7 @@ public class Scope {
      * @return the position of the offset
      */
  public int getOffset(String var){
-return symbolTable.get(var);
+    return symbolTable.get(var);
  }
 
 
@@ -153,4 +163,20 @@ return symbolTable.get(var);
         return Objects.hash(current, symbolTable, typeTable, sizeOfArray);
     }
 
+    public void addSignature(TypeForB314 visit) {
+     signature.put( sign_index,visit);
+     sign_index++;
+    }
+
+    /**
+     * Check if a given parameter type for a given index is part of the signature of the function
+     * @param visit the type of the parameter
+     * @param i the position in the signature of the function
+     * @return true if the type match, false if it doesn't
+     */
+    public boolean isValidParameter(TypeForB314 visit, int i) {
+        LOG.trace("Let's check if "+visit+" at position "+i+" is in function signature...");
+        LOG.trace(signature.toString());
+     return signature.get(i).equals(visit);
+    }
 }
