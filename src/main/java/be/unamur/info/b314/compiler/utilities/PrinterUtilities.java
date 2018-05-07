@@ -174,4 +174,15 @@ public class PrinterUtilities {
     public void endContent(){
         content = false;
     }
+
+    public void printtFunctionHeader(PCodePrinter printer, String name) {
+        printer.printUnconditionalJump("after"+name);
+        printer.printComments("START Function "+name);
+        printer.printDefineLabel(name);
+    }
+
+    public void printFunctionFooter(PCodePrinter printer, String name) {
+        printer.printComments("END Function "+name);
+        printer.printDefineLabel("after"+name);
+    }
 }

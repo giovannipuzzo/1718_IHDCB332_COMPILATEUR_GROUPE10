@@ -68,8 +68,8 @@ public class PCodeVisitor extends B314BaseVisitor<Object>{
     @Override
     public Object visitFctDecl(B314Parser.FctDeclContext ctx) {
         String name = ctx.ID().getText();
+        PrinterUtilities.getInstance().printtFunctionHeader(printer, name);
         scope.loadFunctionScope(name);
-        printer.printComments("START Function "+name);
         PrinterUtilities.getInstance().printStackSize(scope.getSymbolTableSize(), printer, name);
         super.visitFctDecl(ctx);
         scope.unloadFunctionScope(name);
@@ -78,7 +78,7 @@ public class PCodeVisitor extends B314BaseVisitor<Object>{
         }else{
             printer.printReturnFromFunction();
         }
-        printer.printComments("END Function "+name);
+        PrinterUtilities.getInstance().printFunctionFooter(printer, name);
         return TypeForB314.NOTHING;
     }
 
