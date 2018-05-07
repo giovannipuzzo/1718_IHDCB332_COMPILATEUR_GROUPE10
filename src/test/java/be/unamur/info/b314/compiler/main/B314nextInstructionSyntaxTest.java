@@ -54,7 +54,7 @@ public class B314nextInstructionSyntaxTest {
         CompilerTestHelper.launchCompilation("/syntax/next/ok/next_shoot_est.b314", testFolder.newFile(), true, "next: next_shoot_est");
     }@Test
     public void next_do_nothing_ok() throws Exception{
-        CompilerTestHelper.launchCompilation("/syntax/next/ok/next_nothing.b314", testFolder.newFile(), true, "next: next_do_nothing");
+        CompilerTestHelper.launchCompilation("/syntax/next/ok/next_nothing.b314", testFolder.newFile(), true, "next: next_do_nothing.b314");
     }@Test
     public void next_use_soda_ok() throws Exception{
         CompilerTestHelper.launchCompilation("/syntax/next/ok/next_use_soda.b314", testFolder.newFile(), true, "next: next_use_soda");
