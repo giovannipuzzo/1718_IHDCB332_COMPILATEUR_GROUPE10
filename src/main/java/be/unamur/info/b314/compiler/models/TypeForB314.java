@@ -9,12 +9,30 @@ import be.unamur.info.b314.compiler.utilities.TypeUtilities;
 public class TypeForB314 extends Pushable{
     public static final TypeForB314 NOTHING = new TypeForB314();
     private Class type;
+    private Integer value;
 
     private TypeForB314() {
         this.type = Void.class;
+        value =null;
     }
-    public TypeForB314(Class type) { this.setForB314(type); }
+    public TypeForB314(Class type) {
+        this.setForB314(type);
+    }
+    public TypeForB314(Class type, int value){
+        this.setForB314(type);
+        this.setValue(value);
+    }
 
+    private void setValue(int value){
+        if(isBoolean() && value > 1){
+            throw new CompilationException("Cannot set boolean to "+value);
+        }
+        this.value = value;
+    }
+
+public int getValue(){
+        return value;
+}
     /**
      * Get the primitive type of the class
      * @return the primitive type (void or integer or boolean or square)

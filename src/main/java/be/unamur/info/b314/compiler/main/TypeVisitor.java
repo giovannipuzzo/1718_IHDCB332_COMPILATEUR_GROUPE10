@@ -144,12 +144,6 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
             LOG.trace("Last type: "+t);
         }
 
-        if(ctx.primitive()!= null) {
-            LOG.trace("primitive here "+ctx.primitive().getText());
-            t = visit(ctx.primitive());
-           stack = new Stack();
-        }
-
         if(t==null) {
             throw new CompilationException("No compatible type for exprD.");
         }else{

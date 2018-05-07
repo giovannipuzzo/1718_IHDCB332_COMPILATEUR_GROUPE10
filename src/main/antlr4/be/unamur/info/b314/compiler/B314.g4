@@ -84,7 +84,7 @@ exprDFuncVar : exprD
 ;
 
 exprD : (exprEnt | exprCase | exprG | ID LPAREN( exprDFuncVar (COMMA exprDFuncVar)*)? RPAREN //Function or Variable, not array
-| LPAREN exprD RPAREN | exprBool | primitive)
+| LPAREN exprD RPAREN | exprBool)
 ((operation | operator) exprD)?
 ;
 

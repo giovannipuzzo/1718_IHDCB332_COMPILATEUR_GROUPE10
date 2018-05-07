@@ -4,10 +4,14 @@ import be.unamur.info.b314.compiler.B314BaseVisitor;
 import be.unamur.info.b314.compiler.B314Parser;
 import be.unamur.info.b314.compiler.exception.CompilationException;
 import be.unamur.info.b314.compiler.models.Global;
+import be.unamur.info.b314.compiler.models.PCodeStack;
+import be.unamur.info.b314.compiler.models.Stack;
 import be.unamur.info.b314.compiler.models.TypeForB314;
+import be.unamur.info.b314.compiler.utilities.Operator;
 import be.unamur.info.b314.compiler.utilities.PCodePrinter;
 import be.unamur.info.b314.compiler.utilities.PrinterUtilities;
 import be.unamur.info.b314.compiler.utilities.Properties;
+import com.sun.org.apache.xpath.internal.operations.Bool;
 import javafx.print.Printer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -23,13 +27,7 @@ public class PCodeVisitor extends B314BaseVisitor<Object>{
     private static final Logger LOG = LoggerFactory.getLogger(PCodeVisitor.class);
 
 
-    @Override
-    public Object visitExprD(B314Parser.ExprDContext ctx) {
-        //String varName = ctx.ID().getSymbol().getText();
-        //Class type = scope.getType(varName);
 
-        return super.visitExprD(ctx);
-    }
 
      PCodeVisitor(PCodePrinter printer, Global scope)
     {
@@ -308,4 +306,113 @@ public class PCodeVisitor extends B314BaseVisitor<Object>{
         super.visitInstruction(ctx);
         return TypeForB314.NOTHING;
     }
+
+
+    @Override
+    public Object visitExprD(B314Parser.ExprDContext ctx) {
+
+        visitExprDWithStack(ctx, new PCodeStack());
+        return TypeForB314.NOTHING;
+    }
+
+    private void visitExprDWithStack(B314Parser.ExprDContext ctx, PCodeStack stack) {
+
+        //FIRST WE CHECK THE SIMPLE TYPES
+
+        Object t=null;
+        if(ctx.exprEnt()!=null){
+            LOG.trace("ExprEnt here "+ctx.exprEnt().getText());
+            t =ctx.exprEnt();
+        }
+
+        if(ctx.exprCase()!= null){
+            LOG.trace("ExprCase here "+ctx.exprCase().getText());
+            t =ctx.exprCase();
+            LOG.trace("Got type "+t);
+        }
+
+        if(ctx.exprBool() != null){
+            LOG.trace("ExprBool here "+ctx.exprBool().getText());
+            t = ctx.exprBool();
+        }
+
+        if(ctx.exprG()!= null){
+            LOG.trace("ExprG here "+ctx.exprG().getText());
+            t =  ctx.exprG();
+        }
+        //CASE FUNCTION
+        if(ctx.ID() != null && ctx.LPAREN() != null && ctx.RPAREN() != null){
+            LOG.trace("Assumed function: "+ctx.ID());
+            for(B314Parser.ExprDFuncVarContext exprDFuncVarContext : ctx.exprDFuncVar()){
+                super.visit(exprDFuncVarContext);
+            }
+            t =  new TypeForB314(scope.getFuncType(ctx.ID().getText()));
+        }
+        int idx = 0;
+
+        //CASE PARENTHESES
+        if(ctx.LPAREN() != null && ctx.RPAREN()!= null && ctx.ID() == null){
+            LOG.trace("Descending into parentheses: "+ ctx.exprD(0).getText());
+            visitExprDWithStack(ctx.exprD(0), stack);
+            idx++;//offset as the parentheses have already been executed
+        }
+        if(t!=null) {
+            stack.addElement(t);
+            LOG.trace("Put " + t + " in stack.");
+        }else{
+            LOG.trace("No null added. Let's see what we have after.");
+        }
+
+        if(ctx.operation()!= null){
+            LOG.trace("PCODE put "+ctx.operation().getText());
+            stack.addOperator(new Operator(ctx.operation().getText()));
+             visitExprDWithStack(ctx.exprD(idx), stack);
+        }
+
+
+        if(ctx.operator()!= null){
+            LOG.trace("PCODE put "+ctx.operator().getText());
+            stack.addOperator(new Operator(ctx.operator().getText()));
+            visitExprDWithStack(ctx.exprD(idx), stack);
+        }
+
+
+        if(ctx.operator()==null && ctx.operation() == null){
+            LOG.trace("Last type: "+t);
+        }
+
+        /*if(t==null) {
+            throw new CompilationException("No compatible type for exprD.");
+        }else{
+        }*/
+
+        stack.decompose();
+
+    }
+
+    @Override
+    public Object visitNameOfTrue(B314Parser.NameOfTrueContext ctx) {
+        return new TypeForB314(Boolean.class, 1);
+    }
+
+    @Override
+    public Object visitNameOfFalse(B314Parser.NameOfFalseContext ctx) {
+        return new TypeForB314(Boolean.class, 0);
+    }
+
+    @Override
+    public Object visitNum(B314Parser.NumContext ctx) {
+        try {
+            Integer value = Integer.parseInt(ctx.POSITIVE().getText());
+            if(ctx.MINUS() != null){
+                value = -value;
+            }
+            LOG.trace("Analyzed PCODE integer as "+value);
+            return new TypeForB314(Integer.class, value);
+        }catch (NumberFormatException e){
+            throw new CompilationException("Invalid format for integer: "+ctx.POSITIVE().getText());
+        }
+    }
+
+
 }

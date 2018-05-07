@@ -2,8 +2,8 @@ declare and retain
 f as square;
     func as function():square
     do
-    set func to map
-return square
+    set f to map
+return f
 done
 when your turn
     by default

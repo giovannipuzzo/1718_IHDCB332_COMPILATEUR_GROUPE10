@@ -2,6 +2,7 @@ package be.unamur.info.b314.compiler.utilities;
 
 import be.unamur.info.b314.compiler.exception.CompilationException;
 import be.unamur.info.b314.compiler.models.Global;
+import be.unamur.info.b314.compiler.models.Pushable;
 import be.unamur.info.b314.compiler.models.Square;
 import be.unamur.info.b314.compiler.models.TypeForB314;
 import org.slf4j.Logger;
@@ -106,6 +107,14 @@ public class PrinterUtilities {
         }
     }
 
+    public PCodePrinter.PCodeTypes matchPCodeType(Pushable p){
+        if(p instanceof TypeForB314){
+            return matchPCodeType(((TypeForB314) p).getClass());
+        }else{
+            throw new CompilationException("Impossible to get matching PCODE type for "+p.toString());
+        }
+    }
+
 
     public void printStackSize(int symbolTableSize, PCodePrinter printer, String name) {
         printer.printComments("Initial size of "+PARAMETERS);
@@ -165,7 +174,7 @@ public class PrinterUtilities {
         if(content) {
             printer.printLoadConstant(PCodePrinter.PCodeTypes.Int, constant);
         }
-        return TypeForB314.NOTHING;
+        return new TypeForB314(Square.class, constant);
     }
 
     public void beginContent() {
