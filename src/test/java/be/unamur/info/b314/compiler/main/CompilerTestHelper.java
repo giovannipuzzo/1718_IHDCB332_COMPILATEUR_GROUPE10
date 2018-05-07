@@ -1,5 +1,8 @@
 package be.unamur.info.b314.compiler.main;
 
+import org.apache.commons.io.FileUtils;
+import org.junit.Test;
+import org.junit.rules.TemporaryFolder;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -8,7 +11,8 @@ import java.io.File;
 import java.io.IOException;
 import java.io.PrintStream;
 import java.net.URISyntaxException;
-import static org.hamcrest.Matchers.endsWith;
+
+import static org.hamcrest.Matchers.*;
 import static org.junit.Assert.assertThat;
 
 /**
@@ -46,5 +50,32 @@ class CompilerTestHelper {
         LOG.trace("Error string: "+ errContent.toString());
         assertThat(message, errContent.toString(), endsWith(expected)); // Check that the output ends with OK/KO
     }
+
+    public static void testSemanticsAllSameOutput(TemporaryFolder testFolder, String path, String message, boolean success, String sameOutput) throws Exception{
+        File pcodeFile = testFolder.newFile();
+        CompilerTestHelper.launchCompilation(path, pcodeFile, success, message);
+        LOG.debug("PCode is: {{}", FileUtils.readFileToString(pcodeFile));
+        InterpreterResult result;
+        // Turns: 1
+        LOG.debug("Starting interpretation with 1 turn");
+        result = PCodeInterpreter.getInterpreter().execute(pcodeFile, 1);
+        assertThat("Interpreter exist status was not 0", result.getExitStatus(), equalTo(0));
+        assertThat("Wrong number of outputs, there was 1 turn", result.getOutLines(), hasSize(1));
+        assertThat(result.getOutLines(), contains(sameOutput));
+        // Turns: 3
+        LOG.debug("Starting interpretation with 3 turn");
+        result = PCodeInterpreter.getInterpreter().execute(pcodeFile, 3);
+        assertThat("Interpreter exist status was not 0", result.getExitStatus(), equalTo(0));
+        assertThat("Wrong number of outputs, there was 1 turn", result.getOutLines(), hasSize(3));
+        assertThat(result.getOutLines(), contains(sameOutput, sameOutput, sameOutput));
+        // Turns 5
+        LOG.debug("Starting interpretation with 5 turn");
+        result = PCodeInterpreter.getInterpreter().execute(pcodeFile, 5);
+        assertThat("Interpreter exist status was not 0", result.getExitStatus(), equalTo(0));
+        assertThat("Wrong number of outputs, there was 1 turn", result.getOutLines(), hasSize(5));
+        assertThat(result.getOutLines(), contains(sameOutput, sameOutput, sameOutput, sameOutput,sameOutput));
+    }
+
+
 
 }

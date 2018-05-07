@@ -110,11 +110,12 @@ public class PCodeInterpreter {
     public InterpreterResult execute(File pcodeFile, int turnsCount, int... envInputs) throws Exception {
         InterpreterResult result = new InterpreterResult();
         // Initialise command line
-        List<String> command = Lists.newArrayList(pgm.getAbsolutePath(), pcodeFile.getAbsolutePath(), Integer.toString(turnsCount), "-d");
+        List<String> command = Lists.newArrayList(pgm.getAbsolutePath(), pcodeFile.getAbsolutePath(), Integer.toString(turnsCount));
         for (int input : envInputs) {
             command.add(Integer.toString(input));
         }
         // Build process
+        LOG.trace("Command is: "+command);
         ProcessBuilder builder = new ProcessBuilder(command);
         Process process = builder.start(); // start process
         LOG.debug("Interpretation done");

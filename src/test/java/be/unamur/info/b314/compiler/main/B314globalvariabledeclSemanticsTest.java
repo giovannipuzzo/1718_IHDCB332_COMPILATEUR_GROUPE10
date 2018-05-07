@@ -16,7 +16,7 @@ import org.slf4j.LoggerFactory;
 public class B314globalvariabledeclSemanticsTest {
 
     private static final Logger LOG = LoggerFactory.getLogger(B314globalvariabledeclSemanticsTest.class);
-
+    private static final String suffix= "globalvariabledecl: ";
     @Rule
     public TemporaryFolder testFolder = new TemporaryFolder(); // Create a temporary folder for outputs deleted after tests
 
@@ -32,28 +32,12 @@ public class B314globalvariabledeclSemanticsTest {
 
     @Test
     public void testglobalvariabledecl_nul_size_array() throws Exception{
-        File pcodeFile = testFolder.newFile();
-        CompilerTestHelper.launchCompilation("/semantics/globalvariabledecl/nul_size_array.b314", pcodeFile, true, "globalvariabledecl: nul_size_array");
-        LOG.debug("PCode is: {{}", FileUtils.readFileToString(pcodeFile));
-        InterpreterResult result;
-        // Turns: 1
-        LOG.debug("Starting interpretation with 1 turn");
-        result = PCodeInterpreter.getInterpreter().execute(pcodeFile, 1);
-        assertThat("Interpreter exist status was not 0", result.getExitStatus(), equalTo(0));
-        assertThat("Wrong number of outputs, there was 1 turn", result.getOutLines(), hasSize(1));
-        assertThat(result.getOutLines(), contains("0"));
-        // Turns: 3
-        LOG.debug("Starting interpretation with 3 turn");
-        result = PCodeInterpreter.getInterpreter().execute(pcodeFile, 3);
-        assertThat("Interpreter exist status was not 0", result.getExitStatus(), equalTo(0));
-        assertThat("Wrong number of outputs, there was 1 turn", result.getOutLines(), hasSize(3));
-        assertThat(result.getOutLines(), contains("0", "0", "0"));
-        // Turns 5
-        LOG.debug("Starting interpretation with 5 turn");
-        result = PCodeInterpreter.getInterpreter().execute(pcodeFile, 5);
-        assertThat("Interpreter exist status was not 0", result.getExitStatus(), equalTo(0));
-        assertThat("Wrong number of outputs, there was 1 turn", result.getOutLines(), hasSize(5));
-        assertThat(result.getOutLines(), contains("0", "0", "0", "0", "0"));
+        CompilerTestHelper.testSemanticsAllSameOutput(testFolder, "/semantics/globalvariabledecl/nul_size_array.b314",suffix+"nul_size_array", true, "0");
+    }
+
+    @Test
+    public void testGlobalVarDeclEachType() throws Exception{
+        CompilerTestHelper.testSemanticsAllSameOutput(testFolder, "/semantics/globalvariabledecl/global_each_type.b314", suffix+"global_each_type", true, "0");
     }
 
 }

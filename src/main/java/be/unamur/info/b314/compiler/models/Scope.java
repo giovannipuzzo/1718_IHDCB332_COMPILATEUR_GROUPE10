@@ -163,6 +163,10 @@ public class Scope {
         return Objects.hash(current, symbolTable, typeTable, sizeOfArray);
     }
 
+    /**
+     * Register a parameter for a function (in order)
+     * @param visit the type of the parameter that will be registered as a next element of the sequence of parameters
+     */
     public void addSignature(TypeForB314 visit) {
      signature.put( sign_index,visit);
      sign_index++;
