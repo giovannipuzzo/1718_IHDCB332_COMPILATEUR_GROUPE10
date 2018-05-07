@@ -25,6 +25,8 @@ public class PCodeVisitor extends B314BaseVisitor<Object>{
     private final PCodePrinter printer;
     private Global scope;
     private static final Logger LOG = LoggerFactory.getLogger(PCodeVisitor.class);
+    private String name;
+    private String direction;
 
 
 
@@ -65,7 +67,7 @@ public class PCodeVisitor extends B314BaseVisitor<Object>{
 
     @Override
     public Object visitFctDecl(B314Parser.FctDeclContext ctx) {
-        String name = ctx.ID().getText();
+        name = ctx.ID().getText();
         PrinterUtilities.getInstance().printtFunctionHeader(printer, name);
         scope.loadFunctionScope(name);
         PrinterUtilities.getInstance().printStackSize(scope.getSymbolTableSize(), printer, name);
@@ -82,7 +84,7 @@ public class PCodeVisitor extends B314BaseVisitor<Object>{
 
         @Override
     public Object visitClauseWhen(B314Parser.ClauseWhenContext ctx) {
-        String name = "when@"+ctx.exprD().getText();
+        name = "when@"+ctx.exprD().getText();
         scope.loadWhenScope(name);
         PrinterUtilities.getInstance().printStackSize(scope.getSymbolTableSize(), printer, name);
         super.visitClauseWhen(ctx);
@@ -94,7 +96,7 @@ public class PCodeVisitor extends B314BaseVisitor<Object>{
     @Override
     public Object visitNameOfExprG(B314Parser.NameOfExprGContext ctx) {
         String varName = ctx.ID().getSymbol().getText();
-        Class type = scope.getType(varName);
+        Class<? extends Object> type = scope.getType(varName);
         LOG.trace("PCODE EXPRG for :"+varName+" as "+type);
         if(scope.isArray(varName)){
             ArrayList<Integer> sizes = scope.getSizeOfArray(varName);
@@ -123,7 +125,7 @@ public class PCodeVisitor extends B314BaseVisitor<Object>{
     @Override
     public Object visitClauseDefault(B314Parser.ClauseDefaultContext ctx) {
         LOG.trace(Properties.PCODE+"Default clause");
-        String name = "when@"+ctx.DEFAULT().getText();
+        name = "when@"+ctx.DEFAULT().getText();
         printer.printComments("START "+name);
         scope.loadWhenScope(name);
         PrinterUtilities.getInstance().printStackSize(scope.getSymbolTableSize(), printer, name);
@@ -210,7 +212,7 @@ public class PCodeVisitor extends B314BaseVisitor<Object>{
 
     @Override
     public Object visitNameOfMoveDirection(B314Parser.NameOfMoveDirectionContext ctx) {
-       String direction = ctx.direction().getText();
+        direction = ctx.direction().getText();
        char first = direction.charAt(0); //nswe
         switch (first){
             case 'n':
@@ -238,7 +240,7 @@ public class PCodeVisitor extends B314BaseVisitor<Object>{
 
     @Override
     public Object visitNameOfShootDirection(B314Parser.NameOfShootDirectionContext ctx) {
-        String direction = ctx.direction().getText();
+         direction = ctx.direction().getText();
         char first = direction.charAt(0); //nswe
         switch (first){
             case 'n':

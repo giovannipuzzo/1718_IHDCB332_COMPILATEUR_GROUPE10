@@ -23,16 +23,16 @@ public class TypeForB314 extends Pushable{
         this.setValue(value);
     }
 
-    private void setValue(int value){
+     void setValue(int value){
         if(isBoolean() && value > 1){
             throw new CompilationException("Cannot set boolean to "+value);
         }
         this.value = value;
     }
 
-public int getValue(){
-        return value;
-}
+    public int getValue(){
+            return value;
+    }
     /**
      * Get the primitive type of the class
      * @return the primitive type (void or integer or boolean or square)
@@ -55,7 +55,7 @@ public int getValue(){
         else
             throw new CompilationException("Wrong data type : "+type.getCanonicalName()+" is not a allowed type.");
     }
-public boolean isSameType(TypeForB314 type){
+    public boolean isSameType(TypeForB314 type){
         return (isInteger() && type.isInteger()) || (isBoolean() && type.isBoolean()) || (isSquare() && type.isSquare());
 }
     @Override

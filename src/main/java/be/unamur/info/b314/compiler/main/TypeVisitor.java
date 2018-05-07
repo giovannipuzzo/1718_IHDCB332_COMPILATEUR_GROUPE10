@@ -124,17 +124,15 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
         stack.addType(t);
         LOG.trace("Put "+t+" in stack.");
 
-        if(ctx.operation()!= null){
-            LOG.trace("put "+ctx.operation().getText());
-            stack.addOperator(new Operator(ctx.operation().getText()));
-            TypeForB314 type = visitExprDWithStack(ctx.exprD(idx), stack);
-            LOG.trace("Resolved after operator "+type);
-        }
-
-
-        if(ctx.operator()!= null){
-            LOG.trace("put "+ctx.operator().getText());
-            stack.addOperator(new Operator(ctx.operator().getText()));
+        if(ctx.operation()!= null || ctx.operator()!=null) {
+            if(ctx.operation()!=null) {
+                LOG.trace("put "+ctx.operation().getText());
+                stack.addOperator(new Operator(ctx.operation().getText()));
+            }
+            else {
+                LOG.trace("put "+ctx.operator().getText());
+                stack.addOperator(new Operator(ctx.operator().getText()));
+            }
             TypeForB314 type = visitExprDWithStack(ctx.exprD(idx), stack);
             LOG.trace("Resolved after operator "+type);
         }
