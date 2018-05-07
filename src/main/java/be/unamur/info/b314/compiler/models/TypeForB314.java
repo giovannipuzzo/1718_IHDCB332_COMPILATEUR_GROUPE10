@@ -23,7 +23,7 @@ public class TypeForB314 extends Pushable{
         this.setValue(value);
     }
 
-     void setValue(int value){
+    private void setValue(int value){
         if(isBoolean() && value > 1){
             throw new CompilationException("Cannot set boolean to "+value);
         }
@@ -31,8 +31,8 @@ public class TypeForB314 extends Pushable{
     }
 
     public int getValue(){
-            return value;
-    }
+        return value;
+}
     /**
      * Get the primitive type of the class
      * @return the primitive type (void or integer or boolean or square)
