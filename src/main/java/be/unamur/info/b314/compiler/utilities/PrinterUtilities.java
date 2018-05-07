@@ -79,7 +79,7 @@ public class PrinterUtilities {
      * @param rc the constant of the next move
      */
     public void endWithReturnCode(PCodePrinter printer, int rc){
-        printer.printLoadConstant(PCodePrinter.PCodeTypes.Adr, rc);
+        printer.printLoadConstant(PCodePrinter.PCodeTypes.Int, rc);
         printer.printUnconditionalJump("stop");
     }
 
@@ -163,7 +163,7 @@ public class PrinterUtilities {
 
     public Object printObjectConstant(int constant, PCodePrinter printer) {
         if(content) {
-            printer.printLoadConstant(PCodePrinter.PCodeTypes.Adr, constant);
+            printer.printLoadConstant(PCodePrinter.PCodeTypes.Int, constant);
         }
         return TypeForB314.NOTHING;
     }

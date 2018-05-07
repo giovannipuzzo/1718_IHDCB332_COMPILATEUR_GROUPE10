@@ -18,7 +18,6 @@ public class Global extends Scope{
     private Map<String, Scope> function_scopes;
     private Map<String,Class> function_names;
     private static final Logger LOG = LoggerFactory.getLogger(Global.class);
-    //private Multimap<String,Integer> dictionaryOfParameters;
 
     /**
      * Creates an empty Global scope
@@ -28,7 +27,6 @@ public class Global extends Scope{
         this.current = null ;
         this.function_scopes = new HashMap<>();
         this.function_names = new HashMap<>();
-        //this.dictionaryOfParameters = ArrayListMultimap.create();
     }
 
     @Override
@@ -226,7 +224,7 @@ public class Global extends Scope{
     @Override
     public int getSymbolTableSize() {
         if(isInSubScope()){
-            return super.getSymbolTableSize()+current.getSymbolTableSize();
+            return super.getSymbolTableSize()+current.getSymbolTableSize()-1;
         }else{
             return super.getSymbolTableSize();
         }
@@ -235,7 +233,8 @@ public class Global extends Scope{
     @Override
     public int getOffset(String var) {
         if(isInSubScope() && current.isDefined(var)) {
-            return current.getOffset(var);
+            LOG.trace("In subscope : "+current.getOffset(var)+" + "+super.getSymbolTableSize());
+            return current.getOffset(var)+super.getSymbolTableSize()-1;
         }else{
             return super.getOffset(var);
         }

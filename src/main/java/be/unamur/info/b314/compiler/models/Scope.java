@@ -145,6 +145,7 @@ public class Scope {
      * @return the size of the symbol table as integer.
      */
  public int getSymbolTableSize(){
+        LOG.trace("Subscope contains: "+symbolTable);
         return symbolTable.size();
  }
 

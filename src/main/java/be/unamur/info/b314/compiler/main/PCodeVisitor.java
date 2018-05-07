@@ -8,6 +8,7 @@ import be.unamur.info.b314.compiler.models.TypeForB314;
 import be.unamur.info.b314.compiler.utilities.PCodePrinter;
 import be.unamur.info.b314.compiler.utilities.PrinterUtilities;
 import be.unamur.info.b314.compiler.utilities.Properties;
+import javafx.print.Printer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -68,6 +69,7 @@ public class PCodeVisitor extends B314BaseVisitor<Object>{
     public Object visitFctDecl(B314Parser.FctDeclContext ctx) {
         String name = ctx.ID().getText();
         scope.loadFunctionScope(name);
+        printer.printComments("START Function "+name);
         PrinterUtilities.getInstance().printStackSize(scope.getSymbolTableSize(), printer, name);
         super.visitFctDecl(ctx);
         scope.unloadFunctionScope(name);
@@ -76,6 +78,7 @@ public class PCodeVisitor extends B314BaseVisitor<Object>{
         }else{
             printer.printReturnFromFunction();
         }
+        printer.printComments("END Function "+name);
         return TypeForB314.NOTHING;
     }
 
@@ -123,11 +126,14 @@ public class PCodeVisitor extends B314BaseVisitor<Object>{
     public Object visitClauseDefault(B314Parser.ClauseDefaultContext ctx) {
         LOG.trace(Properties.PCODE+"Default clause");
         String name = "when@"+ctx.DEFAULT().getText();
+        printer.printComments("START "+name);
         scope.loadWhenScope(name);
+        PrinterUtilities.getInstance().printStackSize(scope.getSymbolTableSize(), printer, name);
         if(ctx.instrBloc()!=null){
             this.visit(ctx.instrBloc());
         }
         scope.unloadWhenScope(name);
+        printer.printComments("END "+name);
         return TypeForB314.NOTHING;
     }
 

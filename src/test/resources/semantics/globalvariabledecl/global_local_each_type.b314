@@ -1,0 +1,21 @@
+/*
+
+0
+
+0,0,0
+
+0,0,0,0,0
+*/
+declare and retain
+    iti as integer;
+    billy as boolean;
+    jim as square; /* jim carrey */
+when your turn
+by default
+declare local
+    iti2 as integer;
+    billy2 as boolean;
+    jim2 as square;
+do
+skip
+done

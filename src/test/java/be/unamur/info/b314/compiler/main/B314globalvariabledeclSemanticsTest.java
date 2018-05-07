@@ -1,10 +1,6 @@
 package be.unamur.info.b314.compiler.main;
 
-import java.io.File;
-import org.apache.commons.io.FileUtils;
 import org.junit.Test;
-import static org.junit.Assert.*;
-import static org.hamcrest.Matchers.*;
 import org.junit.Rule;
 import org.junit.rules.TemporaryFolder;
 import org.junit.rules.TestRule;
@@ -38,6 +34,11 @@ public class B314globalvariabledeclSemanticsTest {
     @Test
     public void testGlobalVarDeclEachType() throws Exception{
         CompilerTestHelper.testSemanticsAllSameOutput(testFolder, "/semantics/globalvariabledecl/global_each_type.b314", suffix+"global_each_type", true, "0");
+    }
+
+    @Test
+    public void testGlobalLocalVarDeclEachType() throws Exception{
+        CompilerTestHelper.testSemanticsAllSameOutput(testFolder, "/semantics/globalvariabledecl/global_local_each_type.b314", suffix+"global_local_each_type", true, "0");
     }
 
 }
