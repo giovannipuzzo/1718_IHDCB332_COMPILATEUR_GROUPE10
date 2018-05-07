@@ -1,10 +1,6 @@
 package be.unamur.info.b314.compiler.main;
 
-import java.io.File;
-import org.apache.commons.io.FileUtils;
 import org.junit.Test;
-import static org.junit.Assert.*;
-import static org.hamcrest.Matchers.*;
 import org.junit.Rule;
 import org.junit.rules.TemporaryFolder;
 import org.junit.rules.TestRule;
@@ -16,6 +12,7 @@ import org.slf4j.LoggerFactory;
 public class B314intexpressionsSemanticsTest {
 
     private static final Logger LOG = LoggerFactory.getLogger(B314intexpressionsSemanticsTest.class);
+    private static final String suffix="intexpressions: ";
 
     @Rule
     public TemporaryFolder testFolder = new TemporaryFolder(); // Create a temporary folder for outputs deleted after tests
@@ -32,28 +29,7 @@ public class B314intexpressionsSemanticsTest {
 
     @Test
     public void testintexpressions_check_global_var_initialized() throws Exception{
-        File pcodeFile = testFolder.newFile();
-        CompilerTestHelper.launchCompilation("/semantics/intexpressions/check_global_var_initialized.b314", pcodeFile, true, "intexpressions: check_global_var_initialized");
-        LOG.debug("PCode is: {{}", FileUtils.readFileToString(pcodeFile));
-        InterpreterResult result;
-        // Turns: 1
-        LOG.debug("Starting interpretation with 1 turn");
-        result = PCodeInterpreter.getInterpreter().execute(pcodeFile, 1);
-        assertThat("Interpreter exist status was not 0", result.getExitStatus(), equalTo(0));
-        assertThat("Wrong number of outputs, there was 1 turn", result.getOutLines(), hasSize(1));
-        assertThat(result.getOutLines(), contains("0"));
-        // Turns: 3
-        LOG.debug("Starting interpretation with 3 turn");
-        result = PCodeInterpreter.getInterpreter().execute(pcodeFile, 3);
-        assertThat("Interpreter exist status was not 0", result.getExitStatus(), equalTo(0));
-        assertThat("Wrong number of outputs, there was 1 turn", result.getOutLines(), hasSize(3));
-        assertThat(result.getOutLines(), contains("0", "0", "0"));
-        // Turns 5
-        LOG.debug("Starting interpretation with 5 turn");
-        result = PCodeInterpreter.getInterpreter().execute(pcodeFile, 5);
-        assertThat("Interpreter exist status was not 0", result.getExitStatus(), equalTo(0));
-        assertThat("Wrong number of outputs, there was 1 turn", result.getOutLines(), hasSize(5));
-        assertThat(result.getOutLines(), contains("0", "0", "0", "0", "0"));
+        CompilerTestHelper.testSemanticsAllSameOutput(testFolder,"/semantics/intexpressions/check_global_var_initialized.b314",suffix+"check_global_var_initialized", true, "0"  );
     }
 
 }
