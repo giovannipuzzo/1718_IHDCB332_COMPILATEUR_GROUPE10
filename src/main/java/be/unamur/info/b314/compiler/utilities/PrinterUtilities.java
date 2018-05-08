@@ -59,7 +59,7 @@ public class PrinterUtilities {
             if(i < 9){
                 printer.printLoadAdress(PCodePrinter.PCodeTypes.Int, 0, i);
                 //printer.printRead();
-                printer.printLoadConstant(PCodePrinter.PCodeTypes.Int, 1);
+                printer.printLoadConstant(PCodePrinter.PCodeTypes.Int, 7);
                 printer.printStore(PCodePrinter.PCodeTypes.Int);
             }
             if(i > 8 && i < 17){

@@ -530,7 +530,19 @@ public PCodePrinter getPrinter(){
 
     @Override
     public Object visitWhileInstr(B314Parser.WhileInstrContext ctx) {
-        return super.visitWhileInstr(ctx);
+        int jumpID = (int) (Math.random()*100);
+        printer.printDefineLabel("while_"+jumpID);
+        visit(ctx.exprD());
+        printer.printNot();
+        printer.printFalseJump("while_body_"+jumpID);
+        printer.printUnconditionalJump("end_while_"+jumpID);
+        printer.printDefineLabel("while_body_"+jumpID);
+        for(B314Parser.InstructionContext instructionContext : ctx.instruction()){
+            visit(instructionContext);
+        }
+        printer.printUnconditionalJump("while_"+jumpID);
+        printer.printDefineLabel("end_while_"+jumpID);
+        return TypeForB314.NOTHING;
     }
 
     @Override
@@ -560,7 +572,19 @@ public PCodePrinter getPrinter(){
 
     @Override
     public Object visitWhileInstrWorld(B314Parser.WhileInstrWorldContext ctx) {
-        return super.visitWhileInstrWorld(ctx);
+        int jumpID = (int) (Math.random()*100);
+        printer.printDefineLabel("while_"+jumpID);
+        visit(ctx.exprD());
+        printer.printNot();
+        printer.printFalseJump("while_body_"+jumpID);
+        printer.printUnconditionalJump("end_while_"+jumpID);
+        printer.printDefineLabel("while_body_"+jumpID);
+        for(B314Parser.WorldInstructionContext worldInstructionContext : ctx.worldInstruction()){
+            visit(worldInstructionContext);
+        }
+        printer.printUnconditionalJump("while_"+jumpID);
+        printer.printDefineLabel("end_while_"+jumpID);
+        return TypeForB314.NOTHING;
     }
 
     /**

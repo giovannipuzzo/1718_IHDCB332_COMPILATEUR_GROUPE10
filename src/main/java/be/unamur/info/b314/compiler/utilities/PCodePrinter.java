@@ -103,7 +103,7 @@ public class PCodePrinter {
 
     /**
      * Set the size of the stack
-     * @param spValue
+     * @param spValue the size value
      */
     public void printSetStackPointer(int spValue) {
         writer.printf("ssp %d", spValue).println();

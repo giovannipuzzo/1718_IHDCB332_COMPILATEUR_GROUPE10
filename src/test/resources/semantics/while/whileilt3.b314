@@ -1,0 +1,19 @@
+/*
+
+0
+
+0,0,0
+
+0,0,0,0,0
+*/
+declare and retain
+i as integer;
+when your turn
+by default
+do
+set i to 0
+while i < 3 do
+    set i to i+1
+done
+next do nothing
+done
