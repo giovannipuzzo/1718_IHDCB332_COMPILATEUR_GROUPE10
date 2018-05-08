@@ -10,6 +10,9 @@ import org.slf4j.LoggerFactory;
 
 import java.util.ArrayList;
 
+/**
+ * A PCodeStack is basically the construction of an exprD which will decomposed depending on operation priorities when all the components of the initial exprD will be loaded.
+ */
 public class PCodeStack {
     private static String[] operators = Stack.operators;
     private static final Logger LOG = LoggerFactory.getLogger(PCodeStack.class);
@@ -21,13 +24,25 @@ public class PCodeStack {
         stack = new ArrayList<>();
     }
 
-    public void addElement(Object o){
-        stack.add(o);
+    /**
+     * Add a sub exprD
+     * @param parseTree the sub exprD that needs to be printed
+     */
+    public void addElement(ParseTree parseTree){
+        stack.add(parseTree);
     }
+
+    /***
+     * add an Operator to process on operator priority later
+     * @param operator the operator to process later
+     */
    public void addOperator(Operator operator){
         stack.add(operator);
    }
 
+    /**
+     * Prints the different PCode instructions in the correct order, depending on operation priorities.
+     */
     public void decompose(){
         LOG.trace("DECOMPOSE PCODE CALLED. CONTAINED IN STACK: "+stack);
         for (String s : operators) {
@@ -96,6 +111,9 @@ public class PCodeStack {
         }
     }
 
+    /**
+     * The magic happens here
+     */
     private void processAndRemove() {
         if(index > 0 && stack.size() > index +1 && !(stack.get(index-1) instanceof  Operator) && !(stack.get(index+1) instanceof  Operator)){
             pCodeVisitor.visit((ParseTree) stack.get(index-1));

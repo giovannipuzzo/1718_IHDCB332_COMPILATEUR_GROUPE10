@@ -7,6 +7,7 @@ import be.unamur.info.b314.compiler.models.Global;
 import be.unamur.info.b314.compiler.models.PCodeStack;
 import be.unamur.info.b314.compiler.models.TypeForB314;
 import be.unamur.info.b314.compiler.utilities.Operator;
+import org.antlr.v4.runtime.tree.ParseTree;
 import be.unamur.info.b314.compiler.utilities.PCodePrinter;
 import be.unamur.info.b314.compiler.utilities.PrinterUtilities;
 import be.unamur.info.b314.compiler.utilities.Properties;
@@ -375,7 +376,7 @@ public PCodePrinter getPrinter(){
     private void visitExprDWithStack(B314Parser.ExprDContext ctx, PCodeStack stack, boolean first) {
         //FIRST WE CHECK THE SIMPLE TYPES
 
-        Object t=null;
+        ParseTree t=null;
         if(ctx.exprEnt()!=null){
             LOG.trace("ExprEnt here "+ctx.exprEnt().getText());
             t =ctx.exprEnt();
@@ -489,7 +490,7 @@ public PCodePrinter getPrinter(){
 
     @Override
     public Object visitIfInstr(B314Parser.IfInstrContext ctx) {
-        int jumpID = (int) Math.random();
+        int jumpID = (int) (Math.random()*100);
         visit(ctx.exprD()); // EVALUATION OF CONDITION
         printer.printNot();
         printer.printFalseJump("if_"+jumpID); //JUMP IF BOOL ON STACK IS FALSE -> NOT BEFORE
@@ -534,7 +535,7 @@ public PCodePrinter getPrinter(){
 
     @Override
     public Object visitIfInstrWorld(B314Parser.IfInstrWorldContext ctx) {
-        int jumpID = (int) Math.random();
+        int jumpID = (int) (Math.random()*100);
         visit(ctx.exprD()); // EVALUATION OF CONDITION
         printer.printNot();
         printer.printFalseJump("if_"+jumpID); //JUMP IF BOOL ON STACK IS FALSE -> NOT BEFORE

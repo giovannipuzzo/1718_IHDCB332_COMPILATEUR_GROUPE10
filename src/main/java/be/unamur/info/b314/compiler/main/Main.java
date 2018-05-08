@@ -171,7 +171,7 @@ public class Main {
         ParseTree tree = b314Parser.b314();
         LOG.debug("Parsing tree input: done");
         LOG.trace ("Print tree as text");
-        LOG.trace(tree.toStringTree(b314Parser));
+        LOG.debug(tree.toStringTree(b314Parser));
         return tree;
     }
 
@@ -213,7 +213,9 @@ public class Main {
         if(tree != null && print != null) {
             PCodeVisitor visitor = new PCodeVisitor(print, scope);
             visitor.visit(tree);
-        }else new ParseCancellationException("Tree or print null");
+        }else{
+            throw new ParseCancellationException("Tree or print null");
+        }
     }
 
 }
