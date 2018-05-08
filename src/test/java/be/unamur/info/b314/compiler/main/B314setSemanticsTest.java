@@ -42,8 +42,13 @@ public class B314setSemanticsTest {
     @Test
     public void basic_test_add() throws Exception{
         CompilerTestHelper.testSemanticsAllSameOutput(testFolder,"/semantics/set/basic_test_add.b314",suffix+"basic_test_add", true, "0"  );
-    }@Test
+    }
+    @Test
     public void basic_test_add_sub() throws Exception{
         CompilerTestHelper.testSemanticsAllSameOutput(testFolder,"/semantics/set/basic_test_add_sub.b314",suffix+"basic_test_add_sub", true, "0"  );
+    }
+    @Test
+    public void set_integer() throws Exception{
+        CompilerTestHelper.testSemanticsAllSameOutput(testFolder,"/semantics/set/set_integer.b314",suffix+"set_integer", true, "0"  );
     }
 }

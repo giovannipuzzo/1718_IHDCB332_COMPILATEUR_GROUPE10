@@ -216,14 +216,4 @@ public class Main {
         }else new ParseCancellationException("Tree or print null");
     }
 
-    /**
-     * Get all tokens from input
-     * @param b314Lexer
-     * @return All tokens of the lexer
-     */
-    private Object[] findAllTokensFromLexer(B314Lexer b314Lexer){
-            if(b314Lexer != null)  return b314Lexer.getAllTokens().toArray();
-            else throw new NullPointerException("Null object B314Lexer");
-    }
-
 }

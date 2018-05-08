@@ -478,4 +478,25 @@ public PCodePrinter getPrinter(){
         printer.printCallUserProcedure(ctx.exprD().size(), ctx.ID().getText());
         return super.visitFctCall(ctx);
     }
+
+    @Override
+    public Object visitIfInstr(B314Parser.IfInstrContext ctx) {
+
+        return super.visitIfInstr(ctx);
+    }
+
+    @Override
+    public Object visitWhileInstr(B314Parser.WhileInstrContext ctx) {
+        return super.visitWhileInstr(ctx);
+    }
+
+    @Override
+    public Object visitIfInstrWorld(B314Parser.IfInstrWorldContext ctx) {
+        return super.visitIfInstrWorld(ctx);
+    }
+
+    @Override
+    public Object visitWhileInstrWorld(B314Parser.WhileInstrWorldContext ctx) {
+        return super.visitWhileInstrWorld(ctx);
+    }
 }

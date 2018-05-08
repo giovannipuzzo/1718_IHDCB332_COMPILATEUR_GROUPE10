@@ -88,13 +88,12 @@ public class PCodeStack {
                     index++;
                 }
 
-
             }
-        }/*
-        if(stack.size()>0){
-            LOG.trace("STACK CONTAINED: "+stack);
-            decompose();
-        }*/
+        }
+        if((stack.size()==1) && !(stack.get(0) instanceof Operator)){ // CASE JUST A CONSTANT WITHOUT OPERATOR
+            pCodeVisitor.visit((ParseTree)stack.get(0));
+            stack.remove(0);
+        }
     }
 
     private void processAndRemove() {
@@ -118,10 +117,14 @@ public class PCodeStack {
                     if(index==0 && (stack.get(index+1)) instanceof Operator && (stack.get(index) instanceof  Operator)){
                         stack.remove(index);
                     }else {
-                        pCodeVisitor.visit((ParseTree) stack.get(index - 1));
-                        stack.remove(index - 1);
-                        stack.remove(index - 1);
-                        index--;
+                        if(index > 0 && index+1 == stack.size() && (stack.get(index)instanceof  Operator) && (stack.get(index-1) instanceof Operator)){
+                            stack.remove(index);
+                        }else {
+                            pCodeVisitor.visit((ParseTree) stack.get(index - 1));
+                            stack.remove(index - 1);
+                            stack.remove(index - 1);
+                            index--;
+                        }
                     }
                 }
             }
