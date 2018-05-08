@@ -1,0 +1,16 @@
+/*
+
+0
+
+0,0,0
+
+0,0,0,0,0
+*/
+declare and retain
+inti as integer;
+when your turn
+by default
+do
+    set inti to 123%latitude
+    next do nothing
+done
