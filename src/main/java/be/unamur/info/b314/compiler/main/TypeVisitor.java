@@ -231,6 +231,9 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
         for(B314Parser.InstructionContext instr : ctx.instruction()){
             visit(instr);
         }
+        if(ctx.casualElse()!=null){
+            visit(ctx.casualElse());
+        }
         return new TypeForB314(Void.class);
     }
 
@@ -249,6 +252,11 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
     public TypeForB314 visitIfInstrWorld(B314Parser.IfInstrWorldContext ctx ){
         if(!visit(ctx.exprD()).isBoolean()){
             throw new CompilationException("Condition of if must be boolean");
+        }for(B314Parser.WorldInstructionContext worldInstructionContext : ctx.worldInstruction()){
+            visit(worldInstructionContext);
+        }
+        if(ctx.worldElse()!=null){
+            visit(ctx.worldElse());
         }
         return new TypeForB314(Void.class);
     }
