@@ -440,6 +440,13 @@ public PCodePrinter getPrinter(){
     }
 
     @Override
+    public Object visitNameOfNotExprD(B314Parser.NameOfNotExprDContext ctx) {
+        visit(ctx.exprD());
+        printer.printNot();
+        return TypeForB314.NOTHING;
+    }
+
+    @Override
     public Object visitNameOfTrue(B314Parser.NameOfTrueContext ctx) {
         printer.printLoadConstant(PCodePrinter.PCodeTypes.Bool, 1);
         return null;
@@ -490,7 +497,7 @@ public PCodePrinter getPrinter(){
 
     @Override
     public Object visitIfInstr(B314Parser.IfInstrContext ctx) {
-        int jumpID = (int) (Math.random()*100);
+        int jumpID = (int) (Math.random()*10000);
         visit(ctx.exprD()); // EVALUATION OF CONDITION
         printer.printNot();
         printer.printFalseJump("if_"+jumpID); //JUMP IF BOOL ON STACK IS FALSE -> NOT BEFORE
@@ -530,7 +537,7 @@ public PCodePrinter getPrinter(){
 
     @Override
     public Object visitWhileInstr(B314Parser.WhileInstrContext ctx) {
-        int jumpID = (int) (Math.random()*100);
+        int jumpID = (int) (Math.random()*10000);
         printer.printDefineLabel("while_"+jumpID);
         visit(ctx.exprD());
         printer.printNot();
@@ -547,7 +554,7 @@ public PCodePrinter getPrinter(){
 
     @Override
     public Object visitIfInstrWorld(B314Parser.IfInstrWorldContext ctx) {
-        int jumpID = (int) (Math.random()*100);
+        int jumpID = (int) (Math.random()*10000);
         visit(ctx.exprD()); // EVALUATION OF CONDITION
         printer.printNot();
         printer.printFalseJump("if_"+jumpID); //JUMP IF BOOL ON STACK IS FALSE -> NOT BEFORE
@@ -572,7 +579,7 @@ public PCodePrinter getPrinter(){
 
     @Override
     public Object visitWhileInstrWorld(B314Parser.WhileInstrWorldContext ctx) {
-        int jumpID = (int) (Math.random()*100);
+        int jumpID = (int) (Math.random()*10000);
         printer.printDefineLabel("while_"+jumpID);
         visit(ctx.exprD());
         printer.printNot();
@@ -605,6 +612,52 @@ public PCodePrinter getPrinter(){
         printer.printIndexedFetch(PCodePrinter.PCodeTypes.Adr);
         return TypeForB314.NOTHING;
     }
+
+    @Override
+    public Object visitNameOfEnnemiIsDirection(B314Parser.NameOfEnnemiIsDirectionContext ctx) {
+        String direction = ctx.direction().getText();
+        switch (direction){
+            case "north":
+                PrinterUtilities.getInstance().printConstantDirectionIs(printer,9);
+                break;
+            case "east":
+                PrinterUtilities.getInstance().printConstantDirectionIs(printer,10);
+                break;
+            case "south":
+                PrinterUtilities.getInstance().printConstantDirectionIs(printer,11);
+                break;
+            case "west":
+                PrinterUtilities.getInstance().printConstantDirectionIs(printer,12);
+                break;
+            default:
+                throw new CompilationException("Invalid direction for ennemi");
+        }
+        return TypeForB314.NOTHING;
+    }
+
+    @Override
+    public Object visitNameOfGraalIsDirection(B314Parser.NameOfGraalIsDirectionContext ctx) {
+        String direction = ctx.direction().getText();
+        switch (direction){
+            case "north":
+                PrinterUtilities.getInstance().printConstantDirectionIs(printer,13);
+                break;
+            case "east":
+                PrinterUtilities.getInstance().printConstantDirectionIs(printer,14);
+                break;
+            case "south":
+                PrinterUtilities.getInstance().printConstantDirectionIs(printer,15);
+                break;
+            case "west":
+                PrinterUtilities.getInstance().printConstantDirectionIs(printer,16);
+                break;
+            default:
+                throw new CompilationException("Invalid direction for graal");
+        }
+        return TypeForB314.NOTHING;
+    }
+
+
 
     @Override
     public Object visitNameOfCase(B314Parser.NameOfCaseContext ctx) {

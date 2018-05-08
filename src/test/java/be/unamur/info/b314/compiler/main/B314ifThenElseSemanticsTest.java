@@ -38,5 +38,8 @@ public class B314ifThenElseSemanticsTest {
     }@Test
     public void testifthenelse_if_true() throws Exception{
         CompilerTestHelper.testSemanticsAllSameOutput(testFolder, "/semantics/ifthenelse/if_true.b314",suffix+"if_true", true, "0");
+    }@Test
+    public void testifthenelse_multiple_if() throws Exception{
+        CompilerTestHelper.testSemanticsAllSameOutput(testFolder, "/semantics/ifthenelse/multiple_if.b314",suffix+"multiple_if", true, "0");
     }
 }

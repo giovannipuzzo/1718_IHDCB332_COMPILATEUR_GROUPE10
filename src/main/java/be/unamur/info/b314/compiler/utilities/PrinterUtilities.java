@@ -199,4 +199,8 @@ public class PrinterUtilities {
     public void printLoadConstant(PCodePrinter printer, PCodePrinter.PCodeTypes pCodeTypes, int offset){
         printer.printLoad(pCodeTypes, 0, offset);
     }
+
+    public void printConstantDirectionIs(PCodePrinter printer, int i) {
+        printer.printLoad(PCodePrinter.PCodeTypes.Bool,0, i);
+    }
 }
