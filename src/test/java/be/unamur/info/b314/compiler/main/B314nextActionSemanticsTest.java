@@ -35,15 +35,15 @@ public class B314nextActionSemanticsTest {
     }
     @Test
     public void testnextaction_next_move_south() throws Exception{
-        CompilerTestHelper.testSemanticsAllSameOutput(testFolder, "/semantics/nextaction/next_move_south.b314",suffix+"next_move_south", true, "2");
+        CompilerTestHelper.testSemanticsAllSameOutput(testFolder, "/semantics/nextaction/next_move_south.b314",suffix+"next_move_south", true, "3");
     }
     @Test
     public void testnextaction_next_move_west() throws Exception{
-        CompilerTestHelper.testSemanticsAllSameOutput(testFolder, "/semantics/nextaction/next_move_west.b314",suffix+"next_move_west", true, "3");
+        CompilerTestHelper.testSemanticsAllSameOutput(testFolder, "/semantics/nextaction/next_move_west.b314",suffix+"next_move_west", true, "4");
     }
         @Test
         public void testnextaction_next_move_east() throws Exception{
-            CompilerTestHelper.testSemanticsAllSameOutput(testFolder, "/semantics/nextaction/next_move_east.b314",suffix+"next_move_east", true, "4");
+            CompilerTestHelper.testSemanticsAllSameOutput(testFolder, "/semantics/nextaction/next_move_east.b314",suffix+"next_move_east", true, "2");
         }
     @Test
     public void testnextaction_next_shoot_north() throws Exception{
@@ -51,15 +51,15 @@ public class B314nextActionSemanticsTest {
     }
     @Test
     public void testnextaction_next_shoot_south() throws Exception{
-        CompilerTestHelper.testSemanticsAllSameOutput(testFolder, "/semantics/nextaction/next_shoot_south.b314",suffix+"next_shoot_south", true, "6");
+        CompilerTestHelper.testSemanticsAllSameOutput(testFolder, "/semantics/nextaction/next_shoot_south.b314",suffix+"next_shoot_south", true, "7");
     }
     @Test
     public void testnextaction_next_shoot_west() throws Exception{
-        CompilerTestHelper.testSemanticsAllSameOutput(testFolder, "/semantics/nextaction/next_shoot_west.b314",suffix+"next_shoot_west", true, "7");
+        CompilerTestHelper.testSemanticsAllSameOutput(testFolder, "/semantics/nextaction/next_shoot_west.b314",suffix+"next_shoot_west", true, "8");
     }
     @Test
     public void testnextaction_next_shoot_east() throws Exception{
-        CompilerTestHelper.testSemanticsAllSameOutput(testFolder, "/semantics/nextaction/next_shoot_east.b314",suffix+"next_shoot_east", true, "8");
+        CompilerTestHelper.testSemanticsAllSameOutput(testFolder, "/semantics/nextaction/next_shoot_east.b314",suffix+"next_shoot_east", true, "6");
     }
     @Test
     public void testnextaction_next_use_map() throws Exception{

@@ -42,4 +42,8 @@ public class B314constantSemanticsTest {
     public void constant_nearby_8_3() throws Exception{
         CompilerTestHelper.testSemanticsAllSameOutput(testFolder,"/semantics/constant/nearby_8_3.b314",suffix+"nearby_8_3", true, "0"  );
     }
+    @Test
+    public void constant_mix_nearby_latitude() throws Exception{
+        CompilerTestHelper.testSemanticsAllSameOutput(testFolder,"/semantics/constant/mix_nearby_latitude.b314",suffix+"mix_nearby_latitude", true, "0"  );
+    }
 }

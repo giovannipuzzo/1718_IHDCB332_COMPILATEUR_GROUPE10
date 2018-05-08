@@ -267,16 +267,16 @@ public PCodePrinter getPrinter(){
                 printer.printComments("Move North");
                 PrinterUtilities.getInstance().endWithReturnCode(printer,1);
                 break;
+            case 'e':
+                printer.printComments("Move East");
+                PrinterUtilities.getInstance().endWithReturnCode(printer,2);
+                break;
             case 's':
                 printer.printComments("Move South");
-                PrinterUtilities.getInstance().endWithReturnCode(printer,2);
+                PrinterUtilities.getInstance().endWithReturnCode(printer,3);
                 break;
             case 'w':
                 printer.printComments("Move West");
-                PrinterUtilities.getInstance().endWithReturnCode(printer,3);
-                break;
-            case 'e':
-                printer.printComments("Move East");
                 PrinterUtilities.getInstance().endWithReturnCode(printer,4);
                 break;
             default:
@@ -295,16 +295,16 @@ public PCodePrinter getPrinter(){
                 printer.printComments("Shoot North");
                 PrinterUtilities.getInstance().endWithReturnCode(printer,5);
                 break;
+            case 'e':
+                printer.printComments("Shoot East");
+                PrinterUtilities.getInstance().endWithReturnCode(printer,6);
+                break;
             case 's':
                 printer.printComments("Shoot South");
-                PrinterUtilities.getInstance().endWithReturnCode(printer,6);
+                PrinterUtilities.getInstance().endWithReturnCode(printer,7);
                 break;
             case 'w':
                 printer.printComments("Shoot West");
-                PrinterUtilities.getInstance().endWithReturnCode(printer,7);
-                break;
-            case 'e':
-                printer.printComments("Shoot East");
                 PrinterUtilities.getInstance().endWithReturnCode(printer,8);
                 break;
             default:
