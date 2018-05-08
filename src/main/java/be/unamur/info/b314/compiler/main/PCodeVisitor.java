@@ -562,4 +562,28 @@ public PCodePrinter getPrinter(){
     public Object visitWhileInstrWorld(B314Parser.WhileInstrWorldContext ctx) {
         return super.visitWhileInstrWorld(ctx);
     }
+
+    /**
+     * Computes the address of the element given by nearby
+     * The formula is the following:
+     *  address = offset + x*length + y
+     *  where offset = 17 (first address of case) and length = 9 (square of 9x9).
+     * @param ctx the context for parser
+     * @return  an empty TypeForB314 (null)
+     */
+    @Override
+    public Object visitNameOfExprCase(B314Parser.NameOfExprCaseContext ctx) {
+        printer.printLoadAdress(PCodePrinter.PCodeTypes.Adr, 0, 17); //SET POINTER TO FIRST CASE
+        visit(ctx.exprD(0));
+        printer.printIndexedAdressComputation(9);
+        visit(ctx.exprD(1));
+        printer.printIndexedAdressComputation(1);
+        printer.printIndexedFetch(PCodePrinter.PCodeTypes.Adr);
+        return TypeForB314.NOTHING;
+    }
+
+    @Override
+    public Object visitNameOfCase(B314Parser.NameOfCaseContext ctx) {
+        return super.visitNameOfCase(ctx);
+    }
 }

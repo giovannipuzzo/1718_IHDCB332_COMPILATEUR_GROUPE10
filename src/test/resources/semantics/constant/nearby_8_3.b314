@@ -1,0 +1,16 @@
+/*
+
+0
+
+0,0,0
+
+0,0,0,0,0
+*/
+declare and retain
+craft as square;
+when your turn
+by default
+do
+    set craft to nearby [ 8, 3]
+    next do nothing
+done
