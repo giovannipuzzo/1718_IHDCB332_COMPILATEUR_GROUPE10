@@ -1,0 +1,18 @@
+/*
+
+0
+
+0,0,0
+
+0,0,0,0,0
+*/
+declare and retain
+when your turn
+by default
+do
+if true then
+    next do nothing
+else
+    next move north
+done
+done

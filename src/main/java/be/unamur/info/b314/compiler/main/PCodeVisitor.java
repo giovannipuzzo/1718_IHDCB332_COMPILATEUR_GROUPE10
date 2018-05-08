@@ -344,15 +344,23 @@ public PCodePrinter getPrinter(){
 
     @Override
     public Object visitNameOfDoNothing(B314Parser.NameOfDoNothingContext ctx) {
-        return super.visitNameOfDoNothing(ctx);
+        printer.printComments("Do nothing");
+        PrinterUtilities.getInstance().endWithReturnCode(printer,0);
+        return TypeForB314.NOTHING;
     }
 
     @Override
     public Object visitInstruction(B314Parser.InstructionContext ctx) {
+        LOG.trace("PCODE visit instruction: "+ctx.getText());
         if(ctx.NOINSTR()!=null){
             printer.printUnconditionalJump("skip");
+        }else{
+            if(ctx.NEXT()!=null){
+                visit(ctx.action());
+            }else {
+                super.visitInstruction(ctx);
+            }
         }
-        super.visitInstruction(ctx);
         return TypeForB314.NOTHING;
     }
 
@@ -481,8 +489,42 @@ public PCodePrinter getPrinter(){
 
     @Override
     public Object visitIfInstr(B314Parser.IfInstrContext ctx) {
+        int jumpID = (int) Math.random();
+        visit(ctx.exprD()); // EVALUATION OF CONDITION
+        printer.printNot();
+        printer.printFalseJump("if_"+jumpID); //JUMP IF BOOL ON STACK IS FALSE -> NOT BEFORE
+        if(ctx.casualElse()!=null){
+            printer.printUnconditionalJump("else_"+jumpID);
+        }else{
+            printer.printUnconditionalJump("end_if_"+jumpID);
+        }
+        printer.printDefineLabel("if_"+jumpID);
+        for(B314Parser.InstructionContext instructionContext : ctx.instruction()){
+            LOG.trace("PCODE IF insert instruction "+instructionContext.getText());
+            visit(instructionContext);
+        }
+        printer.printUnconditionalJump("end_if_"+jumpID);
+        if(ctx.casualElse()!=null){
+            printer.printDefineLabel("else_"+jumpID);
+            visit(ctx.casualElse());
+        }
+        printer.printDefineLabel("end_if_"+jumpID);
+        return TypeForB314.NOTHING;
+    }
 
-        return super.visitIfInstr(ctx);
+    @Override
+    public Object visitCasualElse(B314Parser.CasualElseContext ctx) {
+        return super.visitCasualElse(ctx);
+    }
+
+    @Override
+    public Object visitWorldInstruction(B314Parser.WorldInstructionContext ctx) {
+        return super.visitWorldInstruction(ctx);
+    }
+
+    @Override
+    public Object visitWorldElse(B314Parser.WorldElseContext ctx) {
+        return super.visitWorldElse(ctx);
     }
 
     @Override
@@ -492,7 +534,27 @@ public PCodePrinter getPrinter(){
 
     @Override
     public Object visitIfInstrWorld(B314Parser.IfInstrWorldContext ctx) {
-        return super.visitIfInstrWorld(ctx);
+        int jumpID = (int) Math.random();
+        visit(ctx.exprD()); // EVALUATION OF CONDITION
+        printer.printNot();
+        printer.printFalseJump("if_"+jumpID); //JUMP IF BOOL ON STACK IS FALSE -> NOT BEFORE
+        if(ctx.worldElse()!=null){
+            printer.printUnconditionalJump("else_"+jumpID);
+        }else{
+            printer.printUnconditionalJump("end_if_"+jumpID);
+        }
+        printer.printDefineLabel("if_"+jumpID);
+        for(B314Parser.WorldInstructionContext worldInstructionContext : ctx.worldInstruction()){
+            LOG.trace("PCODE IF insert instruction "+worldInstructionContext.getText());
+            visit(worldInstructionContext);
+        }
+        printer.printUnconditionalJump("end_if_"+jumpID);
+        if(ctx.worldElse()!=null){
+            printer.printDefineLabel("else_"+jumpID);
+            visit(ctx.worldElse());
+        }
+        printer.printDefineLabel("end_if_"+jumpID);
+        return TypeForB314.NOTHING;
     }
 
     @Override

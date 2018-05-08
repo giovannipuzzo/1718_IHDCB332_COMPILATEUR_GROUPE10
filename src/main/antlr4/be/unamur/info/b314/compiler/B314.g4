@@ -25,13 +25,22 @@ worldInstruction:ifInstrWorld
 ;
 
 ifInstr:
- IF exprD THEN instruction+ (ELSE instruction+)? DONE;
+ IF exprD THEN instruction+ (casualElse)? DONE;
+
+casualElse:
+ELSE instruction+?
+;
+
 
 whileInstr:
 WHILE exprD DO instruction+ DONE;
 
 ifInstrWorld:
- IF exprD THEN worldInstruction+ (ELSE worldInstruction+)? DONE;
+ IF exprD THEN worldInstruction+ (worldElse)? DONE;
+
+worldElse:
+ELSE worldInstruction+
+;
 
 whileInstrWorld:
 WHILE exprD DO worldInstruction+ DONE;
