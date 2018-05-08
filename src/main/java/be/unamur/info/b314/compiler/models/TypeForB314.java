@@ -30,7 +30,7 @@ public class TypeForB314 extends Pushable{
         this.value = value;
     }
 
-public int getValue(){
+    public int getValue(){
         return value;
 }
     /**
@@ -55,7 +55,7 @@ public int getValue(){
         else
             throw new CompilationException("Wrong data type : "+type.getCanonicalName()+" is not a allowed type.");
     }
-public boolean isSameType(TypeForB314 type){
+    public boolean isSameType(TypeForB314 type){
         return (isInteger() && type.isInteger()) || (isBoolean() && type.isBoolean()) || (isSquare() && type.isSquare());
 }
     @Override

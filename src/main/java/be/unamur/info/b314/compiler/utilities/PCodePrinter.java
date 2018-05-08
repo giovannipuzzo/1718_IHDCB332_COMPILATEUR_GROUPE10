@@ -18,7 +18,7 @@ public class PCodePrinter {
 
         private final char representation;
 
-        private PCodeTypes(char r) {
+        PCodeTypes(char r) {
             representation = r;
         }
 

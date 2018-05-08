@@ -4,6 +4,10 @@ import org.antlr.v4.runtime.misc.ParseCancellationException;
 
 public class CompilationException extends ParseCancellationException {
 
+    public CompilationException(){
+        super();
+    }
+
     /**
      * Creates a new Exception of type CompilationException with a message.
      * @param message the cause of the Exception
