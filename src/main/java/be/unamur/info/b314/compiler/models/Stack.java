@@ -12,7 +12,7 @@ import java.util.ArrayList;
  * A Stack is a type and operator analyzer. It put on a stack each operator and each type, and then simplify the equation with operator priorities to obtain a final type.
  */
 public class Stack {
-    public static String[] operators ={
+    static String[] operators ={
             Properties.MODULO,
             Properties.DIVISION,
             Properties.MULTI,
@@ -170,4 +170,5 @@ public class Stack {
     private ArrayList<Pushable> stack() {
         return stack;
     }
+
 }

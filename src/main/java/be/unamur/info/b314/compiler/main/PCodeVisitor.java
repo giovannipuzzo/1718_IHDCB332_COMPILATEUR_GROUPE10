@@ -5,14 +5,11 @@ import be.unamur.info.b314.compiler.B314Parser;
 import be.unamur.info.b314.compiler.exception.CompilationException;
 import be.unamur.info.b314.compiler.models.Global;
 import be.unamur.info.b314.compiler.models.PCodeStack;
-import be.unamur.info.b314.compiler.models.Stack;
 import be.unamur.info.b314.compiler.models.TypeForB314;
 import be.unamur.info.b314.compiler.utilities.Operator;
 import be.unamur.info.b314.compiler.utilities.PCodePrinter;
 import be.unamur.info.b314.compiler.utilities.PrinterUtilities;
 import be.unamur.info.b314.compiler.utilities.Properties;
-import com.sun.org.apache.xpath.internal.operations.Bool;
-import javafx.print.Printer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -24,15 +21,19 @@ public class PCodeVisitor extends B314BaseVisitor<Object>{
 
     private final PCodePrinter printer;
     private Global scope;
+    private boolean storage;
     private static final Logger LOG = LoggerFactory.getLogger(PCodeVisitor.class);
 
 
-
+public PCodePrinter getPrinter(){
+    return printer;
+}
 
      PCodeVisitor(PCodePrinter printer, Global scope)
     {
         Objects.requireNonNull(printer);
         this.scope = scope;
+        storage=false;
         this.printer = printer;
     }
 
@@ -90,21 +91,20 @@ public class PCodeVisitor extends B314BaseVisitor<Object>{
         return TypeForB314.NOTHING;
     }
 
-
     @Override
-    public Object visitNameOfExprG(B314Parser.NameOfExprGContext ctx) {
+    public Object visitExprG(B314Parser.ExprGContext ctx) {
         String varName = ctx.ID().getSymbol().getText();
         Class type = scope.getType(varName);
-        LOG.trace("PCODE EXPRG for :"+varName+" as "+type);
+        LOG.trace("PCODE EXPRG for: "+varName+" as "+type);
         if(scope.isArray(varName)){
             ArrayList<Integer> sizes = scope.getSizeOfArray(varName);
-            LOG.trace(varName + "is an array of "+sizes.size()+" dimensions.");
+            LOG.trace(varName + " is an array of "+sizes.size()+" dimensions.");
             if(sizes.size() == 1 ){
-                printer.printLoadAdress(PrinterUtilities.getInstance().matchPCodeType(type),0, scope.getOffset(varName+"_0"));
+                PrinterUtilities.getInstance().printLoadExprG(printer,PrinterUtilities.getInstance().matchPCodeType(type), scope.getOffset(varName+"_0"), storage);
                 visit(ctx.exprD().get(0));
                 printer.printIndexedAdressComputation(1);
             }else if(sizes.size() == 2){
-                printer.printLoadAdress(PrinterUtilities.getInstance().matchPCodeType(type), 0, scope.getOffset(varName+"_0_0"));
+                PrinterUtilities.getInstance().printLoadExprG(printer,PrinterUtilities.getInstance().matchPCodeType(type), scope.getOffset(varName+"_0_0"), storage);
                 visit(ctx.exprD().get(0));
                 printer.printIndexedAdressComputation(sizes.get(1));
                 visit(ctx.exprD().get(1));
@@ -114,9 +114,58 @@ public class PCodeVisitor extends B314BaseVisitor<Object>{
             }
         }else{
             LOG.trace(varName+"is a not an array.");
-            printer.printLoadAdress(PrinterUtilities.getInstance().matchPCodeType(type), 0, scope.getOffset(varName));
-            printer.printIndexedAdressComputation(1);
+            PrinterUtilities.getInstance().printLoadExprG(printer,PrinterUtilities.getInstance().matchPCodeType(type), scope.getOffset(varName), storage);
         }
+        return TypeForB314.NOTHING;
+    }
+
+    @Override
+    public Object visitNameOfLatitude(B314Parser.NameOfLatitudeContext ctx) {
+        PrinterUtilities.getInstance().printLoadConstant(printer, PCodePrinter.PCodeTypes.Int , 0);
+        return TypeForB314.NOTHING;
+    }
+
+    @Override
+    public Object visitNameOfLongitude(B314Parser.NameOfLongitudeContext ctx) {
+        PrinterUtilities.getInstance().printLoadConstant(printer, PCodePrinter.PCodeTypes.Int , 1);
+        return TypeForB314.NOTHING;
+    }
+
+    @Override
+    public Object visitNameOfGridSize(B314Parser.NameOfGridSizeContext ctx) {
+        PrinterUtilities.getInstance().printLoadConstant(printer, PCodePrinter.PCodeTypes.Int , 2);
+        return TypeForB314.NOTHING;
+    }
+
+    @Override
+    public Object visitNameOfAmmoOrUsableCount(B314Parser.NameOfAmmoOrUsableCountContext ctx) {
+        if(ctx.AMMO()!=null){
+            PrinterUtilities.getInstance().printLoadConstant(printer, PCodePrinter.PCodeTypes.Int , 5); //AMMO COUNT
+        }else{
+            String counter = ctx.usable().getChild(0).getText();
+            switch (counter){
+                case "map":
+                    PrinterUtilities.getInstance().printLoadConstant(printer, PCodePrinter.PCodeTypes.Int , 3);
+                    break;
+                case "radio":
+                    PrinterUtilities.getInstance().printLoadConstant(printer, PCodePrinter.PCodeTypes.Int , 4);
+                    break;
+                case "fruits":
+                    PrinterUtilities.getInstance().printLoadConstant(printer, PCodePrinter.PCodeTypes.Int , 6);
+                    break;
+                case "soda":
+                    PrinterUtilities.getInstance().printLoadConstant(printer, PCodePrinter.PCodeTypes.Int , 7);
+                    break;
+                default:
+                        throw new CompilationException("Invalid counter for "+counter);
+            }
+        }
+        return TypeForB314.NOTHING;
+    }
+
+    @Override
+    public Object visitNameOfLife(B314Parser.NameOfLifeContext ctx) {
+        PrinterUtilities.getInstance().printLoadConstant(printer, PCodePrinter.PCodeTypes.Int , 8);
         return TypeForB314.NOTHING;
     }
 
@@ -311,12 +360,11 @@ public class PCodeVisitor extends B314BaseVisitor<Object>{
     @Override
     public Object visitExprD(B314Parser.ExprDContext ctx) {
 
-        visitExprDWithStack(ctx, new PCodeStack());
+        visitExprDWithStack(ctx, new PCodeStack(this), true);
         return TypeForB314.NOTHING;
     }
 
-    private void visitExprDWithStack(B314Parser.ExprDContext ctx, PCodeStack stack) {
-
+    private void visitExprDWithStack(B314Parser.ExprDContext ctx, PCodeStack stack, boolean first) {
         //FIRST WE CHECK THE SIMPLE TYPES
 
         Object t=null;
@@ -341,19 +389,16 @@ public class PCodeVisitor extends B314BaseVisitor<Object>{
             t =  ctx.exprG();
         }
         //CASE FUNCTION
-        if(ctx.ID() != null && ctx.LPAREN() != null && ctx.RPAREN() != null){
-            LOG.trace("Assumed function: "+ctx.ID());
-            for(B314Parser.ExprDFuncVarContext exprDFuncVarContext : ctx.exprDFuncVar()){
-                super.visit(exprDFuncVarContext);
-            }
-            t =  new TypeForB314(scope.getFuncType(ctx.ID().getText()));
+        if(ctx.fctCall() != null){
+            LOG.trace("Function call here "+ctx.fctCall().ID().getText());
+            t=ctx.fctCall();
         }
         int idx = 0;
 
         //CASE PARENTHESES
-        if(ctx.LPAREN() != null && ctx.RPAREN()!= null && ctx.ID() == null){
+        if(ctx.LPAREN() != null && ctx.RPAREN()!= null){
             LOG.trace("Descending into parentheses: "+ ctx.exprD(0).getText());
-            visitExprDWithStack(ctx.exprD(0), stack);
+            visitExprDWithStack(ctx.exprD(0), new PCodeStack(this), true);
             idx++;//offset as the parentheses have already been executed
         }
         if(t!=null) {
@@ -366,38 +411,35 @@ public class PCodeVisitor extends B314BaseVisitor<Object>{
         if(ctx.operation()!= null){
             LOG.trace("PCODE put "+ctx.operation().getText());
             stack.addOperator(new Operator(ctx.operation().getText()));
-             visitExprDWithStack(ctx.exprD(idx), stack);
+             visitExprDWithStack(ctx.exprD(idx), stack, false);
         }
 
 
         if(ctx.operator()!= null){
             LOG.trace("PCODE put "+ctx.operator().getText());
             stack.addOperator(new Operator(ctx.operator().getText()));
-            visitExprDWithStack(ctx.exprD(idx), stack);
+            visitExprDWithStack(ctx.exprD(idx), stack, false);
         }
 
 
         if(ctx.operator()==null && ctx.operation() == null){
             LOG.trace("Last type: "+t);
         }
-
-        /*if(t==null) {
-            throw new CompilationException("No compatible type for exprD.");
-        }else{
-        }*/
-
-        stack.decompose();
-
+        if(first) {
+            stack.decompose();
+        }
     }
 
     @Override
     public Object visitNameOfTrue(B314Parser.NameOfTrueContext ctx) {
-        return new TypeForB314(Boolean.class, 1);
+        printer.printLoadConstant(PCodePrinter.PCodeTypes.Bool, 1);
+        return null;
     }
 
     @Override
     public Object visitNameOfFalse(B314Parser.NameOfFalseContext ctx) {
-        return new TypeForB314(Boolean.class, 0);
+        printer.printLoadConstant(PCodePrinter.PCodeTypes.Bool, 0);
+        return null;
     }
 
     @Override
@@ -408,11 +450,32 @@ public class PCodeVisitor extends B314BaseVisitor<Object>{
                 value = -value;
             }
             LOG.trace("Analyzed PCODE integer as "+value);
-            return new TypeForB314(Integer.class, value);
+            printer.printLoadConstant(PCodePrinter.PCodeTypes.Int, value);
+            return null;
         }catch (NumberFormatException e){
             throw new CompilationException("Invalid format for integer: "+ctx.POSITIVE().getText());
         }
     }
 
+    @Override
+    public Object visitNameOfSet(B314Parser.NameOfSetContext ctx) {
+        storage=true;
+        visit(ctx.exprG());
+        storage=false;
+        visit(ctx.exprD());
+        String name = ctx.exprG().getChild(0).getText();
+        LOG.trace("PCODE will store in "+name);
+        printer.printStore(PrinterUtilities.getInstance().matchPCodeType(scope.getType(name)));
+        return TypeForB314.NOTHING;
+    }
 
+    @Override
+    public Object visitFctCall(B314Parser.FctCallContext ctx) {
+        for(B314Parser.ExprDContext exprDContext : ctx.exprD()){
+            visit(exprDContext);
+        }
+        printer.printMarkStack(0);
+        printer.printCallUserProcedure(ctx.exprD().size(), ctx.ID().getText());
+        return super.visitFctCall(ctx);
+    }
 }

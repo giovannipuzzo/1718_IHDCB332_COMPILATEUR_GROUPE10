@@ -194,4 +194,17 @@ public class PrinterUtilities {
         printer.printComments("END Function "+name);
         printer.printDefineLabel("after"+name);
     }
+
+    public void printLoadExprG(PCodePrinter printer, PCodePrinter.PCodeTypes pCodeTypes, int offset, boolean storage) {
+        if(storage){
+            printer.printLoadAdress(pCodeTypes, 0, offset+PARAMETERS);
+        }else{
+            printer.printLoad(pCodeTypes, 0, offset+PARAMETERS);
+
+        }
+    }
+
+    public void printLoadConstant(PCodePrinter printer, PCodePrinter.PCodeTypes pCodeTypes, int offset){
+        printer.printLoad(pCodeTypes, 0, offset);
+    }
 }

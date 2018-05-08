@@ -80,13 +80,16 @@ array : scalar LBRACKET POSITIVE (COMMA POSITIVE)? RBRACKET;
 //[12, 51, 13 ,555]
 varDecl : ID AS type;
 
-exprDFuncVar : exprD
-;
 
-exprD : (exprEnt | exprCase | exprG | ID LPAREN( exprDFuncVar (COMMA exprDFuncVar)*)? RPAREN //Function or Variable, not array
-| LPAREN exprD RPAREN | exprBool)
-((operation | operator) exprD)?
+exprD : (exprEnt
+    | exprCase
+    | exprG
+    | fctCall //Function or Variable, not array
+    | LPAREN exprD RPAREN
+    | exprBool)((operation | operator) exprD)?
 ;
+fctCall:
+ID LPAREN( exprD (COMMA exprD)*)? RPAREN;
 
 exprEnt : (MINUS)? POSITIVE #Num
 | LATITUDE #NameOfLatitude
@@ -135,8 +138,8 @@ rcase : DIRT #NameOfDirt
 | VINES #NameOfVines
 ;
 
-exprG : ID #NameOfID
-| ID LBRACKET exprD(COMMA exprD)? RBRACKET #NameOfExprG
+exprG : ID
+| ID LBRACKET exprD(COMMA exprD)? RBRACKET
 ;
 
 action : MOVE direction #NameOfMoveDirection

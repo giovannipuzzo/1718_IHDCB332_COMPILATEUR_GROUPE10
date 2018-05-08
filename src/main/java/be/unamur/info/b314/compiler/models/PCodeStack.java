@@ -1,18 +1,23 @@
 package be.unamur.info.b314.compiler.models;
 
+import be.unamur.info.b314.compiler.main.PCodeVisitor;
 import be.unamur.info.b314.compiler.utilities.Operator;
+import be.unamur.info.b314.compiler.utilities.PCodePrinter;
 import be.unamur.info.b314.compiler.utilities.Properties;
+import org.antlr.v4.runtime.tree.ParseTree;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.util.ArrayList;
 
 public class PCodeStack {
-    public static String[] operators = Stack.operators;
+    private static String[] operators = Stack.operators;
     private static final Logger LOG = LoggerFactory.getLogger(PCodeStack.class);
-
+    private PCodeVisitor pCodeVisitor;
+    private int index;
     private ArrayList<Object> stack;
-    public PCodeStack(){
+    public PCodeStack(PCodeVisitor pCodeVisitor){
+        this.pCodeVisitor=pCodeVisitor;
         stack = new ArrayList<>();
     }
 
@@ -26,36 +31,55 @@ public class PCodeStack {
     public void decompose(){
         LOG.trace("DECOMPOSE PCODE CALLED. CONTAINED IN STACK: "+stack);
         for (String s : operators) {
-            int index = 0;
+            index = 0;
             while( index < stack.size()){
                 if(stack.get(index).toString().equals(s)){
+                    LOG.trace("Match at index "+index);
                     LOG.trace("Stack before operator "+s+" "+stack);
                     switch (s){
                         case Properties.MODULO:
+                            processAndRemove();
+                            pCodeVisitor.getPrinter().printMod(PCodePrinter.PCodeTypes.Int);
+                            break;
                         case Properties.DIVISION:
+                            processAndRemove();
+                            pCodeVisitor.getPrinter().printDiv(PCodePrinter.PCodeTypes.Int);
+                            break;
                         case Properties.MULTI:
+                            processAndRemove();
+                            pCodeVisitor.getPrinter().printMul(PCodePrinter.PCodeTypes.Int);
+                            break;
                         case Properties.MINUS:
+                            processAndRemove();
+                            pCodeVisitor.getPrinter().printSub(PCodePrinter.PCodeTypes.Int);
+                            break;
                         case Properties.PLUS:
-                            stack.remove(index);
-                            stack.remove(index);
+                            processAndRemove();
+                            pCodeVisitor.getPrinter().printAdd(PCodePrinter.PCodeTypes.Int);
                             break;
                         case Properties.GREATERTHAN:
+                            processAndRemove();
+                            pCodeVisitor.getPrinter().printGreather(PCodePrinter.PCodeTypes.Int);
+                            break;
                         case Properties.LESSTHAN:
-                            stack.remove(index);
-                            stack.remove(index);
+                            processAndRemove();
+                            pCodeVisitor.getPrinter().printLess(PCodePrinter.PCodeTypes.Int);
                             break;
                         case Properties.EQUALS:
-                            stack.remove(index);
-                            stack.remove(index);
+                            processAndRemove();
+                            pCodeVisitor.getPrinter().printEqualsValues(PCodePrinter.PCodeTypes.Int);
                             break;
                         case Properties.OR:
+                            processAndRemove();
+                            pCodeVisitor.getPrinter().printOr();
+                            break;
                         case Properties.AND:
-                            stack.remove(index);
-                            stack.remove(index);
+                            processAndRemove();
+                            pCodeVisitor.getPrinter().printAnd();
                             break;
                         case Properties.NOT:
-                            stack.remove(index);
-                            stack.remove(index);
+                            pCodeVisitor.getPrinter().printNot();
+                            processAndRemove();
                             break;
 
                     }
@@ -65,6 +89,41 @@ public class PCodeStack {
                 }
 
 
+            }
+        }/*
+        if(stack.size()>0){
+            LOG.trace("STACK CONTAINED: "+stack);
+            decompose();
+        }*/
+    }
+
+    private void processAndRemove() {
+        if(index > 0 && stack.size() > index +1 && !(stack.get(index-1) instanceof  Operator) && !(stack.get(index+1) instanceof  Operator)){
+            pCodeVisitor.visit((ParseTree) stack.get(index-1));
+            pCodeVisitor.visit((ParseTree) stack.get(index+1));
+            stack.remove(index-1);
+            stack.remove(index-1);
+            stack.remove(index-1);
+            index--;
+        }else{
+            if(stack.size()> index+1 && ! (stack.get(index+1) instanceof  Operator)){
+                pCodeVisitor.visit((ParseTree) stack.get(index+1));
+                stack.remove(index);
+                stack.remove(index);
+            }
+            else{
+                if(stack.size()==1){
+                    stack.remove(index);
+                }else {
+                    if(index==0 && (stack.get(index+1)) instanceof Operator && (stack.get(index) instanceof  Operator)){
+                        stack.remove(index);
+                    }else {
+                        pCodeVisitor.visit((ParseTree) stack.get(index - 1));
+                        stack.remove(index - 1);
+                        stack.remove(index - 1);
+                        index--;
+                    }
+                }
             }
         }
     }

@@ -104,19 +104,19 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
              t =  visit(ctx.exprG());
         }
         //CASE FUNCTION
-        if(ctx.ID() != null && ctx.LPAREN() != null && ctx.RPAREN() != null){
-            LOG.trace("Assumed function: "+ctx.ID());
+        if(ctx.fctCall() != null){
+            LOG.trace("Assumed function "+ctx.fctCall().ID());
             int i=0;
-            for(B314Parser.ExprDFuncVarContext exprDFuncVarContext : ctx.exprDFuncVar()){
-                scope.validFunctionParameter(super.visit(exprDFuncVarContext), i, ctx.ID().getText());
+            for(B314Parser.ExprDContext exprDContext : ctx.fctCall().exprD()){
+                scope.validFunctionParameter(visitExprDWithStack(exprDContext, new Stack()), i, ctx.fctCall().ID().getText());
                 i++;
             }
-             t =  new TypeForB314(scope.getFuncType(ctx.ID().getText()));
+            t= new TypeForB314(scope.getFuncType(ctx.fctCall().ID().getText()));
         }
         int idx = 0;
 
         //CASE PARENTHESES
-        if(ctx.LPAREN() != null && ctx.RPAREN()!= null && ctx.ID() == null){
+        if(ctx.LPAREN() != null && ctx.RPAREN()!= null){
             LOG.trace("Descending into parentheses: "+ ctx.exprD(0).getText());
             t =visitExprDWithStack(ctx.exprD(0), new Stack());
             idx++;//offset as the parentheses have already been executed
@@ -166,7 +166,7 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
     }
 
     @Override
-    public TypeForB314 visitNameOfExprG(B314Parser.NameOfExprGContext ctx) {
+    public TypeForB314 visitExprG(B314Parser.ExprGContext ctx) {
         //TODO check if position in table is good
         String varName = ctx.ID().toString();
         Class varType = this.scope.getType(varName);
@@ -377,11 +377,6 @@ public class TypeVisitor extends B314BaseVisitor<TypeForB314> {
         return new TypeForB314(Integer.class);
     }
 
-    @Override
-    public TypeForB314 visitNameOfID(B314Parser.NameOfIDContext ctx) {
-        LOG.trace("Found usage of "+ctx.ID()+" -> will now search it's type.");
-        return new TypeForB314(scope.getType(ctx.ID().toString()));
-    }
 
     @Override
     public TypeForB314 visitFctDecl(B314Parser.FctDeclContext ctx) {
