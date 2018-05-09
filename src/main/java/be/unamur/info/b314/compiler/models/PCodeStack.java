@@ -18,10 +18,12 @@ public class PCodeStack {
     private static final Logger LOG = LoggerFactory.getLogger(PCodeStack.class);
     private PCodeVisitor pCodeVisitor;
     private int index;
+    private boolean invert;
     private ArrayList<Object> stack;
     public PCodeStack(PCodeVisitor pCodeVisitor){
         this.pCodeVisitor=pCodeVisitor;
         stack = new ArrayList<>();
+        invert=false;
     }
 
     /**
@@ -44,13 +46,13 @@ public class PCodeStack {
      * Prints the different PCode instructions in the correct order, depending on operation priorities.
      */
     public void decompose(){
-        LOG.trace("DECOMPOSE PCODE CALLED. CONTAINED IN STACK: "+stack);
+        LOG.trace("DECOMPOSE PCODE CALLED. CONTAINED IN STACK: "+listToString(stack));
         for (String s : operators) {
             index = 0;
             while( index < stack.size()){
                 if(stack.get(index).toString().equals(s)){
                     LOG.trace("Match at index "+index);
-                    LOG.trace("Stack before operator "+s+" "+stack);
+                    LOG.trace("Stack before operator '"+s+"': "+listToString(stack));
                     switch (s){
                         case Properties.MODULO:
                             processAndRemove();
@@ -74,11 +76,17 @@ public class PCodeStack {
                             break;
                         case Properties.GREATERTHAN:
                             processAndRemove();
-                            pCodeVisitor.getPrinter().printGreather(PCodePrinter.PCodeTypes.Int);
+                            if(invert)
+                                pCodeVisitor.getPrinter().printLess(PCodePrinter.PCodeTypes.Int);
+                            else
+                                pCodeVisitor.getPrinter().printGreather(PCodePrinter.PCodeTypes.Int);
                             break;
                         case Properties.LESSTHAN:
                             processAndRemove();
-                            pCodeVisitor.getPrinter().printLess(PCodePrinter.PCodeTypes.Int);
+                            if(invert)
+                                pCodeVisitor.getPrinter().printGreather(PCodePrinter.PCodeTypes.Int);
+                            else
+                                pCodeVisitor.getPrinter().printLess(PCodePrinter.PCodeTypes.Int);
                             break;
                         case Properties.EQUALS:
                             processAndRemove();
@@ -98,7 +106,8 @@ public class PCodeStack {
                             break;
 
                     }
-                    LOG.trace("Stack after: "+stack);
+                    invert=false;
+                    LOG.trace("Stack after: "+listToString(stack));
                 }else {
                     index++;
                 }
@@ -117,6 +126,7 @@ public class PCodeStack {
      */
     private void processAndRemove() {
         if(index > 0 && stack.size() > index +1 && !(stack.get(index-1) instanceof  Operator) && !(stack.get(index+1) instanceof  Operator)){
+            LOG.trace("case A: x oper y");
             pCodeVisitor.visit((ParseTree) stack.get(index-1));
             pCodeVisitor.visit((ParseTree) stack.get(index+1));
             stack.remove(index-1);
@@ -125,20 +135,26 @@ public class PCodeStack {
             index--;
         }else{
             if(stack.size()> index+1 && ! (stack.get(index+1) instanceof  Operator)){
+                LOG.trace("case B: oper y");
                 pCodeVisitor.visit((ParseTree) stack.get(index+1));
                 stack.remove(index);
                 stack.remove(index);
             }
             else{
                 if(stack.size()==1){
+                    LOG.trace("case C: oper");
                     stack.remove(index);
                 }else {
                     if(index==0 && (stack.get(index+1)) instanceof Operator && (stack.get(index) instanceof  Operator)){
+                        LOG.trace("case D: ->oper oper");
                         stack.remove(index);
                     }else {
                         if(index > 0 && index+1 == stack.size() && (stack.get(index)instanceof  Operator) && (stack.get(index-1) instanceof Operator)){
+                            LOG.trace("case E: oper oper<-");
                             stack.remove(index);
                         }else {
+                            LOG.trace("case F: x oper");
+                            invert=true;
                             pCodeVisitor.visit((ParseTree) stack.get(index - 1));
                             stack.remove(index - 1);
                             stack.remove(index - 1);
@@ -148,6 +164,28 @@ public class PCodeStack {
                 }
             }
         }
+    }
+
+    /**
+     * Print the ArrayList on a more understandable way
+     * @param list the list to print (of Operators and ParseTree)
+     * @return the string containing the list of all the elements of the ArrayList
+     */
+    public String listToString(ArrayList<Object> list) {
+        StringBuilder stringBuilder = new StringBuilder();
+        for (Object o: list) {
+            if(o instanceof Operator){
+                stringBuilder.append(o.toString());
+            }else{
+                if(o instanceof ParseTree){
+                    stringBuilder.append(((ParseTree)o).getText());
+                }else{
+                    stringBuilder.append("?????"+o.toString()+"?????");
+                }
+            }
+            stringBuilder.append(" ");
+        }
+        return stringBuilder.toString();
     }
 
 }

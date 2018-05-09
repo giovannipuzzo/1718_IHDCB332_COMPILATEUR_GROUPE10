@@ -418,7 +418,7 @@ public PCodePrinter getPrinter(){
         }
         if(t!=null) {
             stack.addElement(t);
-            LOG.trace("Put " + t + " in stack.");
+            LOG.trace("Put " + t.getText() + " in stack.");
         }else{
             LOG.trace("No null added. Let's see what we have after.");
         }
@@ -437,8 +437,8 @@ public PCodePrinter getPrinter(){
         }
 
 
-        if(ctx.operator()==null && ctx.operation() == null){
-            LOG.trace("Last type: "+t);
+        if(ctx.operator()==null && ctx.operation() == null && t != null){
+            LOG.trace("Last type: "+t.getText());
         }
         if(first) {
             stack.decompose();

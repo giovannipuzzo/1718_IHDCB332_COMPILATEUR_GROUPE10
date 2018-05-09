@@ -211,7 +211,7 @@ public class PCodePrinter {
         writer.printf("equ %s", type.representation).println();
     }
     /**
-     * Check if the first value on the stack is smaller than the second (remove them) and push the result on the stack
+     * Check if the value on the stack -1 is smaller than the value on the top of the stack (remove them) and push the result on the stack
      * @param type the type of the comparison
      */
     public void printLess(PCodeTypes type) {
@@ -220,7 +220,7 @@ public class PCodePrinter {
     }
 
     /**
-     * Check if the first value on the stack is bigger than the second (remove them) and push the result on the stack
+     * Check if the value on the stack -1 is bigger than the value on the top of the stack (remove them) and push the result on the stack
      * @param type the type of the comparison
      */
     public void printGreather(PCodeTypes type) {

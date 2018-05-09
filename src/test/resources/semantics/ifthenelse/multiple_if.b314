@@ -40,13 +40,13 @@ if graal is east then
   if not true or false then
   next  move west
  done
- if 42 < - 2 then
+ if 42 < (- 2) then
  next move west
  done
- if  -1 > 1 then
+ if  - 1 > 1 then
  next move west
  done
- if  -2 = 2 then
+ if  - 2 = 2 then
  next move west
  done
  next do nothing
