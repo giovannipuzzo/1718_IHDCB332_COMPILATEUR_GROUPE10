@@ -1,0 +1,25 @@
+/*
+
+0
+
+0,0,0
+
+0,0,0,0,0
+*/
+declare and retain
+        a as boolean;
+    func as function():boolean
+        declare local
+        b as boolean;
+        do
+             set b to true
+        return b
+        done
+    when your turn
+    by default
+        do
+            if func() then
+             next do nothing
+            done
+                next move north
+         done

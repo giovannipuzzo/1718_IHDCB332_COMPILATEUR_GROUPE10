@@ -2,8 +2,8 @@ package be.unamur.info.b314.compiler.utilities;
 
 import be.unamur.info.b314.compiler.exception.CompilationException;
 import be.unamur.info.b314.compiler.models.Global;
+import be.unamur.info.b314.compiler.models.Scope;
 import be.unamur.info.b314.compiler.models.Square;
-import be.unamur.info.b314.compiler.models.TypeForB314;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -14,7 +14,6 @@ import java.util.ArrayList;
  */
 public class PrinterUtilities {
     private static boolean content = false;
-    private final int PARAMETERS = 99;
     private static PrinterUtilities instance = new PrinterUtilities();
     private static final Logger LOG = LoggerFactory.getLogger(PrinterUtilities.class);
     public static PrinterUtilities getInstance () {
@@ -51,11 +50,11 @@ public class PrinterUtilities {
 99 nearby[8 , 8 ] (la valeur correspond au type de case, comme spécifié à la Section 5.3.2)
 
  */
-    public void beginProgram(PCodePrinter printer){
+    public void beginProgram(PCodePrinter printer, Scope scope){
         printer.printComments("BEGIN PROGRAM");
         printer.printComments("Initialization");
-        printer.printSetStackPointer(PARAMETERS);
-        for(int i=0;i<PARAMETERS;i++){
+        printer.printSetStackPointer(scope.getPARAMETERS_OFFSET());
+        for(int i=0;i<scope.getPARAMETERS_OFFSET();i++){
             if(i < 9){
                 printer.printLoadAdress(PCodePrinter.PCodeTypes.Int, 0, i);
                 //printer.printRead();
@@ -102,6 +101,8 @@ public class PrinterUtilities {
             return PCodePrinter.PCodeTypes.Adr;
         }else if(c.equals(Integer.class)){
             return PCodePrinter.PCodeTypes.Int;
+        }else if(c.equals(Void.class)){
+            return null;
         }else{
             throw new CompilationException("PCODE Unknown type: "+c);
         }
@@ -109,13 +110,12 @@ public class PrinterUtilities {
 
 
     public void printStackSize(int symbolTableSize, PCodePrinter printer, String name) {
-        printer.printComments("Initial size of "+PARAMETERS);
         printer.printComments("Scopes of "+name+" -> size "+symbolTableSize);
-        printer.printSetStackPointer(PARAMETERS+symbolTableSize);
+        printer.printSetStackPointer(symbolTableSize);
     }
 
     private void printSingleVariable (PCodePrinter printer, PCodePrinter.PCodeTypes type, int pos) {
-        printer.printLoadAdress(type, 0, pos+PARAMETERS);
+        printer.printLoadAdress(type, 0, pos);
         printer.printLoadConstant(type, 0);
         printer.printStore(type);
     }
@@ -129,19 +129,11 @@ public class PrinterUtilities {
     public void printVariableDeclaration(String var, Global scope, PCodePrinter printer) {
         LOG.trace("PCODE now processing "+var);
         Class varType = scope.getType(var);
-        if(varType.equals(Integer.class)){
-            printVariableDeclarationPcode(var, scope, printer, PCodePrinter.PCodeTypes.Int);
-        }
-        if(varType.equals(Boolean.class)){
-            printVariableDeclarationPcode(var, scope, printer, PCodePrinter.PCodeTypes.Bool);
-        }
-        if(varType.equals(Square.class)){
-            printVariableDeclarationPcode(var, scope, printer, PCodePrinter.PCodeTypes.Adr);
-        }
+        printVariableDeclarationPcode(var, scope, printer, matchPCodeType(varType));
     }
 
     private void printVariableDeclarationPcode(String var, Global scope, PCodePrinter printer, PCodePrinter.PCodeTypes type) {
-        LOG.trace("PCODE is integer");
+        LOG.trace("PCODE is "+type);
         if(scope.isArray(var)){
             ArrayList<Integer> size = scope.getSizeOfArray(var);
             if(size.size()==1){
@@ -177,21 +169,21 @@ public class PrinterUtilities {
     }
 
     public void printtFunctionHeader(PCodePrinter printer, String name) {
-        printer.printUnconditionalJump("after"+name);
+        printer.printUnconditionalJump("end_function_"+name);
         printer.printComments("START Function "+name);
-        printer.printDefineLabel(name);
+        printer.printDefineLabel("function_"+name);
     }
 
     public void printFunctionFooter(PCodePrinter printer, String name) {
         printer.printComments("END Function "+name);
-        printer.printDefineLabel("after"+name);
+        printer.printDefineLabel("end_function_"+name);
     }
 
     public void printLoadExprG(PCodePrinter printer, PCodePrinter.PCodeTypes pCodeTypes, int offset, boolean storage) {
         if(storage){
-            printer.printLoadAdress(pCodeTypes, 0, offset+PARAMETERS);
+            printer.printLoadAdress(pCodeTypes, 0, offset);
         }else{
-            printer.printLoad(pCodeTypes, 0, offset+PARAMETERS);
+            printer.printLoad(pCodeTypes, 0, offset);
 
         }
     }

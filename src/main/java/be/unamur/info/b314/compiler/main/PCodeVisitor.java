@@ -48,7 +48,7 @@ public PCodePrinter getPrinter(){
     @Override
     public Object visitWorld(B314Parser.WorldContext ctx) {
         LOG.trace(Properties.PCODE+"World declaration");
-        PrinterUtilities.getInstance().beginProgram(printer);
+        PrinterUtilities.getInstance().beginProgram(printer, scope);
         PrinterUtilities.getInstance().printStackSize(scope.getSymbolTableSize(), printer, "Global");
         super.visitWorld(ctx);
         PrinterUtilities.getInstance().endProgram(printer);
@@ -58,7 +58,7 @@ public PCodePrinter getPrinter(){
     @Override
     public Object visitStrategy(B314Parser.StrategyContext ctx) {
         LOG.trace(Properties.PCODE+"Strategy declaration");
-        PrinterUtilities.getInstance().beginProgram(printer);
+        PrinterUtilities.getInstance().beginProgram(printer, scope);
         PrinterUtilities.getInstance().printStackSize(scope.getSymbolTableSize(), printer, "Global");
         super.visitStrategy(ctx);
         PrinterUtilities.getInstance().endProgram(printer);
@@ -69,17 +69,25 @@ public PCodePrinter getPrinter(){
     public Object visitFctDecl(B314Parser.FctDeclContext ctx) {
         String name = ctx.ID().getText();
         PrinterUtilities.getInstance().printtFunctionHeader(printer, name);
+        PrinterUtilities.getInstance().printStackSize(scope.getSymbolTableSize(), printer, "Global");
         scope.loadFunctionScope(name);
         PrinterUtilities.getInstance().printStackSize(scope.getSymbolTableSize(), printer, name);
-        super.visitFctDecl(ctx);
+        //PrinterUtilities.getInstance().printRawStackSize(scope.getSymbolTableSize(), printer, name);
+        for(B314Parser.VarFuncDeclContext varFuncDeclContext : ctx.varFuncDecl()){
+            visit(varFuncDeclContext);
+        }
+        for(B314Parser.InstructionContext instructionContext: ctx.instruction()){
+            visit(instructionContext);
+        }
         scope.unloadFunctionScope(name);
         if(ctx.VOID() == null){
-            printer.printReturnFromProcedure();
-        }else{
+            visit(ctx.exprD());
             printer.printReturnFromFunction();
+        }else{
+            printer.printReturnFromProcedure();
         }
         PrinterUtilities.getInstance().printFunctionFooter(printer, name);
-        return TypeForB314.NOTHING;
+        return PrinterUtilities.getInstance().matchPCodeType(scope.getFuncType(name));
     }
 
         @Override
@@ -497,8 +505,8 @@ public PCodePrinter getPrinter(){
             visit(exprDContext);
         }
         printer.printMarkStack(0);
-        printer.printCallUserProcedure(ctx.exprD().size(), ctx.ID().getText());
-        return super.visitFctCall(ctx);
+        printer.printCallUserProcedure(ctx.exprD().size(), "function_"+ctx.ID().getText());
+        return PrinterUtilities.getInstance().matchPCodeType(scope.getFuncType(ctx.ID().getText()));
     }
 
     @Override

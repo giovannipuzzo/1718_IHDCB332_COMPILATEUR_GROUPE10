@@ -224,9 +224,9 @@ public class Global extends Scope{
     @Override
     public int getSymbolTableSize() {
         if(isInSubScope()){
-            return super.getSymbolTableSize()+current.getSymbolTableSize()-1;
+            return super.getSymbolTableSize()+current.getSymbolTableSize()-1+getPARAMETERS_OFFSET();
         }else{
-            return super.getSymbolTableSize();
+            return super.getSymbolTableSize()+getPARAMETERS_OFFSET();
         }
     }
 
@@ -234,9 +234,9 @@ public class Global extends Scope{
     public int getOffset(String var) {
         if(isInSubScope() && current.isDefined(var)) {
             LOG.trace("In subscope : "+current.getOffset(var)+" + "+super.getSymbolTableSize());
-            return current.getOffset(var)+super.getSymbolTableSize()-1;
+            return current.getOffset(var)+super.getSymbolTableSize()-1+getPARAMETERS_OFFSET();
         }else{
-            return super.getOffset(var);
+            return super.getOffset(var)+getPARAMETERS_OFFSET();
         }
     }
 

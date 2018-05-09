@@ -20,6 +20,7 @@ public class Scope {
     private Map<Integer, TypeForB314> signature;
     private Map<String,Class> typeTable;
     private Map<String,ArrayList<Integer>>  sizeOfArray;
+    private final int PARAMETERS_OFFSET = 99;
 
     /**
      * Create an empty scope
@@ -31,6 +32,11 @@ public class Scope {
         this.signature = new HashMap<>();
         this.current = 0;
         this.sign_index = 0;
+    }
+
+
+    public int getPARAMETERS_OFFSET(){
+        return PARAMETERS_OFFSET;
     }
 
     /**

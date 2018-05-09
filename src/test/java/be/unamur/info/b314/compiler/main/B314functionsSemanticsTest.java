@@ -51,5 +51,9 @@ public class B314functionsSemanticsTest {
     public void testfunctions_integer_function_without_local_var() throws Exception{
         CompilerTestHelper.testSemanticsAllSameOutput(testFolder,"/semantics/functions/integer_function_without_local_var.b314",suffix+"integer_function_without_local_var", true, "0"  );
     }
+    @Test
+    public void testfunctions_integer_function_local_var() throws Exception{
+        CompilerTestHelper.testSemanticsAllSameOutput(testFolder,"/semantics/functions/integer_function_local.b314",suffix+"integer_function_local", true, "0"  );
+    }
 
 }
