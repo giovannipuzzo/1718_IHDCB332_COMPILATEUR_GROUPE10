@@ -115,21 +115,33 @@ public PCodePrinter getPrinter(){
         printer.printDefineLabel("end_when_"+name);
         return TypeForB314.NOTHING;
     }
-
+    @Override
+    public Object visitNameOfSet(B314Parser.NameOfSetContext ctx) {
+        storage=true;
+        Object o = visit(ctx.exprG());
+        storage=false;
+        visit(ctx.exprD());
+        String name = ctx.exprG().getChild(0).getText();
+        LOG.trace("PCODE will store in "+name);
+        printer.printStore(PrinterUtilities.getInstance().matchPCodeType(scope.getType(name)));
+        return o;
+    }
     @Override
     public Object visitExprG(B314Parser.ExprGContext ctx) {
         String varName = ctx.ID().getSymbol().getText();
         Class type = scope.getType(varName);
-        LOG.trace("PCODE EXPRG for: "+varName+" as "+type);
+        LOG.trace("PCODE EXPRG for: "+varName+" as "+type+" and storage is "+storage);
         if(scope.isArray(varName)){
             ArrayList<Integer> sizes = scope.getSizeOfArray(varName);
             LOG.trace(varName + " is an array of "+sizes.size()+" dimensions.");
             if(sizes.size() == 1 ){
                 PrinterUtilities.getInstance().printLoadExprG(printer,PrinterUtilities.getInstance().matchPCodeType(type), scope.getOffset(varName+"_0"), storage);
+                storage=false;
                 visit(ctx.exprD().get(0));
                 printer.printIndexedAdressComputation(1);
             }else if(sizes.size() == 2){
                 PrinterUtilities.getInstance().printLoadExprG(printer,PrinterUtilities.getInstance().matchPCodeType(type), scope.getOffset(varName+"_0_0"), storage);
+                storage=false;
                 visit(ctx.exprD().get(0));
                 printer.printIndexedAdressComputation(sizes.get(1));
                 visit(ctx.exprD().get(1));
@@ -497,17 +509,7 @@ public PCodePrinter getPrinter(){
         }
     }
 
-    @Override
-    public Object visitNameOfSet(B314Parser.NameOfSetContext ctx) {
-        storage=true;
-        Object o = visit(ctx.exprG());
-        storage=false;
-        visit(ctx.exprD());
-        String name = ctx.exprG().getChild(0).getText();
-        LOG.trace("PCODE will store in "+name);
-        printer.printStore(PrinterUtilities.getInstance().matchPCodeType(scope.getType(name)));
-        return o;
-    }
+
 
 
 

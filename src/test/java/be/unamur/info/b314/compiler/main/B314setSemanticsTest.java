@@ -53,5 +53,17 @@ public class B314setSemanticsTest {
     }@Test
     public void set_array() throws Exception{
         CompilerTestHelper.testSemanticsAllSameOutput(testFolder,"/semantics/set/set_array.b314",suffix+"set_array", true, "0"  );
+    }@Test
+    public void set_array_simple() throws Exception{
+        CompilerTestHelper.testSemanticsAllSameOutput(testFolder,"/semantics/set/set_array_simple.b314",suffix+"set_array_simple", true, "0"  );
+    }@Test
+    public void set_array_2d() throws Exception{
+        CompilerTestHelper.testSemanticsAllSameOutput(testFolder,"/semantics/set/set_array_2d.b314",suffix+"set_array_2d", true, "0"  );
+    }@Test
+    public void set_array_math_2() throws Exception{
+        CompilerTestHelper.testSemanticsAllSameOutput(testFolder,"/semantics/set/set_array_math_2.b314",suffix+"set_array_math_2", true, "0"  );
+    }@Test
+    public void set_array_math() throws Exception{
+        CompilerTestHelper.testSemanticsAllSameOutput(testFolder,"/semantics/set/set_array_math.b314",suffix+"set_array_math", true, "0"  );
     }
 }
