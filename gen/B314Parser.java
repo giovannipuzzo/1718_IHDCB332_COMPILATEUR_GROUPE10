@@ -29,24 +29,24 @@ public class B314Parser extends Parser {
 		VOID=77, RETURN=78, IMPORT=79, EXTENSION=80;
 	public static final int
 		RULE_b314 = 0, RULE_b314World = 1, RULE_declareArena = 2, RULE_importFile = 3, 
-		RULE_worldInstruction = 4, RULE_ifInstr = 5, RULE_whileInstr = 6, RULE_ifInstrWorld = 7, 
-		RULE_whileInstrWorld = 8, RULE_instruction = 9, RULE_computeExpr = 10, 
-		RULE_popWorld = 11, RULE_setVariable = 12, RULE_b314Strategy = 13, RULE_clauseDefault = 14, 
-		RULE_clauseWhen = 15, RULE_instrBloc = 16, RULE_type = 17, RULE_scalar = 18, 
-		RULE_primitive = 19, RULE_array = 20, RULE_varDecl = 21, RULE_exprDFuncVar = 22, 
-		RULE_exprD = 23, RULE_exprEnt = 24, RULE_operation = 25, RULE_operator = 26, 
-		RULE_exprBool = 27, RULE_exprCase = 28, RULE_content = 29, RULE_rcase = 30, 
-		RULE_exprG = 31, RULE_action = 32, RULE_usable = 33, RULE_direction = 34, 
-		RULE_varFuncDecl = 35, RULE_fctDecl = 36, RULE_impDecl = 37, RULE_fileDecl = 38, 
-		RULE_fileName = 39;
+		RULE_worldInstruction = 4, RULE_ifInstr = 5, RULE_casualElse = 6, RULE_whileInstr = 7, 
+		RULE_ifInstrWorld = 8, RULE_worldElse = 9, RULE_whileInstrWorld = 10, 
+		RULE_instruction = 11, RULE_computeExpr = 12, RULE_popWorld = 13, RULE_setVariable = 14, 
+		RULE_b314Strategy = 15, RULE_clauseDefault = 16, RULE_clauseWhen = 17, 
+		RULE_instrBloc = 18, RULE_type = 19, RULE_scalar = 20, RULE_primitive = 21, 
+		RULE_array = 22, RULE_varDecl = 23, RULE_exprD = 24, RULE_fctCall = 25, 
+		RULE_exprEnt = 26, RULE_operation = 27, RULE_operator = 28, RULE_exprBool = 29, 
+		RULE_exprCase = 30, RULE_content = 31, RULE_rcase = 32, RULE_exprG = 33, 
+		RULE_action = 34, RULE_usable = 35, RULE_direction = 36, RULE_varFuncDecl = 37, 
+		RULE_fctDecl = 38, RULE_impDecl = 39, RULE_fileDecl = 40, RULE_fileName = 41;
 	public static final String[] ruleNames = {
 		"b314", "b314World", "declareArena", "importFile", "worldInstruction", 
-		"ifInstr", "whileInstr", "ifInstrWorld", "whileInstrWorld", "instruction", 
-		"computeExpr", "popWorld", "setVariable", "b314Strategy", "clauseDefault", 
-		"clauseWhen", "instrBloc", "type", "scalar", "primitive", "array", "varDecl", 
-		"exprDFuncVar", "exprD", "exprEnt", "operation", "operator", "exprBool", 
-		"exprCase", "content", "rcase", "exprG", "action", "usable", "direction", 
-		"varFuncDecl", "fctDecl", "impDecl", "fileDecl", "fileName"
+		"ifInstr", "casualElse", "whileInstr", "ifInstrWorld", "worldElse", "whileInstrWorld", 
+		"instruction", "computeExpr", "popWorld", "setVariable", "b314Strategy", 
+		"clauseDefault", "clauseWhen", "instrBloc", "type", "scalar", "primitive", 
+		"array", "varDecl", "exprD", "fctCall", "exprEnt", "operation", "operator", 
+		"exprBool", "exprCase", "content", "rcase", "exprG", "action", "usable", 
+		"direction", "varFuncDecl", "fctDecl", "impDecl", "fileDecl", "fileName"
 	};
 
 	private static final String[] _LITERAL_NAMES = {
@@ -185,14 +185,14 @@ public class B314Parser extends Parser {
 		B314Context _localctx = new B314Context(_ctx, getState());
 		enterRule(_localctx, 0, RULE_b314);
 		try {
-			setState(83);
+			setState(87);
 			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,0,_ctx) ) {
 			case 1:
 				_localctx = new StrategyContext(_localctx);
 				enterOuterAlt(_localctx, 1);
 				{
-				setState(80);
+				setState(84);
 				b314Strategy();
 				}
 				break;
@@ -200,7 +200,7 @@ public class B314Parser extends Parser {
 				_localctx = new WorldContext(_localctx);
 				enterOuterAlt(_localctx, 2);
 				{
-				setState(81);
+				setState(85);
 				b314World();
 				}
 				break;
@@ -208,7 +208,7 @@ public class B314Parser extends Parser {
 				_localctx = new ImportContext(_localctx);
 				enterOuterAlt(_localctx, 3);
 				{
-				setState(82);
+				setState(86);
 				importFile();
 				}
 				break;
@@ -288,107 +288,107 @@ public class B314Parser extends Parser {
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(85);
+			setState(89);
 			match(DECLARE);
-			setState(86);
+			setState(90);
 			match(AND);
-			setState(87);
+			setState(91);
 			match(RETAIN);
-			setState(94);
+			setState(98);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
 			while (_la==ID) {
 				{
-				setState(92);
+				setState(96);
 				_errHandler.sync(this);
 				switch ( getInterpreter().adaptivePredict(_input,1,_ctx) ) {
 				case 1:
 					{
-					setState(88);
+					setState(92);
 					varDecl();
-					setState(89);
+					setState(93);
 					match(SEMICOLON);
 					}
 					break;
 				case 2:
 					{
-					setState(91);
+					setState(95);
 					fctDecl();
 					}
 					break;
 				}
 				}
-				setState(96);
+				setState(100);
 				_errHandler.sync(this);
 				_la = _input.LA(1);
 			}
-			setState(97);
+			setState(101);
 			declareArena();
-			setState(104);
+			setState(108);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
 			while (_la==ID) {
 				{
-				setState(102);
+				setState(106);
 				_errHandler.sync(this);
 				switch ( getInterpreter().adaptivePredict(_input,3,_ctx) ) {
 				case 1:
 					{
-					setState(98);
+					setState(102);
 					varDecl();
-					setState(99);
+					setState(103);
 					match(SEMICOLON);
 					}
 					break;
 				case 2:
 					{
-					setState(101);
+					setState(105);
 					fctDecl();
 					}
 					break;
 				}
 				}
-				setState(106);
+				setState(110);
 				_errHandler.sync(this);
 				_la = _input.LA(1);
 			}
-			setState(110);
+			setState(114);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
 			if (_la==WHEN) {
 				{
-				setState(107);
+				setState(111);
 				match(WHEN);
-				setState(108);
+				setState(112);
 				match(YOUR);
-				setState(109);
+				setState(113);
 				match(TURN);
 				}
 			}
 
-			setState(112);
+			setState(116);
 			match(BY);
-			setState(113);
+			setState(117);
 			match(DEFAULT);
-			setState(114);
+			setState(118);
 			match(DO);
-			setState(116); 
+			setState(120); 
 			_errHandler.sync(this);
 			_la = _input.LA(1);
 			do {
 				{
 				{
-				setState(115);
+				setState(119);
 				worldInstruction();
 				}
 				}
-				setState(118); 
+				setState(122); 
 				_errHandler.sync(this);
 				_la = _input.LA(1);
 			} while ( (((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << SKIP) | (1L << IF) | (1L << WHILE) | (1L << SET))) != 0) );
-			setState(120);
+			setState(124);
 			match(DONE);
-			setState(121);
+			setState(125);
 			match(EOF);
 			}
 		}
@@ -440,23 +440,23 @@ public class B314Parser extends Parser {
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(123);
-			match(ARENA);
-			setState(124);
-			match(AS);
-			setState(125);
-			match(SQUARE);
-			setState(126);
-			match(LBRACKET);
 			setState(127);
-			match(POSITIVE);
+			match(ARENA);
 			setState(128);
-			match(COMMA);
+			match(AS);
 			setState(129);
-			match(POSITIVE);
+			match(SQUARE);
 			setState(130);
-			match(RBRACKET);
+			match(LBRACKET);
 			setState(131);
+			match(POSITIVE);
+			setState(132);
+			match(COMMA);
+			setState(133);
+			match(POSITIVE);
+			setState(134);
+			match(RBRACKET);
+			setState(135);
 			match(SEMICOLON);
 			}
 		}
@@ -518,41 +518,41 @@ public class B314Parser extends Parser {
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(133);
+			setState(137);
 			match(DECLARE);
-			setState(134);
+			setState(138);
 			match(AND);
-			setState(135);
+			setState(139);
 			match(RETAIN);
-			setState(140); 
+			setState(144); 
 			_errHandler.sync(this);
 			_la = _input.LA(1);
 			do {
 				{
-				setState(140);
+				setState(144);
 				_errHandler.sync(this);
 				switch ( getInterpreter().adaptivePredict(_input,7,_ctx) ) {
 				case 1:
 					{
-					setState(136);
+					setState(140);
 					varDecl();
-					setState(137);
+					setState(141);
 					match(SEMICOLON);
 					}
 					break;
 				case 2:
 					{
-					setState(139);
+					setState(143);
 					fctDecl();
 					}
 					break;
 				}
 				}
-				setState(142); 
+				setState(146); 
 				_errHandler.sync(this);
 				_la = _input.LA(1);
 			} while ( _la==ID );
-			setState(144);
+			setState(148);
 			match(EOF);
 			}
 		}
@@ -604,41 +604,41 @@ public class B314Parser extends Parser {
 		WorldInstructionContext _localctx = new WorldInstructionContext(_ctx, getState());
 		enterRule(_localctx, 8, RULE_worldInstruction);
 		try {
-			setState(151);
+			setState(155);
 			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,9,_ctx) ) {
 			case 1:
 				enterOuterAlt(_localctx, 1);
 				{
-				setState(146);
+				setState(150);
 				ifInstrWorld();
 				}
 				break;
 			case 2:
 				enterOuterAlt(_localctx, 2);
 				{
-				setState(147);
+				setState(151);
 				whileInstrWorld();
 				}
 				break;
 			case 3:
 				enterOuterAlt(_localctx, 3);
 				{
-				setState(148);
+				setState(152);
 				popWorld();
 				}
 				break;
 			case 4:
 				enterOuterAlt(_localctx, 4);
 				{
-				setState(149);
+				setState(153);
 				setVariable();
 				}
 				break;
 			case 5:
 				enterOuterAlt(_localctx, 5);
 				{
-				setState(150);
+				setState(154);
 				match(SKIP);
 				}
 				break;
@@ -668,7 +668,9 @@ public class B314Parser extends Parser {
 		public InstructionContext instruction(int i) {
 			return getRuleContext(InstructionContext.class,i);
 		}
-		public TerminalNode ELSE() { return getToken(B314Parser.ELSE, 0); }
+		public CasualElseContext casualElse() {
+			return getRuleContext(CasualElseContext.class,0);
+		}
 		public IfInstrContext(ParserRuleContext parent, int invokingState) {
 			super(parent, invokingState);
 		}
@@ -695,52 +697,107 @@ public class B314Parser extends Parser {
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(153);
+			setState(157);
 			match(IF);
-			setState(154);
+			setState(158);
 			exprD();
-			setState(155);
+			setState(159);
 			match(THEN);
-			setState(157); 
+			setState(161); 
 			_errHandler.sync(this);
 			_la = _input.LA(1);
 			do {
 				{
 				{
-				setState(156);
+				setState(160);
 				instruction();
 				}
 				}
-				setState(159); 
+				setState(163); 
 				_errHandler.sync(this);
 				_la = _input.LA(1);
 			} while ( (((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << IF) | (1L << WHILE) | (1L << NOINSTR) | (1L << NEXT) | (1L << COMPUTE) | (1L << SET))) != 0) );
-			setState(167);
+			setState(166);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
 			if (_la==ELSE) {
 				{
-				setState(161);
-				match(ELSE);
-				setState(163); 
-				_errHandler.sync(this);
-				_la = _input.LA(1);
-				do {
-					{
-					{
-					setState(162);
-					instruction();
-					}
-					}
-					setState(165); 
-					_errHandler.sync(this);
-					_la = _input.LA(1);
-				} while ( (((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << IF) | (1L << WHILE) | (1L << NOINSTR) | (1L << NEXT) | (1L << COMPUTE) | (1L << SET))) != 0) );
+				setState(165);
+				casualElse();
 				}
 			}
 
-			setState(169);
+			setState(168);
 			match(DONE);
+			}
+		}
+		catch (RecognitionException re) {
+			_localctx.exception = re;
+			_errHandler.reportError(this, re);
+			_errHandler.recover(this, re);
+		}
+		finally {
+			exitRule();
+		}
+		return _localctx;
+	}
+
+	public static class CasualElseContext extends ParserRuleContext {
+		public TerminalNode ELSE() { return getToken(B314Parser.ELSE, 0); }
+		public List<InstructionContext> instruction() {
+			return getRuleContexts(InstructionContext.class);
+		}
+		public InstructionContext instruction(int i) {
+			return getRuleContext(InstructionContext.class,i);
+		}
+		public CasualElseContext(ParserRuleContext parent, int invokingState) {
+			super(parent, invokingState);
+		}
+		@Override public int getRuleIndex() { return RULE_casualElse; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof B314Listener ) ((B314Listener)listener).enterCasualElse(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof B314Listener ) ((B314Listener)listener).exitCasualElse(this);
+		}
+		@Override
+		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
+			if ( visitor instanceof B314Visitor ) return ((B314Visitor<? extends T>)visitor).visitCasualElse(this);
+			else return visitor.visitChildren(this);
+		}
+	}
+
+	public final CasualElseContext casualElse() throws RecognitionException {
+		CasualElseContext _localctx = new CasualElseContext(_ctx, getState());
+		enterRule(_localctx, 12, RULE_casualElse);
+		try {
+			int _alt;
+			enterOuterAlt(_localctx, 1);
+			{
+			setState(170);
+			match(ELSE);
+			setState(172); 
+			_errHandler.sync(this);
+			_alt = 1+1;
+			do {
+				switch (_alt) {
+				case 1+1:
+					{
+					{
+					setState(171);
+					instruction();
+					}
+					}
+					break;
+				default:
+					throw new NoViableAltException(this);
+				}
+				setState(174); 
+				_errHandler.sync(this);
+				_alt = getInterpreter().adaptivePredict(_input,12,_ctx);
+			} while ( _alt!=1 && _alt!=org.antlr.v4.runtime.atn.ATN.INVALID_ALT_NUMBER );
 			}
 		}
 		catch (RecognitionException re) {
@@ -788,32 +845,32 @@ public class B314Parser extends Parser {
 
 	public final WhileInstrContext whileInstr() throws RecognitionException {
 		WhileInstrContext _localctx = new WhileInstrContext(_ctx, getState());
-		enterRule(_localctx, 12, RULE_whileInstr);
+		enterRule(_localctx, 14, RULE_whileInstr);
 		int _la;
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(171);
+			setState(176);
 			match(WHILE);
-			setState(172);
+			setState(177);
 			exprD();
-			setState(173);
+			setState(178);
 			match(DO);
-			setState(175); 
+			setState(180); 
 			_errHandler.sync(this);
 			_la = _input.LA(1);
 			do {
 				{
 				{
-				setState(174);
+				setState(179);
 				instruction();
 				}
 				}
-				setState(177); 
+				setState(182); 
 				_errHandler.sync(this);
 				_la = _input.LA(1);
 			} while ( (((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << IF) | (1L << WHILE) | (1L << NOINSTR) | (1L << NEXT) | (1L << COMPUTE) | (1L << SET))) != 0) );
-			setState(179);
+			setState(184);
 			match(DONE);
 			}
 		}
@@ -841,7 +898,9 @@ public class B314Parser extends Parser {
 		public WorldInstructionContext worldInstruction(int i) {
 			return getRuleContext(WorldInstructionContext.class,i);
 		}
-		public TerminalNode ELSE() { return getToken(B314Parser.ELSE, 0); }
+		public WorldElseContext worldElse() {
+			return getRuleContext(WorldElseContext.class,0);
+		}
 		public IfInstrWorldContext(ParserRuleContext parent, int invokingState) {
 			super(parent, invokingState);
 		}
@@ -863,28 +922,28 @@ public class B314Parser extends Parser {
 
 	public final IfInstrWorldContext ifInstrWorld() throws RecognitionException {
 		IfInstrWorldContext _localctx = new IfInstrWorldContext(_ctx, getState());
-		enterRule(_localctx, 14, RULE_ifInstrWorld);
+		enterRule(_localctx, 16, RULE_ifInstrWorld);
 		int _la;
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(181);
+			setState(186);
 			match(IF);
-			setState(182);
+			setState(187);
 			exprD();
-			setState(183);
+			setState(188);
 			match(THEN);
-			setState(185); 
+			setState(190); 
 			_errHandler.sync(this);
 			_la = _input.LA(1);
 			do {
 				{
 				{
-				setState(184);
+				setState(189);
 				worldInstruction();
 				}
 				}
-				setState(187); 
+				setState(192); 
 				_errHandler.sync(this);
 				_la = _input.LA(1);
 			} while ( (((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << SKIP) | (1L << IF) | (1L << WHILE) | (1L << SET))) != 0) );
@@ -893,27 +952,76 @@ public class B314Parser extends Parser {
 			_la = _input.LA(1);
 			if (_la==ELSE) {
 				{
-				setState(189);
-				match(ELSE);
-				setState(191); 
-				_errHandler.sync(this);
-				_la = _input.LA(1);
-				do {
-					{
-					{
-					setState(190);
-					worldInstruction();
-					}
-					}
-					setState(193); 
-					_errHandler.sync(this);
-					_la = _input.LA(1);
-				} while ( (((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << SKIP) | (1L << IF) | (1L << WHILE) | (1L << SET))) != 0) );
+				setState(194);
+				worldElse();
 				}
 			}
 
 			setState(197);
 			match(DONE);
+			}
+		}
+		catch (RecognitionException re) {
+			_localctx.exception = re;
+			_errHandler.reportError(this, re);
+			_errHandler.recover(this, re);
+		}
+		finally {
+			exitRule();
+		}
+		return _localctx;
+	}
+
+	public static class WorldElseContext extends ParserRuleContext {
+		public TerminalNode ELSE() { return getToken(B314Parser.ELSE, 0); }
+		public List<WorldInstructionContext> worldInstruction() {
+			return getRuleContexts(WorldInstructionContext.class);
+		}
+		public WorldInstructionContext worldInstruction(int i) {
+			return getRuleContext(WorldInstructionContext.class,i);
+		}
+		public WorldElseContext(ParserRuleContext parent, int invokingState) {
+			super(parent, invokingState);
+		}
+		@Override public int getRuleIndex() { return RULE_worldElse; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof B314Listener ) ((B314Listener)listener).enterWorldElse(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof B314Listener ) ((B314Listener)listener).exitWorldElse(this);
+		}
+		@Override
+		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
+			if ( visitor instanceof B314Visitor ) return ((B314Visitor<? extends T>)visitor).visitWorldElse(this);
+			else return visitor.visitChildren(this);
+		}
+	}
+
+	public final WorldElseContext worldElse() throws RecognitionException {
+		WorldElseContext _localctx = new WorldElseContext(_ctx, getState());
+		enterRule(_localctx, 18, RULE_worldElse);
+		int _la;
+		try {
+			enterOuterAlt(_localctx, 1);
+			{
+			setState(199);
+			match(ELSE);
+			setState(201); 
+			_errHandler.sync(this);
+			_la = _input.LA(1);
+			do {
+				{
+				{
+				setState(200);
+				worldInstruction();
+				}
+				}
+				setState(203); 
+				_errHandler.sync(this);
+				_la = _input.LA(1);
+			} while ( (((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << SKIP) | (1L << IF) | (1L << WHILE) | (1L << SET))) != 0) );
 			}
 		}
 		catch (RecognitionException re) {
@@ -961,32 +1069,32 @@ public class B314Parser extends Parser {
 
 	public final WhileInstrWorldContext whileInstrWorld() throws RecognitionException {
 		WhileInstrWorldContext _localctx = new WhileInstrWorldContext(_ctx, getState());
-		enterRule(_localctx, 16, RULE_whileInstrWorld);
+		enterRule(_localctx, 20, RULE_whileInstrWorld);
 		int _la;
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(199);
+			setState(205);
 			match(WHILE);
-			setState(200);
+			setState(206);
 			exprD();
-			setState(201);
+			setState(207);
 			match(DO);
-			setState(203); 
+			setState(209); 
 			_errHandler.sync(this);
 			_la = _input.LA(1);
 			do {
 				{
 				{
-				setState(202);
+				setState(208);
 				worldInstruction();
 				}
 				}
-				setState(205); 
+				setState(211); 
 				_errHandler.sync(this);
 				_la = _input.LA(1);
 			} while ( (((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << SKIP) | (1L << IF) | (1L << WHILE) | (1L << SET))) != 0) );
-			setState(207);
+			setState(213);
 			match(DONE);
 			}
 		}
@@ -1040,52 +1148,52 @@ public class B314Parser extends Parser {
 
 	public final InstructionContext instruction() throws RecognitionException {
 		InstructionContext _localctx = new InstructionContext(_ctx, getState());
-		enterRule(_localctx, 18, RULE_instruction);
+		enterRule(_localctx, 22, RULE_instruction);
 		try {
-			setState(216);
+			setState(222);
 			_errHandler.sync(this);
 			switch (_input.LA(1)) {
 			case NOINSTR:
 				enterOuterAlt(_localctx, 1);
 				{
-				setState(209);
+				setState(215);
 				match(NOINSTR);
 				}
 				break;
 			case IF:
 				enterOuterAlt(_localctx, 2);
 				{
-				setState(210);
+				setState(216);
 				ifInstr();
 				}
 				break;
 			case WHILE:
 				enterOuterAlt(_localctx, 3);
 				{
-				setState(211);
+				setState(217);
 				whileInstr();
 				}
 				break;
 			case SET:
 				enterOuterAlt(_localctx, 4);
 				{
-				setState(212);
+				setState(218);
 				setVariable();
 				}
 				break;
 			case NEXT:
 				enterOuterAlt(_localctx, 5);
 				{
-				setState(213);
+				setState(219);
 				match(NEXT);
-				setState(214);
+				setState(220);
 				action();
 				}
 				break;
 			case COMPUTE:
 				enterOuterAlt(_localctx, 6);
 				{
-				setState(215);
+				setState(221);
 				computeExpr();
 				}
 				break;
@@ -1130,13 +1238,13 @@ public class B314Parser extends Parser {
 
 	public final ComputeExprContext computeExpr() throws RecognitionException {
 		ComputeExprContext _localctx = new ComputeExprContext(_ctx, getState());
-		enterRule(_localctx, 20, RULE_computeExpr);
+		enterRule(_localctx, 24, RULE_computeExpr);
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(218);
+			setState(224);
 			match(COMPUTE);
-			setState(219);
+			setState(225);
 			exprD();
 			}
 		}
@@ -1196,28 +1304,28 @@ public class B314Parser extends Parser {
 
 	public final PopWorldContext popWorld() throws RecognitionException {
 		PopWorldContext _localctx = new PopWorldContext(_ctx, getState());
-		enterRule(_localctx, 22, RULE_popWorld);
+		enterRule(_localctx, 26, RULE_popWorld);
 		try {
 			_localctx = new NameOfPopWorldContext(_localctx);
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(221);
-			match(SET);
-			setState(222);
-			match(ARENA);
-			setState(223);
-			match(LBRACKET);
-			setState(224);
-			exprD();
-			setState(225);
-			match(COMMA);
-			setState(226);
-			exprD();
 			setState(227);
-			match(RBRACKET);
+			match(SET);
 			setState(228);
-			match(TO);
+			match(ARENA);
 			setState(229);
+			match(LBRACKET);
+			setState(230);
+			exprD();
+			setState(231);
+			match(COMMA);
+			setState(232);
+			exprD();
+			setState(233);
+			match(RBRACKET);
+			setState(234);
+			match(TO);
+			setState(235);
 			content();
 			}
 		}
@@ -1270,18 +1378,18 @@ public class B314Parser extends Parser {
 
 	public final SetVariableContext setVariable() throws RecognitionException {
 		SetVariableContext _localctx = new SetVariableContext(_ctx, getState());
-		enterRule(_localctx, 24, RULE_setVariable);
+		enterRule(_localctx, 28, RULE_setVariable);
 		try {
 			_localctx = new NameOfSetContext(_localctx);
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(231);
+			setState(237);
 			match(SET);
-			setState(232);
+			setState(238);
 			exprG();
-			setState(233);
+			setState(239);
 			match(TO);
-			setState(234);
+			setState(240);
 			exprD();
 			}
 		}
@@ -1356,74 +1464,74 @@ public class B314Parser extends Parser {
 
 	public final B314StrategyContext b314Strategy() throws RecognitionException {
 		B314StrategyContext _localctx = new B314StrategyContext(_ctx, getState());
-		enterRule(_localctx, 26, RULE_b314Strategy);
+		enterRule(_localctx, 30, RULE_b314Strategy);
 		int _la;
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(236);
+			setState(242);
 			match(DECLARE);
-			setState(237);
+			setState(243);
 			match(AND);
-			setState(238);
+			setState(244);
 			match(RETAIN);
-			setState(246);
+			setState(252);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
 			while (_la==ID || _la==IMPORT) {
 				{
-				setState(244);
+				setState(250);
 				_errHandler.sync(this);
 				switch ( getInterpreter().adaptivePredict(_input,19,_ctx) ) {
 				case 1:
 					{
-					setState(239);
+					setState(245);
 					varDecl();
-					setState(240);
+					setState(246);
 					match(SEMICOLON);
 					}
 					break;
 				case 2:
 					{
-					setState(242);
+					setState(248);
 					fctDecl();
 					}
 					break;
 				case 3:
 					{
-					setState(243);
+					setState(249);
 					impDecl();
 					}
 					break;
 				}
 				}
-				setState(248);
+				setState(254);
 				_errHandler.sync(this);
 				_la = _input.LA(1);
 			}
-			setState(249);
-			match(WHEN);
-			setState(250);
-			match(YOUR);
-			setState(251);
-			match(TURN);
 			setState(255);
+			match(WHEN);
+			setState(256);
+			match(YOUR);
+			setState(257);
+			match(TURN);
+			setState(261);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
 			while (_la==WHEN) {
 				{
 				{
-				setState(252);
+				setState(258);
 				clauseWhen();
 				}
 				}
-				setState(257);
+				setState(263);
 				_errHandler.sync(this);
 				_la = _input.LA(1);
 			}
-			setState(258);
+			setState(264);
 			clauseDefault();
-			setState(259);
+			setState(265);
 			match(EOF);
 			}
 		}
@@ -1465,15 +1573,15 @@ public class B314Parser extends Parser {
 
 	public final ClauseDefaultContext clauseDefault() throws RecognitionException {
 		ClauseDefaultContext _localctx = new ClauseDefaultContext(_ctx, getState());
-		enterRule(_localctx, 28, RULE_clauseDefault);
+		enterRule(_localctx, 32, RULE_clauseDefault);
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(261);
+			setState(267);
 			match(BY);
-			setState(262);
+			setState(268);
 			match(DEFAULT);
-			setState(263);
+			setState(269);
 			instrBloc();
 			}
 		}
@@ -1517,15 +1625,15 @@ public class B314Parser extends Parser {
 
 	public final ClauseWhenContext clauseWhen() throws RecognitionException {
 		ClauseWhenContext _localctx = new ClauseWhenContext(_ctx, getState());
-		enterRule(_localctx, 30, RULE_clauseWhen);
+		enterRule(_localctx, 34, RULE_clauseWhen);
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(265);
+			setState(271);
 			match(WHEN);
-			setState(266);
+			setState(272);
 			exprD();
-			setState(267);
+			setState(273);
 			instrBloc();
 			}
 		}
@@ -1582,56 +1690,56 @@ public class B314Parser extends Parser {
 
 	public final InstrBlocContext instrBloc() throws RecognitionException {
 		InstrBlocContext _localctx = new InstrBlocContext(_ctx, getState());
-		enterRule(_localctx, 32, RULE_instrBloc);
+		enterRule(_localctx, 36, RULE_instrBloc);
 		int _la;
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(278);
+			setState(284);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
 			if (_la==DECLARE) {
 				{
-				setState(269);
+				setState(275);
 				match(DECLARE);
-				setState(270);
+				setState(276);
 				match(LOCAL);
-				setState(274); 
+				setState(280); 
 				_errHandler.sync(this);
 				_la = _input.LA(1);
 				do {
 					{
 					{
-					setState(271);
+					setState(277);
 					varDecl();
-					setState(272);
+					setState(278);
 					match(SEMICOLON);
 					}
 					}
-					setState(276); 
+					setState(282); 
 					_errHandler.sync(this);
 					_la = _input.LA(1);
 				} while ( _la==ID );
 				}
 			}
 
-			setState(280);
+			setState(286);
 			match(DO);
-			setState(282); 
+			setState(288); 
 			_errHandler.sync(this);
 			_la = _input.LA(1);
 			do {
 				{
 				{
-				setState(281);
+				setState(287);
 				instruction();
 				}
 				}
-				setState(284); 
+				setState(290); 
 				_errHandler.sync(this);
 				_la = _input.LA(1);
 			} while ( (((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << IF) | (1L << WHILE) | (1L << NOINSTR) | (1L << NEXT) | (1L << COMPUTE) | (1L << SET))) != 0) );
-			setState(286);
+			setState(292);
 			match(DONE);
 			}
 		}
@@ -1698,16 +1806,16 @@ public class B314Parser extends Parser {
 
 	public final TypeContext type() throws RecognitionException {
 		TypeContext _localctx = new TypeContext(_ctx, getState());
-		enterRule(_localctx, 34, RULE_type);
+		enterRule(_localctx, 38, RULE_type);
 		try {
-			setState(290);
+			setState(296);
 			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,25,_ctx) ) {
 			case 1:
 				_localctx = new NameOfScalarContext(_localctx);
 				enterOuterAlt(_localctx, 1);
 				{
-				setState(288);
+				setState(294);
 				scalar();
 				}
 				break;
@@ -1715,7 +1823,7 @@ public class B314Parser extends Parser {
 				_localctx = new NameOfArrayContext(_localctx);
 				enterOuterAlt(_localctx, 2);
 				{
-				setState(289);
+				setState(295);
 				array();
 				}
 				break;
@@ -1757,11 +1865,11 @@ public class B314Parser extends Parser {
 
 	public final ScalarContext scalar() throws RecognitionException {
 		ScalarContext _localctx = new ScalarContext(_ctx, getState());
-		enterRule(_localctx, 36, RULE_scalar);
+		enterRule(_localctx, 40, RULE_scalar);
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(292);
+			setState(298);
 			primitive();
 			}
 		}
@@ -1841,16 +1949,16 @@ public class B314Parser extends Parser {
 
 	public final PrimitiveContext primitive() throws RecognitionException {
 		PrimitiveContext _localctx = new PrimitiveContext(_ctx, getState());
-		enterRule(_localctx, 38, RULE_primitive);
+		enterRule(_localctx, 42, RULE_primitive);
 		try {
-			setState(297);
+			setState(303);
 			_errHandler.sync(this);
 			switch (_input.LA(1)) {
 			case BOOLEAN:
 				_localctx = new BoolContext(_localctx);
 				enterOuterAlt(_localctx, 1);
 				{
-				setState(294);
+				setState(300);
 				match(BOOLEAN);
 				}
 				break;
@@ -1858,7 +1966,7 @@ public class B314Parser extends Parser {
 				_localctx = new IntContext(_localctx);
 				enterOuterAlt(_localctx, 2);
 				{
-				setState(295);
+				setState(301);
 				match(INTEGER);
 				}
 				break;
@@ -1866,7 +1974,7 @@ public class B314Parser extends Parser {
 				_localctx = new NameOfSquareContext(_localctx);
 				enterOuterAlt(_localctx, 3);
 				{
-				setState(296);
+				setState(302);
 				match(SQUARE);
 				}
 				break;
@@ -1917,30 +2025,30 @@ public class B314Parser extends Parser {
 
 	public final ArrayContext array() throws RecognitionException {
 		ArrayContext _localctx = new ArrayContext(_ctx, getState());
-		enterRule(_localctx, 40, RULE_array);
+		enterRule(_localctx, 44, RULE_array);
 		int _la;
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(299);
+			setState(305);
 			scalar();
-			setState(300);
+			setState(306);
 			match(LBRACKET);
-			setState(301);
+			setState(307);
 			match(POSITIVE);
-			setState(304);
+			setState(310);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
 			if (_la==COMMA) {
 				{
-				setState(302);
+				setState(308);
 				match(COMMA);
-				setState(303);
+				setState(309);
 				match(POSITIVE);
 				}
 			}
 
-			setState(306);
+			setState(312);
 			match(RBRACKET);
 			}
 		}
@@ -1982,60 +2090,16 @@ public class B314Parser extends Parser {
 
 	public final VarDeclContext varDecl() throws RecognitionException {
 		VarDeclContext _localctx = new VarDeclContext(_ctx, getState());
-		enterRule(_localctx, 42, RULE_varDecl);
+		enterRule(_localctx, 46, RULE_varDecl);
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(308);
+			setState(314);
 			match(ID);
-			setState(309);
+			setState(315);
 			match(AS);
-			setState(310);
+			setState(316);
 			type();
-			}
-		}
-		catch (RecognitionException re) {
-			_localctx.exception = re;
-			_errHandler.reportError(this, re);
-			_errHandler.recover(this, re);
-		}
-		finally {
-			exitRule();
-		}
-		return _localctx;
-	}
-
-	public static class ExprDFuncVarContext extends ParserRuleContext {
-		public ExprDContext exprD() {
-			return getRuleContext(ExprDContext.class,0);
-		}
-		public ExprDFuncVarContext(ParserRuleContext parent, int invokingState) {
-			super(parent, invokingState);
-		}
-		@Override public int getRuleIndex() { return RULE_exprDFuncVar; }
-		@Override
-		public void enterRule(ParseTreeListener listener) {
-			if ( listener instanceof B314Listener ) ((B314Listener)listener).enterExprDFuncVar(this);
-		}
-		@Override
-		public void exitRule(ParseTreeListener listener) {
-			if ( listener instanceof B314Listener ) ((B314Listener)listener).exitExprDFuncVar(this);
-		}
-		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof B314Visitor ) return ((B314Visitor<? extends T>)visitor).visitExprDFuncVar(this);
-			else return visitor.visitChildren(this);
-		}
-	}
-
-	public final ExprDFuncVarContext exprDFuncVar() throws RecognitionException {
-		ExprDFuncVarContext _localctx = new ExprDFuncVarContext(_ctx, getState());
-		enterRule(_localctx, 44, RULE_exprDFuncVar);
-		try {
-			enterOuterAlt(_localctx, 1);
-			{
-			setState(312);
-			exprD();
 			}
 		}
 		catch (RecognitionException re) {
@@ -2059,36 +2123,25 @@ public class B314Parser extends Parser {
 		public ExprGContext exprG() {
 			return getRuleContext(ExprGContext.class,0);
 		}
-		public TerminalNode ID() { return getToken(B314Parser.ID, 0); }
+		public FctCallContext fctCall() {
+			return getRuleContext(FctCallContext.class,0);
+		}
 		public TerminalNode LPAREN() { return getToken(B314Parser.LPAREN, 0); }
-		public TerminalNode RPAREN() { return getToken(B314Parser.RPAREN, 0); }
 		public List<ExprDContext> exprD() {
 			return getRuleContexts(ExprDContext.class);
 		}
 		public ExprDContext exprD(int i) {
 			return getRuleContext(ExprDContext.class,i);
 		}
+		public TerminalNode RPAREN() { return getToken(B314Parser.RPAREN, 0); }
 		public ExprBoolContext exprBool() {
 			return getRuleContext(ExprBoolContext.class,0);
-		}
-		public PrimitiveContext primitive() {
-			return getRuleContext(PrimitiveContext.class,0);
-		}
-		public List<ExprDFuncVarContext> exprDFuncVar() {
-			return getRuleContexts(ExprDFuncVarContext.class);
-		}
-		public ExprDFuncVarContext exprDFuncVar(int i) {
-			return getRuleContext(ExprDFuncVarContext.class,i);
 		}
 		public OperationContext operation() {
 			return getRuleContext(OperationContext.class,0);
 		}
 		public OperatorContext operator() {
 			return getRuleContext(OperatorContext.class,0);
-		}
-		public List<TerminalNode> COMMA() { return getTokens(B314Parser.COMMA); }
-		public TerminalNode COMMA(int i) {
-			return getToken(B314Parser.COMMA, i);
 		}
 		public ExprDContext(ParserRuleContext parent, int invokingState) {
 			super(parent, invokingState);
@@ -2111,97 +2164,60 @@ public class B314Parser extends Parser {
 
 	public final ExprDContext exprD() throws RecognitionException {
 		ExprDContext _localctx = new ExprDContext(_ctx, getState());
-		enterRule(_localctx, 46, RULE_exprD);
-		int _la;
+		enterRule(_localctx, 48, RULE_exprD);
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(336);
+			setState(327);
 			_errHandler.sync(this);
-			switch ( getInterpreter().adaptivePredict(_input,30,_ctx) ) {
+			switch ( getInterpreter().adaptivePredict(_input,28,_ctx) ) {
 			case 1:
 				{
-				setState(314);
+				setState(318);
 				exprEnt();
 				}
 				break;
 			case 2:
 				{
-				setState(315);
+				setState(319);
 				exprCase();
 				}
 				break;
 			case 3:
 				{
-				setState(316);
+				setState(320);
 				exprG();
 				}
 				break;
 			case 4:
 				{
-				setState(317);
-				match(ID);
-				setState(318);
-				match(LPAREN);
-				setState(327);
-				_errHandler.sync(this);
-				_la = _input.LA(1);
-				if (((((_la - 14)) & ~0x3f) == 0 && ((1L << (_la - 14)) & ((1L << (SQUARE - 14)) | (1L << (POSITIVE - 14)) | (1L << (BOOLEAN - 14)) | (1L << (INTEGER - 14)) | (1L << (ID - 14)) | (1L << (LPAREN - 14)) | (1L << (MINUS - 14)) | (1L << (LATITUDE - 14)) | (1L << (LONGITUDE - 14)) | (1L << (GRID - 14)) | (1L << (AMMO - 14)) | (1L << (LIFE - 14)) | (1L << (TRUE - 14)) | (1L << (FALSE - 14)) | (1L << (ENNEMI - 14)) | (1L << (GRAAL - 14)) | (1L << (NOT - 14)) | (1L << (NEARBY - 14)) | (1L << (ZOMBIE - 14)) | (1L << (PLAYER - 14)) | (1L << (DIRT - 14)) | (1L << (ROCK - 14)) | (1L << (VINES - 14)) | (1L << (MAP - 14)) | (1L << (RADIO - 14)) | (1L << (FRUITS - 14)) | (1L << (SODA - 14)))) != 0)) {
-					{
-					setState(319);
-					exprDFuncVar();
-					setState(324);
-					_errHandler.sync(this);
-					_la = _input.LA(1);
-					while (_la==COMMA) {
-						{
-						{
-						setState(320);
-						match(COMMA);
-						setState(321);
-						exprDFuncVar();
-						}
-						}
-						setState(326);
-						_errHandler.sync(this);
-						_la = _input.LA(1);
-					}
-					}
-				}
-
-				setState(329);
-				match(RPAREN);
+				setState(321);
+				fctCall();
 				}
 				break;
 			case 5:
 				{
-				setState(330);
+				setState(322);
 				match(LPAREN);
-				setState(331);
+				setState(323);
 				exprD();
-				setState(332);
+				setState(324);
 				match(RPAREN);
 				}
 				break;
 			case 6:
 				{
-				setState(334);
+				setState(326);
 				exprBool();
 				}
 				break;
-			case 7:
-				{
-				setState(335);
-				primitive();
-				}
-				break;
 			}
-			setState(344);
+			setState(335);
 			_errHandler.sync(this);
-			switch ( getInterpreter().adaptivePredict(_input,32,_ctx) ) {
+			switch ( getInterpreter().adaptivePredict(_input,30,_ctx) ) {
 			case 1:
 				{
-				setState(340);
+				setState(331);
 				_errHandler.sync(this);
 				switch (_input.LA(1)) {
 				case MINUS:
@@ -2210,7 +2226,7 @@ public class B314Parser extends Parser {
 				case DIVISION:
 				case MODULO:
 					{
-					setState(338);
+					setState(329);
 					operation();
 					}
 					break;
@@ -2220,18 +2236,103 @@ public class B314Parser extends Parser {
 				case GREATERTHAN:
 				case EQUALS:
 					{
-					setState(339);
+					setState(330);
 					operator();
 					}
 					break;
 				default:
 					throw new NoViableAltException(this);
 				}
-				setState(342);
+				setState(333);
 				exprD();
 				}
 				break;
 			}
+			}
+		}
+		catch (RecognitionException re) {
+			_localctx.exception = re;
+			_errHandler.reportError(this, re);
+			_errHandler.recover(this, re);
+		}
+		finally {
+			exitRule();
+		}
+		return _localctx;
+	}
+
+	public static class FctCallContext extends ParserRuleContext {
+		public TerminalNode ID() { return getToken(B314Parser.ID, 0); }
+		public TerminalNode LPAREN() { return getToken(B314Parser.LPAREN, 0); }
+		public TerminalNode RPAREN() { return getToken(B314Parser.RPAREN, 0); }
+		public List<ExprDContext> exprD() {
+			return getRuleContexts(ExprDContext.class);
+		}
+		public ExprDContext exprD(int i) {
+			return getRuleContext(ExprDContext.class,i);
+		}
+		public List<TerminalNode> COMMA() { return getTokens(B314Parser.COMMA); }
+		public TerminalNode COMMA(int i) {
+			return getToken(B314Parser.COMMA, i);
+		}
+		public FctCallContext(ParserRuleContext parent, int invokingState) {
+			super(parent, invokingState);
+		}
+		@Override public int getRuleIndex() { return RULE_fctCall; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof B314Listener ) ((B314Listener)listener).enterFctCall(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof B314Listener ) ((B314Listener)listener).exitFctCall(this);
+		}
+		@Override
+		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
+			if ( visitor instanceof B314Visitor ) return ((B314Visitor<? extends T>)visitor).visitFctCall(this);
+			else return visitor.visitChildren(this);
+		}
+	}
+
+	public final FctCallContext fctCall() throws RecognitionException {
+		FctCallContext _localctx = new FctCallContext(_ctx, getState());
+		enterRule(_localctx, 50, RULE_fctCall);
+		int _la;
+		try {
+			enterOuterAlt(_localctx, 1);
+			{
+			setState(337);
+			match(ID);
+			setState(338);
+			match(LPAREN);
+			setState(347);
+			_errHandler.sync(this);
+			_la = _input.LA(1);
+			if (((((_la - 16)) & ~0x3f) == 0 && ((1L << (_la - 16)) & ((1L << (POSITIVE - 16)) | (1L << (ID - 16)) | (1L << (LPAREN - 16)) | (1L << (MINUS - 16)) | (1L << (LATITUDE - 16)) | (1L << (LONGITUDE - 16)) | (1L << (GRID - 16)) | (1L << (AMMO - 16)) | (1L << (LIFE - 16)) | (1L << (TRUE - 16)) | (1L << (FALSE - 16)) | (1L << (ENNEMI - 16)) | (1L << (GRAAL - 16)) | (1L << (NOT - 16)) | (1L << (NEARBY - 16)) | (1L << (ZOMBIE - 16)) | (1L << (PLAYER - 16)) | (1L << (DIRT - 16)) | (1L << (ROCK - 16)) | (1L << (VINES - 16)) | (1L << (MAP - 16)) | (1L << (RADIO - 16)) | (1L << (FRUITS - 16)) | (1L << (SODA - 16)))) != 0)) {
+				{
+				setState(339);
+				exprD();
+				setState(344);
+				_errHandler.sync(this);
+				_la = _input.LA(1);
+				while (_la==COMMA) {
+					{
+					{
+					setState(340);
+					match(COMMA);
+					setState(341);
+					exprD();
+					}
+					}
+					setState(346);
+					_errHandler.sync(this);
+					_la = _input.LA(1);
+				}
+				}
+			}
+
+			setState(349);
+			match(RPAREN);
 			}
 		}
 		catch (RecognitionException re) {
@@ -2367,10 +2468,10 @@ public class B314Parser extends Parser {
 
 	public final ExprEntContext exprEnt() throws RecognitionException {
 		ExprEntContext _localctx = new ExprEntContext(_ctx, getState());
-		enterRule(_localctx, 48, RULE_exprEnt);
+		enterRule(_localctx, 52, RULE_exprEnt);
 		int _la;
 		try {
-			setState(360);
+			setState(365);
 			_errHandler.sync(this);
 			switch (_input.LA(1)) {
 			case POSITIVE:
@@ -2378,17 +2479,17 @@ public class B314Parser extends Parser {
 				_localctx = new NumContext(_localctx);
 				enterOuterAlt(_localctx, 1);
 				{
-				setState(347);
+				setState(352);
 				_errHandler.sync(this);
 				_la = _input.LA(1);
 				if (_la==MINUS) {
 					{
-					setState(346);
+					setState(351);
 					match(MINUS);
 					}
 				}
 
-				setState(349);
+				setState(354);
 				match(POSITIVE);
 				}
 				break;
@@ -2396,7 +2497,7 @@ public class B314Parser extends Parser {
 				_localctx = new NameOfLatitudeContext(_localctx);
 				enterOuterAlt(_localctx, 2);
 				{
-				setState(350);
+				setState(355);
 				match(LATITUDE);
 				}
 				break;
@@ -2404,7 +2505,7 @@ public class B314Parser extends Parser {
 				_localctx = new NameOfLongitudeContext(_localctx);
 				enterOuterAlt(_localctx, 3);
 				{
-				setState(351);
+				setState(356);
 				match(LONGITUDE);
 				}
 				break;
@@ -2412,9 +2513,9 @@ public class B314Parser extends Parser {
 				_localctx = new NameOfGridSizeContext(_localctx);
 				enterOuterAlt(_localctx, 4);
 				{
-				setState(352);
+				setState(357);
 				match(GRID);
-				setState(353);
+				setState(358);
 				match(SIZE);
 				}
 				break;
@@ -2426,7 +2527,7 @@ public class B314Parser extends Parser {
 				_localctx = new NameOfAmmoOrUsableCountContext(_localctx);
 				enterOuterAlt(_localctx, 5);
 				{
-				setState(356);
+				setState(361);
 				_errHandler.sync(this);
 				switch (_input.LA(1)) {
 				case MAP:
@@ -2434,20 +2535,20 @@ public class B314Parser extends Parser {
 				case FRUITS:
 				case SODA:
 					{
-					setState(354);
+					setState(359);
 					usable();
 					}
 					break;
 				case AMMO:
 					{
-					setState(355);
+					setState(360);
 					match(AMMO);
 					}
 					break;
 				default:
 					throw new NoViableAltException(this);
 				}
-				setState(358);
+				setState(363);
 				match(COUNT);
 				}
 				break;
@@ -2455,7 +2556,7 @@ public class B314Parser extends Parser {
 				_localctx = new NameOfLifeContext(_localctx);
 				enterOuterAlt(_localctx, 6);
 				{
-				setState(359);
+				setState(364);
 				match(LIFE);
 				}
 				break;
@@ -2573,16 +2674,16 @@ public class B314Parser extends Parser {
 
 	public final OperationContext operation() throws RecognitionException {
 		OperationContext _localctx = new OperationContext(_ctx, getState());
-		enterRule(_localctx, 50, RULE_operation);
+		enterRule(_localctx, 54, RULE_operation);
 		try {
-			setState(367);
+			setState(372);
 			_errHandler.sync(this);
 			switch (_input.LA(1)) {
 			case PLUS:
 				_localctx = new NameOfPlusContext(_localctx);
 				enterOuterAlt(_localctx, 1);
 				{
-				setState(362);
+				setState(367);
 				match(PLUS);
 				}
 				break;
@@ -2590,7 +2691,7 @@ public class B314Parser extends Parser {
 				_localctx = new NameOfMinusContext(_localctx);
 				enterOuterAlt(_localctx, 2);
 				{
-				setState(363);
+				setState(368);
 				match(MINUS);
 				}
 				break;
@@ -2598,7 +2699,7 @@ public class B314Parser extends Parser {
 				_localctx = new NameOfMultiContext(_localctx);
 				enterOuterAlt(_localctx, 3);
 				{
-				setState(364);
+				setState(369);
 				match(MULTI);
 				}
 				break;
@@ -2606,7 +2707,7 @@ public class B314Parser extends Parser {
 				_localctx = new NameOfDivionContext(_localctx);
 				enterOuterAlt(_localctx, 4);
 				{
-				setState(365);
+				setState(370);
 				match(DIVISION);
 				}
 				break;
@@ -2614,7 +2715,7 @@ public class B314Parser extends Parser {
 				_localctx = new NameOfModuloContext(_localctx);
 				enterOuterAlt(_localctx, 5);
 				{
-				setState(366);
+				setState(371);
 				match(MODULO);
 				}
 				break;
@@ -2732,16 +2833,16 @@ public class B314Parser extends Parser {
 
 	public final OperatorContext operator() throws RecognitionException {
 		OperatorContext _localctx = new OperatorContext(_ctx, getState());
-		enterRule(_localctx, 52, RULE_operator);
+		enterRule(_localctx, 56, RULE_operator);
 		try {
-			setState(374);
+			setState(379);
 			_errHandler.sync(this);
 			switch (_input.LA(1)) {
 			case AND:
 				_localctx = new NameOfAndContext(_localctx);
 				enterOuterAlt(_localctx, 1);
 				{
-				setState(369);
+				setState(374);
 				match(AND);
 				}
 				break;
@@ -2749,7 +2850,7 @@ public class B314Parser extends Parser {
 				_localctx = new NameOfOrContext(_localctx);
 				enterOuterAlt(_localctx, 2);
 				{
-				setState(370);
+				setState(375);
 				match(OR);
 				}
 				break;
@@ -2757,7 +2858,7 @@ public class B314Parser extends Parser {
 				_localctx = new NameOfLessthanContext(_localctx);
 				enterOuterAlt(_localctx, 3);
 				{
-				setState(371);
+				setState(376);
 				match(LESSTHAN);
 				}
 				break;
@@ -2765,7 +2866,7 @@ public class B314Parser extends Parser {
 				_localctx = new NameOfgreaterthanContext(_localctx);
 				enterOuterAlt(_localctx, 4);
 				{
-				setState(372);
+				setState(377);
 				match(GREATERTHAN);
 				}
 				break;
@@ -2773,7 +2874,7 @@ public class B314Parser extends Parser {
 				_localctx = new NameOfEqualsContext(_localctx);
 				enterOuterAlt(_localctx, 5);
 				{
-				setState(373);
+				setState(378);
 				match(EQUALS);
 				}
 				break;
@@ -2902,16 +3003,16 @@ public class B314Parser extends Parser {
 
 	public final ExprBoolContext exprBool() throws RecognitionException {
 		ExprBoolContext _localctx = new ExprBoolContext(_ctx, getState());
-		enterRule(_localctx, 54, RULE_exprBool);
+		enterRule(_localctx, 58, RULE_exprBool);
 		try {
-			setState(386);
+			setState(391);
 			_errHandler.sync(this);
 			switch (_input.LA(1)) {
 			case TRUE:
 				_localctx = new NameOfTrueContext(_localctx);
 				enterOuterAlt(_localctx, 1);
 				{
-				setState(376);
+				setState(381);
 				match(TRUE);
 				}
 				break;
@@ -2919,7 +3020,7 @@ public class B314Parser extends Parser {
 				_localctx = new NameOfFalseContext(_localctx);
 				enterOuterAlt(_localctx, 2);
 				{
-				setState(377);
+				setState(382);
 				match(FALSE);
 				}
 				break;
@@ -2927,37 +3028,33 @@ public class B314Parser extends Parser {
 				_localctx = new NameOfEnnemiIsDirectionContext(_localctx);
 				enterOuterAlt(_localctx, 3);
 				{
-				setState(378);
+				setState(383);
 				match(ENNEMI);
-				setState(379);
+				setState(384);
 				match(IS);
-				{
-				setState(380);
+				setState(385);
 				direction();
-				}
 				}
 				break;
 			case GRAAL:
 				_localctx = new NameOfGraalIsDirectionContext(_localctx);
 				enterOuterAlt(_localctx, 4);
 				{
-				setState(381);
+				setState(386);
 				match(GRAAL);
-				setState(382);
+				setState(387);
 				match(IS);
-				{
-				setState(383);
+				setState(388);
 				direction();
-				}
 				}
 				break;
 			case NOT:
 				_localctx = new NameOfNotExprDContext(_localctx);
 				enterOuterAlt(_localctx, 5);
 				{
-				setState(384);
+				setState(389);
 				match(NOT);
-				setState(385);
+				setState(390);
 				exprD();
 				}
 				break;
@@ -3035,9 +3132,9 @@ public class B314Parser extends Parser {
 
 	public final ExprCaseContext exprCase() throws RecognitionException {
 		ExprCaseContext _localctx = new ExprCaseContext(_ctx, getState());
-		enterRule(_localctx, 56, RULE_exprCase);
+		enterRule(_localctx, 60, RULE_exprCase);
 		try {
-			setState(396);
+			setState(401);
 			_errHandler.sync(this);
 			switch (_input.LA(1)) {
 			case AMMO:
@@ -3055,7 +3152,7 @@ public class B314Parser extends Parser {
 				_localctx = new NameOfContentContext(_localctx);
 				enterOuterAlt(_localctx, 1);
 				{
-				setState(388);
+				setState(393);
 				content();
 				}
 				break;
@@ -3063,17 +3160,17 @@ public class B314Parser extends Parser {
 				_localctx = new NameOfExprCaseContext(_localctx);
 				enterOuterAlt(_localctx, 2);
 				{
-				setState(389);
-				match(NEARBY);
-				setState(390);
-				match(LBRACKET);
-				setState(391);
-				exprD();
-				setState(392);
-				match(COMMA);
-				setState(393);
-				exprD();
 				setState(394);
+				match(NEARBY);
+				setState(395);
+				match(LBRACKET);
+				setState(396);
+				exprD();
+				setState(397);
+				match(COMMA);
+				setState(398);
+				exprD();
+				setState(399);
 				match(RBRACKET);
 				}
 				break;
@@ -3229,9 +3326,9 @@ public class B314Parser extends Parser {
 
 	public final ContentContext content() throws RecognitionException {
 		ContentContext _localctx = new ContentContext(_ctx, getState());
-		enterRule(_localctx, 58, RULE_content);
+		enterRule(_localctx, 62, RULE_content);
 		try {
-			setState(405);
+			setState(410);
 			_errHandler.sync(this);
 			switch (_input.LA(1)) {
 			case DIRT:
@@ -3240,7 +3337,7 @@ public class B314Parser extends Parser {
 				_localctx = new NameOfCaseContext(_localctx);
 				enterOuterAlt(_localctx, 1);
 				{
-				setState(398);
+				setState(403);
 				rcase();
 				}
 				break;
@@ -3248,7 +3345,7 @@ public class B314Parser extends Parser {
 				_localctx = new NameOfZombieContext(_localctx);
 				enterOuterAlt(_localctx, 2);
 				{
-				setState(399);
+				setState(404);
 				match(ZOMBIE);
 				}
 				break;
@@ -3256,7 +3353,7 @@ public class B314Parser extends Parser {
 				_localctx = new NameOfPlayerContext(_localctx);
 				enterOuterAlt(_localctx, 3);
 				{
-				setState(400);
+				setState(405);
 				match(PLAYER);
 				}
 				break;
@@ -3264,7 +3361,7 @@ public class B314Parser extends Parser {
 				_localctx = new NameOfEnnemiContext(_localctx);
 				enterOuterAlt(_localctx, 4);
 				{
-				setState(401);
+				setState(406);
 				match(ENNEMI);
 				}
 				break;
@@ -3272,7 +3369,7 @@ public class B314Parser extends Parser {
 				_localctx = new NameOfAmmoContext(_localctx);
 				enterOuterAlt(_localctx, 5);
 				{
-				setState(402);
+				setState(407);
 				match(AMMO);
 				}
 				break;
@@ -3283,7 +3380,7 @@ public class B314Parser extends Parser {
 				_localctx = new NameOfUsableContext(_localctx);
 				enterOuterAlt(_localctx, 6);
 				{
-				setState(403);
+				setState(408);
 				usable();
 				}
 				break;
@@ -3291,7 +3388,7 @@ public class B314Parser extends Parser {
 				_localctx = new NameOfGraalContext(_localctx);
 				enterOuterAlt(_localctx, 7);
 				{
-				setState(404);
+				setState(409);
 				match(GRAAL);
 				}
 				break;
@@ -3375,16 +3472,16 @@ public class B314Parser extends Parser {
 
 	public final RcaseContext rcase() throws RecognitionException {
 		RcaseContext _localctx = new RcaseContext(_ctx, getState());
-		enterRule(_localctx, 60, RULE_rcase);
+		enterRule(_localctx, 64, RULE_rcase);
 		try {
-			setState(410);
+			setState(415);
 			_errHandler.sync(this);
 			switch (_input.LA(1)) {
 			case DIRT:
 				_localctx = new NameOfDirtContext(_localctx);
 				enterOuterAlt(_localctx, 1);
 				{
-				setState(407);
+				setState(412);
 				match(DIRT);
 				}
 				break;
@@ -3392,7 +3489,7 @@ public class B314Parser extends Parser {
 				_localctx = new NameOfRockContext(_localctx);
 				enterOuterAlt(_localctx, 2);
 				{
-				setState(408);
+				setState(413);
 				match(ROCK);
 				}
 				break;
@@ -3400,7 +3497,7 @@ public class B314Parser extends Parser {
 				_localctx = new NameOfVinesContext(_localctx);
 				enterOuterAlt(_localctx, 3);
 				{
-				setState(409);
+				setState(414);
 				match(VINES);
 				}
 				break;
@@ -3420,34 +3517,6 @@ public class B314Parser extends Parser {
 	}
 
 	public static class ExprGContext extends ParserRuleContext {
-		public ExprGContext(ParserRuleContext parent, int invokingState) {
-			super(parent, invokingState);
-		}
-		@Override public int getRuleIndex() { return RULE_exprG; }
-	 
-		public ExprGContext() { }
-		public void copyFrom(ExprGContext ctx) {
-			super.copyFrom(ctx);
-		}
-	}
-	public static class NameOfIDContext extends ExprGContext {
-		public TerminalNode ID() { return getToken(B314Parser.ID, 0); }
-		public NameOfIDContext(ExprGContext ctx) { copyFrom(ctx); }
-		@Override
-		public void enterRule(ParseTreeListener listener) {
-			if ( listener instanceof B314Listener ) ((B314Listener)listener).enterNameOfID(this);
-		}
-		@Override
-		public void exitRule(ParseTreeListener listener) {
-			if ( listener instanceof B314Listener ) ((B314Listener)listener).exitNameOfID(this);
-		}
-		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof B314Visitor ) return ((B314Visitor<? extends T>)visitor).visitNameOfID(this);
-			else return visitor.visitChildren(this);
-		}
-	}
-	public static class NameOfExprGContext extends ExprGContext {
 		public TerminalNode ID() { return getToken(B314Parser.ID, 0); }
 		public TerminalNode LBRACKET() { return getToken(B314Parser.LBRACKET, 0); }
 		public List<ExprDContext> exprD() {
@@ -3458,61 +3527,62 @@ public class B314Parser extends Parser {
 		}
 		public TerminalNode RBRACKET() { return getToken(B314Parser.RBRACKET, 0); }
 		public TerminalNode COMMA() { return getToken(B314Parser.COMMA, 0); }
-		public NameOfExprGContext(ExprGContext ctx) { copyFrom(ctx); }
+		public ExprGContext(ParserRuleContext parent, int invokingState) {
+			super(parent, invokingState);
+		}
+		@Override public int getRuleIndex() { return RULE_exprG; }
 		@Override
 		public void enterRule(ParseTreeListener listener) {
-			if ( listener instanceof B314Listener ) ((B314Listener)listener).enterNameOfExprG(this);
+			if ( listener instanceof B314Listener ) ((B314Listener)listener).enterExprG(this);
 		}
 		@Override
 		public void exitRule(ParseTreeListener listener) {
-			if ( listener instanceof B314Listener ) ((B314Listener)listener).exitNameOfExprG(this);
+			if ( listener instanceof B314Listener ) ((B314Listener)listener).exitExprG(this);
 		}
 		@Override
 		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof B314Visitor ) return ((B314Visitor<? extends T>)visitor).visitNameOfExprG(this);
+			if ( visitor instanceof B314Visitor ) return ((B314Visitor<? extends T>)visitor).visitExprG(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
 	public final ExprGContext exprG() throws RecognitionException {
 		ExprGContext _localctx = new ExprGContext(_ctx, getState());
-		enterRule(_localctx, 62, RULE_exprG);
+		enterRule(_localctx, 66, RULE_exprG);
 		int _la;
 		try {
-			setState(422);
+			setState(427);
 			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,43,_ctx) ) {
 			case 1:
-				_localctx = new NameOfIDContext(_localctx);
 				enterOuterAlt(_localctx, 1);
 				{
-				setState(412);
+				setState(417);
 				match(ID);
 				}
 				break;
 			case 2:
-				_localctx = new NameOfExprGContext(_localctx);
 				enterOuterAlt(_localctx, 2);
 				{
-				setState(413);
-				match(ID);
-				setState(414);
-				match(LBRACKET);
-				setState(415);
-				exprD();
 				setState(418);
+				match(ID);
+				setState(419);
+				match(LBRACKET);
+				setState(420);
+				exprD();
+				setState(423);
 				_errHandler.sync(this);
 				_la = _input.LA(1);
 				if (_la==COMMA) {
 					{
-					setState(416);
+					setState(421);
 					match(COMMA);
-					setState(417);
+					setState(422);
 					exprD();
 					}
 				}
 
-				setState(420);
+				setState(425);
 				match(RBRACKET);
 				}
 				break;
@@ -3621,54 +3691,48 @@ public class B314Parser extends Parser {
 
 	public final ActionContext action() throws RecognitionException {
 		ActionContext _localctx = new ActionContext(_ctx, getState());
-		enterRule(_localctx, 64, RULE_action);
+		enterRule(_localctx, 68, RULE_action);
 		try {
-			setState(432);
+			setState(437);
 			_errHandler.sync(this);
 			switch (_input.LA(1)) {
 			case MOVE:
 				_localctx = new NameOfMoveDirectionContext(_localctx);
 				enterOuterAlt(_localctx, 1);
 				{
-				setState(424);
+				setState(429);
 				match(MOVE);
-				{
-				setState(425);
+				setState(430);
 				direction();
-				}
 				}
 				break;
 			case SHOOT:
 				_localctx = new NameOfShootDirectionContext(_localctx);
 				enterOuterAlt(_localctx, 2);
 				{
-				setState(426);
+				setState(431);
 				match(SHOOT);
-				{
-				setState(427);
+				setState(432);
 				direction();
-				}
 				}
 				break;
 			case USE:
 				_localctx = new NameOfUseUsableContext(_localctx);
 				enterOuterAlt(_localctx, 3);
 				{
-				setState(428);
+				setState(433);
 				match(USE);
-				{
-				setState(429);
+				setState(434);
 				usable();
-				}
 				}
 				break;
 			case DO:
 				_localctx = new NameOfDoNothingContext(_localctx);
 				enterOuterAlt(_localctx, 4);
 				{
-				setState(430);
+				setState(435);
 				match(DO);
-				setState(431);
+				setState(436);
 				match(NOTHING);
 				}
 				break;
@@ -3769,16 +3833,16 @@ public class B314Parser extends Parser {
 
 	public final UsableContext usable() throws RecognitionException {
 		UsableContext _localctx = new UsableContext(_ctx, getState());
-		enterRule(_localctx, 66, RULE_usable);
+		enterRule(_localctx, 70, RULE_usable);
 		try {
-			setState(438);
+			setState(443);
 			_errHandler.sync(this);
 			switch (_input.LA(1)) {
 			case MAP:
 				_localctx = new NameOfMapContext(_localctx);
 				enterOuterAlt(_localctx, 1);
 				{
-				setState(434);
+				setState(439);
 				match(MAP);
 				}
 				break;
@@ -3786,7 +3850,7 @@ public class B314Parser extends Parser {
 				_localctx = new NameOfRadioContext(_localctx);
 				enterOuterAlt(_localctx, 2);
 				{
-				setState(435);
+				setState(440);
 				match(RADIO);
 				}
 				break;
@@ -3794,7 +3858,7 @@ public class B314Parser extends Parser {
 				_localctx = new NameOfFruitsContext(_localctx);
 				enterOuterAlt(_localctx, 3);
 				{
-				setState(436);
+				setState(441);
 				match(FRUITS);
 				}
 				break;
@@ -3802,7 +3866,7 @@ public class B314Parser extends Parser {
 				_localctx = new NameOfSodaContext(_localctx);
 				enterOuterAlt(_localctx, 4);
 				{
-				setState(437);
+				setState(442);
 				match(SODA);
 				}
 				break;
@@ -3903,16 +3967,16 @@ public class B314Parser extends Parser {
 
 	public final DirectionContext direction() throws RecognitionException {
 		DirectionContext _localctx = new DirectionContext(_ctx, getState());
-		enterRule(_localctx, 68, RULE_direction);
+		enterRule(_localctx, 72, RULE_direction);
 		try {
-			setState(444);
+			setState(449);
 			_errHandler.sync(this);
 			switch (_input.LA(1)) {
 			case NORTH:
 				_localctx = new NameOfNorthContext(_localctx);
 				enterOuterAlt(_localctx, 1);
 				{
-				setState(440);
+				setState(445);
 				match(NORTH);
 				}
 				break;
@@ -3920,7 +3984,7 @@ public class B314Parser extends Parser {
 				_localctx = new NameOfSouthContext(_localctx);
 				enterOuterAlt(_localctx, 2);
 				{
-				setState(441);
+				setState(446);
 				match(SOUTH);
 				}
 				break;
@@ -3928,7 +3992,7 @@ public class B314Parser extends Parser {
 				_localctx = new NameOfEastContext(_localctx);
 				enterOuterAlt(_localctx, 3);
 				{
-				setState(442);
+				setState(447);
 				match(EAST);
 				}
 				break;
@@ -3936,7 +4000,7 @@ public class B314Parser extends Parser {
 				_localctx = new NameOfWestContext(_localctx);
 				enterOuterAlt(_localctx, 4);
 				{
-				setState(443);
+				setState(448);
 				match(WEST);
 				}
 				break;
@@ -3980,11 +4044,11 @@ public class B314Parser extends Parser {
 
 	public final VarFuncDeclContext varFuncDecl() throws RecognitionException {
 		VarFuncDeclContext _localctx = new VarFuncDeclContext(_ctx, getState());
-		enterRule(_localctx, 70, RULE_varFuncDecl);
+		enterRule(_localctx, 74, RULE_varFuncDecl);
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(446);
+			setState(451);
 			varDecl();
 			}
 		}
@@ -4068,122 +4132,119 @@ public class B314Parser extends Parser {
 
 	public final FctDeclContext fctDecl() throws RecognitionException {
 		FctDeclContext _localctx = new FctDeclContext(_ctx, getState());
-		enterRule(_localctx, 72, RULE_fctDecl);
+		enterRule(_localctx, 76, RULE_fctDecl);
 		int _la;
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(448);
+			setState(453);
 			match(ID);
-			setState(449);
+			setState(454);
 			match(AS);
-			setState(450);
+			setState(455);
 			match(FUNCTION);
-			setState(451);
+			setState(456);
 			match(LPAREN);
-			setState(460);
+			setState(465);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
 			if (_la==ID) {
 				{
-				setState(452);
-				varFuncDecl();
 				setState(457);
+				varFuncDecl();
+				setState(462);
 				_errHandler.sync(this);
 				_la = _input.LA(1);
 				while (_la==COMMA) {
 					{
 					{
-					setState(453);
+					setState(458);
 					match(COMMA);
-					setState(454);
+					setState(459);
 					varFuncDecl();
 					}
 					}
-					setState(459);
+					setState(464);
 					_errHandler.sync(this);
 					_la = _input.LA(1);
 				}
 				}
 			}
 
-			setState(462);
+			setState(467);
 			match(RPAREN);
-			setState(463);
+			setState(468);
 			match(COLON);
-			setState(466);
+			setState(471);
 			_errHandler.sync(this);
 			switch (_input.LA(1)) {
 			case SQUARE:
 			case BOOLEAN:
 			case INTEGER:
 				{
-				setState(464);
+				setState(469);
 				scalar();
 				}
 				break;
 			case VOID:
 				{
-				setState(465);
+				setState(470);
 				match(VOID);
 				}
 				break;
 			default:
 				throw new NoViableAltException(this);
 			}
-			setState(477);
+			setState(482);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
 			if (_la==DECLARE) {
 				{
-				setState(468);
+				setState(473);
 				match(DECLARE);
-				setState(469);
+				setState(474);
 				match(LOCAL);
-				setState(473); 
+				setState(478); 
 				_errHandler.sync(this);
 				_la = _input.LA(1);
 				do {
 					{
 					{
-					setState(470);
+					setState(475);
 					varDecl();
-					setState(471);
+					setState(476);
 					match(SEMICOLON);
 					}
 					}
-					setState(475); 
+					setState(480); 
 					_errHandler.sync(this);
 					_la = _input.LA(1);
 				} while ( _la==ID );
 				}
 			}
 
-			setState(479);
+			setState(484);
 			match(DO);
-			setState(481); 
+			setState(486); 
 			_errHandler.sync(this);
 			_la = _input.LA(1);
 			do {
 				{
 				{
-				setState(480);
+				setState(485);
 				instruction();
 				}
 				}
-				setState(483); 
+				setState(488); 
 				_errHandler.sync(this);
 				_la = _input.LA(1);
 			} while ( (((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << IF) | (1L << WHILE) | (1L << NOINSTR) | (1L << NEXT) | (1L << COMPUTE) | (1L << SET))) != 0) );
-			setState(485);
+			setState(490);
 			match(RETURN);
-			setState(488);
+			setState(493);
 			_errHandler.sync(this);
 			switch (_input.LA(1)) {
-			case SQUARE:
 			case POSITIVE:
-			case BOOLEAN:
-			case INTEGER:
 			case ID:
 			case LPAREN:
 			case MINUS:
@@ -4208,20 +4269,20 @@ public class B314Parser extends Parser {
 			case FRUITS:
 			case SODA:
 				{
-				setState(486);
+				setState(491);
 				exprD();
 				}
 				break;
 			case VOID:
 				{
-				setState(487);
+				setState(492);
 				match(VOID);
 				}
 				break;
 			default:
 				throw new NoViableAltException(this);
 			}
-			setState(490);
+			setState(495);
 			match(DONE);
 			}
 		}
@@ -4262,13 +4323,13 @@ public class B314Parser extends Parser {
 
 	public final ImpDeclContext impDecl() throws RecognitionException {
 		ImpDeclContext _localctx = new ImpDeclContext(_ctx, getState());
-		enterRule(_localctx, 74, RULE_impDecl);
+		enterRule(_localctx, 78, RULE_impDecl);
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(492);
+			setState(497);
 			match(IMPORT);
-			setState(493);
+			setState(498);
 			fileDecl();
 			}
 		}
@@ -4309,13 +4370,13 @@ public class B314Parser extends Parser {
 
 	public final FileDeclContext fileDecl() throws RecognitionException {
 		FileDeclContext _localctx = new FileDeclContext(_ctx, getState());
-		enterRule(_localctx, 76, RULE_fileDecl);
+		enterRule(_localctx, 80, RULE_fileDecl);
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(495);
+			setState(500);
 			fileName();
-			setState(496);
+			setState(501);
 			match(EXTENSION);
 			}
 		}
@@ -4353,11 +4414,11 @@ public class B314Parser extends Parser {
 
 	public final FileNameContext fileName() throws RecognitionException {
 		FileNameContext _localctx = new FileNameContext(_ctx, getState());
-		enterRule(_localctx, 78, RULE_fileName);
+		enterRule(_localctx, 82, RULE_fileName);
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(498);
+			setState(503);
 			match(ID);
 			}
 		}
@@ -4373,194 +4434,195 @@ public class B314Parser extends Parser {
 	}
 
 	public static final String _serializedATN =
-		"\3\u608b\ua72a\u8133\ub9ed\u417c\u3be7\u7786\u5964\3R\u01f7\4\2\t\2\4"+
+		"\3\u608b\ua72a\u8133\ub9ed\u417c\u3be7\u7786\u5964\3R\u01fc\4\2\t\2\4"+
 		"\3\t\3\4\4\t\4\4\5\t\5\4\6\t\6\4\7\t\7\4\b\t\b\4\t\t\t\4\n\t\n\4\13\t"+
 		"\13\4\f\t\f\4\r\t\r\4\16\t\16\4\17\t\17\4\20\t\20\4\21\t\21\4\22\t\22"+
 		"\4\23\t\23\4\24\t\24\4\25\t\25\4\26\t\26\4\27\t\27\4\30\t\30\4\31\t\31"+
 		"\4\32\t\32\4\33\t\33\4\34\t\34\4\35\t\35\4\36\t\36\4\37\t\37\4 \t \4!"+
-		"\t!\4\"\t\"\4#\t#\4$\t$\4%\t%\4&\t&\4\'\t\'\4(\t(\4)\t)\3\2\3\2\3\2\5"+
-		"\2V\n\2\3\3\3\3\3\3\3\3\3\3\3\3\3\3\7\3_\n\3\f\3\16\3b\13\3\3\3\3\3\3"+
-		"\3\3\3\3\3\7\3i\n\3\f\3\16\3l\13\3\3\3\3\3\3\3\5\3q\n\3\3\3\3\3\3\3\3"+
-		"\3\6\3w\n\3\r\3\16\3x\3\3\3\3\3\3\3\4\3\4\3\4\3\4\3\4\3\4\3\4\3\4\3\4"+
-		"\3\4\3\5\3\5\3\5\3\5\3\5\3\5\3\5\6\5\u008f\n\5\r\5\16\5\u0090\3\5\3\5"+
-		"\3\6\3\6\3\6\3\6\3\6\5\6\u009a\n\6\3\7\3\7\3\7\3\7\6\7\u00a0\n\7\r\7\16"+
-		"\7\u00a1\3\7\3\7\6\7\u00a6\n\7\r\7\16\7\u00a7\5\7\u00aa\n\7\3\7\3\7\3"+
-		"\b\3\b\3\b\3\b\6\b\u00b2\n\b\r\b\16\b\u00b3\3\b\3\b\3\t\3\t\3\t\3\t\6"+
-		"\t\u00bc\n\t\r\t\16\t\u00bd\3\t\3\t\6\t\u00c2\n\t\r\t\16\t\u00c3\5\t\u00c6"+
-		"\n\t\3\t\3\t\3\n\3\n\3\n\3\n\6\n\u00ce\n\n\r\n\16\n\u00cf\3\n\3\n\3\13"+
-		"\3\13\3\13\3\13\3\13\3\13\3\13\5\13\u00db\n\13\3\f\3\f\3\f\3\r\3\r\3\r"+
-		"\3\r\3\r\3\r\3\r\3\r\3\r\3\r\3\16\3\16\3\16\3\16\3\16\3\17\3\17\3\17\3"+
-		"\17\3\17\3\17\3\17\3\17\7\17\u00f7\n\17\f\17\16\17\u00fa\13\17\3\17\3"+
-		"\17\3\17\3\17\7\17\u0100\n\17\f\17\16\17\u0103\13\17\3\17\3\17\3\17\3"+
-		"\20\3\20\3\20\3\20\3\21\3\21\3\21\3\21\3\22\3\22\3\22\3\22\3\22\6\22\u0115"+
-		"\n\22\r\22\16\22\u0116\5\22\u0119\n\22\3\22\3\22\6\22\u011d\n\22\r\22"+
-		"\16\22\u011e\3\22\3\22\3\23\3\23\5\23\u0125\n\23\3\24\3\24\3\25\3\25\3"+
-		"\25\5\25\u012c\n\25\3\26\3\26\3\26\3\26\3\26\5\26\u0133\n\26\3\26\3\26"+
-		"\3\27\3\27\3\27\3\27\3\30\3\30\3\31\3\31\3\31\3\31\3\31\3\31\3\31\3\31"+
-		"\7\31\u0145\n\31\f\31\16\31\u0148\13\31\5\31\u014a\n\31\3\31\3\31\3\31"+
-		"\3\31\3\31\3\31\3\31\5\31\u0153\n\31\3\31\3\31\5\31\u0157\n\31\3\31\3"+
-		"\31\5\31\u015b\n\31\3\32\5\32\u015e\n\32\3\32\3\32\3\32\3\32\3\32\3\32"+
-		"\3\32\5\32\u0167\n\32\3\32\3\32\5\32\u016b\n\32\3\33\3\33\3\33\3\33\3"+
-		"\33\5\33\u0172\n\33\3\34\3\34\3\34\3\34\3\34\5\34\u0179\n\34\3\35\3\35"+
-		"\3\35\3\35\3\35\3\35\3\35\3\35\3\35\3\35\5\35\u0185\n\35\3\36\3\36\3\36"+
-		"\3\36\3\36\3\36\3\36\3\36\5\36\u018f\n\36\3\37\3\37\3\37\3\37\3\37\3\37"+
-		"\3\37\5\37\u0198\n\37\3 \3 \3 \5 \u019d\n \3!\3!\3!\3!\3!\3!\5!\u01a5"+
-		"\n!\3!\3!\5!\u01a9\n!\3\"\3\"\3\"\3\"\3\"\3\"\3\"\3\"\5\"\u01b3\n\"\3"+
-		"#\3#\3#\3#\5#\u01b9\n#\3$\3$\3$\3$\5$\u01bf\n$\3%\3%\3&\3&\3&\3&\3&\3"+
-		"&\3&\7&\u01ca\n&\f&\16&\u01cd\13&\5&\u01cf\n&\3&\3&\3&\3&\5&\u01d5\n&"+
-		"\3&\3&\3&\3&\3&\6&\u01dc\n&\r&\16&\u01dd\5&\u01e0\n&\3&\3&\6&\u01e4\n"+
-		"&\r&\16&\u01e5\3&\3&\3&\5&\u01eb\n&\3&\3&\3\'\3\'\3\'\3(\3(\3(\3)\3)\3"+
-		")\2\2*\2\4\6\b\n\f\16\20\22\24\26\30\32\34\36 \"$&(*,.\60\62\64\668:<"+
-		">@BDFHJLNP\2\2\2\u022c\2U\3\2\2\2\4W\3\2\2\2\6}\3\2\2\2\b\u0087\3\2\2"+
-		"\2\n\u0099\3\2\2\2\f\u009b\3\2\2\2\16\u00ad\3\2\2\2\20\u00b7\3\2\2\2\22"+
-		"\u00c9\3\2\2\2\24\u00da\3\2\2\2\26\u00dc\3\2\2\2\30\u00df\3\2\2\2\32\u00e9"+
-		"\3\2\2\2\34\u00ee\3\2\2\2\36\u0107\3\2\2\2 \u010b\3\2\2\2\"\u0118\3\2"+
-		"\2\2$\u0124\3\2\2\2&\u0126\3\2\2\2(\u012b\3\2\2\2*\u012d\3\2\2\2,\u0136"+
-		"\3\2\2\2.\u013a\3\2\2\2\60\u0152\3\2\2\2\62\u016a\3\2\2\2\64\u0171\3\2"+
-		"\2\2\66\u0178\3\2\2\28\u0184\3\2\2\2:\u018e\3\2\2\2<\u0197\3\2\2\2>\u019c"+
-		"\3\2\2\2@\u01a8\3\2\2\2B\u01b2\3\2\2\2D\u01b8\3\2\2\2F\u01be\3\2\2\2H"+
-		"\u01c0\3\2\2\2J\u01c2\3\2\2\2L\u01ee\3\2\2\2N\u01f1\3\2\2\2P\u01f4\3\2"+
-		"\2\2RV\5\34\17\2SV\5\4\3\2TV\5\b\5\2UR\3\2\2\2US\3\2\2\2UT\3\2\2\2V\3"+
-		"\3\2\2\2WX\7\3\2\2XY\7\4\2\2Y`\7\5\2\2Z[\5,\27\2[\\\7\6\2\2\\_\3\2\2\2"+
-		"]_\5J&\2^Z\3\2\2\2^]\3\2\2\2_b\3\2\2\2`^\3\2\2\2`a\3\2\2\2ac\3\2\2\2b"+
-		"`\3\2\2\2cj\5\6\4\2de\5,\27\2ef\7\6\2\2fi\3\2\2\2gi\5J&\2hd\3\2\2\2hg"+
-		"\3\2\2\2il\3\2\2\2jh\3\2\2\2jk\3\2\2\2kp\3\2\2\2lj\3\2\2\2mn\7\7\2\2n"+
-		"o\7\b\2\2oq\7\t\2\2pm\3\2\2\2pq\3\2\2\2qr\3\2\2\2rs\7\n\2\2st\7\13\2\2"+
-		"tv\7\f\2\2uw\5\n\6\2vu\3\2\2\2wx\3\2\2\2xv\3\2\2\2xy\3\2\2\2yz\3\2\2\2"+
-		"z{\7\r\2\2{|\7\2\2\3|\5\3\2\2\2}~\7\16\2\2~\177\7\17\2\2\177\u0080\7\20"+
-		"\2\2\u0080\u0081\7\21\2\2\u0081\u0082\7\22\2\2\u0082\u0083\7\23\2\2\u0083"+
-		"\u0084\7\22\2\2\u0084\u0085\7\24\2\2\u0085\u0086\7\6\2\2\u0086\7\3\2\2"+
-		"\2\u0087\u0088\7\3\2\2\u0088\u0089\7\4\2\2\u0089\u008e\7\5\2\2\u008a\u008b"+
-		"\5,\27\2\u008b\u008c\7\6\2\2\u008c\u008f\3\2\2\2\u008d\u008f\5J&\2\u008e"+
-		"\u008a\3\2\2\2\u008e\u008d\3\2\2\2\u008f\u0090\3\2\2\2\u0090\u008e\3\2"+
-		"\2\2\u0090\u0091\3\2\2\2\u0091\u0092\3\2\2\2\u0092\u0093\7\2\2\3\u0093"+
-		"\t\3\2\2\2\u0094\u009a\5\20\t\2\u0095\u009a\5\22\n\2\u0096\u009a\5\30"+
-		"\r\2\u0097\u009a\5\32\16\2\u0098\u009a\7\25\2\2\u0099\u0094\3\2\2\2\u0099"+
-		"\u0095\3\2\2\2\u0099\u0096\3\2\2\2\u0099\u0097\3\2\2\2\u0099\u0098\3\2"+
-		"\2\2\u009a\13\3\2\2\2\u009b\u009c\7\26\2\2\u009c\u009d\5\60\31\2\u009d"+
-		"\u009f\7\27\2\2\u009e\u00a0\5\24\13\2\u009f\u009e\3\2\2\2\u00a0\u00a1"+
-		"\3\2\2\2\u00a1\u009f\3\2\2\2\u00a1\u00a2\3\2\2\2\u00a2\u00a9\3\2\2\2\u00a3"+
-		"\u00a5\7\30\2\2\u00a4\u00a6\5\24\13\2\u00a5\u00a4\3\2\2\2\u00a6\u00a7"+
-		"\3\2\2\2\u00a7\u00a5\3\2\2\2\u00a7\u00a8\3\2\2\2\u00a8\u00aa\3\2\2\2\u00a9"+
-		"\u00a3\3\2\2\2\u00a9\u00aa\3\2\2\2\u00aa\u00ab\3\2\2\2\u00ab\u00ac\7\r"+
-		"\2\2\u00ac\r\3\2\2\2\u00ad\u00ae\7\31\2\2\u00ae\u00af\5\60\31\2\u00af"+
-		"\u00b1\7\f\2\2\u00b0\u00b2\5\24\13\2\u00b1\u00b0\3\2\2\2\u00b2\u00b3\3"+
-		"\2\2\2\u00b3\u00b1\3\2\2\2\u00b3\u00b4\3\2\2\2\u00b4\u00b5\3\2\2\2\u00b5"+
-		"\u00b6\7\r\2\2\u00b6\17\3\2\2\2\u00b7\u00b8\7\26\2\2\u00b8\u00b9\5\60"+
-		"\31\2\u00b9\u00bb\7\27\2\2\u00ba\u00bc\5\n\6\2\u00bb\u00ba\3\2\2\2\u00bc"+
-		"\u00bd\3\2\2\2\u00bd\u00bb\3\2\2\2\u00bd\u00be\3\2\2\2\u00be\u00c5\3\2"+
-		"\2\2\u00bf\u00c1\7\30\2\2\u00c0\u00c2\5\n\6\2\u00c1\u00c0\3\2\2\2\u00c2"+
-		"\u00c3\3\2\2\2\u00c3\u00c1\3\2\2\2\u00c3\u00c4\3\2\2\2\u00c4\u00c6\3\2"+
-		"\2\2\u00c5\u00bf\3\2\2\2\u00c5\u00c6\3\2\2\2\u00c6\u00c7\3\2\2\2\u00c7"+
-		"\u00c8\7\r\2\2\u00c8\21\3\2\2\2\u00c9\u00ca\7\31\2\2\u00ca\u00cb\5\60"+
-		"\31\2\u00cb\u00cd\7\f\2\2\u00cc\u00ce\5\n\6\2\u00cd\u00cc\3\2\2\2\u00ce"+
-		"\u00cf\3\2\2\2\u00cf\u00cd\3\2\2\2\u00cf\u00d0\3\2\2\2\u00d0\u00d1\3\2"+
-		"\2\2\u00d1\u00d2\7\r\2\2\u00d2\23\3\2\2\2\u00d3\u00db\7\32\2\2\u00d4\u00db"+
-		"\5\f\7\2\u00d5\u00db\5\16\b\2\u00d6\u00db\5\32\16\2\u00d7\u00d8\7\33\2"+
-		"\2\u00d8\u00db\5B\"\2\u00d9\u00db\5\26\f\2\u00da\u00d3\3\2\2\2\u00da\u00d4"+
-		"\3\2\2\2\u00da\u00d5\3\2\2\2\u00da\u00d6\3\2\2\2\u00da\u00d7\3\2\2\2\u00da"+
-		"\u00d9\3\2\2\2\u00db\25\3\2\2\2\u00dc\u00dd\7\34\2\2\u00dd\u00de\5\60"+
-		"\31\2\u00de\27\3\2\2\2\u00df\u00e0\7\35\2\2\u00e0\u00e1\7\16\2\2\u00e1"+
-		"\u00e2\7\21\2\2\u00e2\u00e3\5\60\31\2\u00e3\u00e4\7\23\2\2\u00e4\u00e5"+
-		"\5\60\31\2\u00e5\u00e6\7\24\2\2\u00e6\u00e7\7\36\2\2\u00e7\u00e8\5<\37"+
-		"\2\u00e8\31\3\2\2\2\u00e9\u00ea\7\35\2\2\u00ea\u00eb\5@!\2\u00eb\u00ec"+
-		"\7\36\2\2\u00ec\u00ed\5\60\31\2\u00ed\33\3\2\2\2\u00ee\u00ef\7\3\2\2\u00ef"+
-		"\u00f0\7\4\2\2\u00f0\u00f8\7\5\2\2\u00f1\u00f2\5,\27\2\u00f2\u00f3\7\6"+
-		"\2\2\u00f3\u00f7\3\2\2\2\u00f4\u00f7\5J&\2\u00f5\u00f7\5L\'\2\u00f6\u00f1"+
-		"\3\2\2\2\u00f6\u00f4\3\2\2\2\u00f6\u00f5\3\2\2\2\u00f7\u00fa\3\2\2\2\u00f8"+
-		"\u00f6\3\2\2\2\u00f8\u00f9\3\2\2\2\u00f9\u00fb\3\2\2\2\u00fa\u00f8\3\2"+
-		"\2\2\u00fb\u00fc\7\7\2\2\u00fc\u00fd\7\b\2\2\u00fd\u0101\7\t\2\2\u00fe"+
-		"\u0100\5 \21\2\u00ff\u00fe\3\2\2\2\u0100\u0103\3\2\2\2\u0101\u00ff\3\2"+
-		"\2\2\u0101\u0102\3\2\2\2\u0102\u0104\3\2\2\2\u0103\u0101\3\2\2\2\u0104"+
-		"\u0105\5\36\20\2\u0105\u0106\7\2\2\3\u0106\35\3\2\2\2\u0107\u0108\7\n"+
-		"\2\2\u0108\u0109\7\13\2\2\u0109\u010a\5\"\22\2\u010a\37\3\2\2\2\u010b"+
-		"\u010c\7\7\2\2\u010c\u010d\5\60\31\2\u010d\u010e\5\"\22\2\u010e!\3\2\2"+
-		"\2\u010f\u0110\7\3\2\2\u0110\u0114\7\37\2\2\u0111\u0112\5,\27\2\u0112"+
-		"\u0113\7\6\2\2\u0113\u0115\3\2\2\2\u0114\u0111\3\2\2\2\u0115\u0116\3\2"+
-		"\2\2\u0116\u0114\3\2\2\2\u0116\u0117\3\2\2\2\u0117\u0119\3\2\2\2\u0118"+
-		"\u010f\3\2\2\2\u0118\u0119\3\2\2\2\u0119\u011a\3\2\2\2\u011a\u011c\7\f"+
-		"\2\2\u011b\u011d\5\24\13\2\u011c\u011b\3\2\2\2\u011d\u011e\3\2\2\2\u011e"+
-		"\u011c\3\2\2\2\u011e\u011f\3\2\2\2\u011f\u0120\3\2\2\2\u0120\u0121\7\r"+
-		"\2\2\u0121#\3\2\2\2\u0122\u0125\5&\24\2\u0123\u0125\5*\26\2\u0124\u0122"+
-		"\3\2\2\2\u0124\u0123\3\2\2\2\u0125%\3\2\2\2\u0126\u0127\5(\25\2\u0127"+
-		"\'\3\2\2\2\u0128\u012c\7 \2\2\u0129\u012c\7!\2\2\u012a\u012c\7\20\2\2"+
-		"\u012b\u0128\3\2\2\2\u012b\u0129\3\2\2\2\u012b\u012a\3\2\2\2\u012c)\3"+
-		"\2\2\2\u012d\u012e\5&\24\2\u012e\u012f\7\21\2\2\u012f\u0132\7\22\2\2\u0130"+
-		"\u0131\7\23\2\2\u0131\u0133\7\22\2\2\u0132\u0130\3\2\2\2\u0132\u0133\3"+
-		"\2\2\2\u0133\u0134\3\2\2\2\u0134\u0135\7\24\2\2\u0135+\3\2\2\2\u0136\u0137"+
-		"\7\"\2\2\u0137\u0138\7\17\2\2\u0138\u0139\5$\23\2\u0139-\3\2\2\2\u013a"+
-		"\u013b\5\60\31\2\u013b/\3\2\2\2\u013c\u0153\5\62\32\2\u013d\u0153\5:\36"+
-		"\2\u013e\u0153\5@!\2\u013f\u0140\7\"\2\2\u0140\u0149\7#\2\2\u0141\u0146"+
-		"\5.\30\2\u0142\u0143\7\23\2\2\u0143\u0145\5.\30\2\u0144\u0142\3\2\2\2"+
-		"\u0145\u0148\3\2\2\2\u0146\u0144\3\2\2\2\u0146\u0147\3\2\2\2\u0147\u014a"+
-		"\3\2\2\2\u0148\u0146\3\2\2\2\u0149\u0141\3\2\2\2\u0149\u014a\3\2\2\2\u014a"+
-		"\u014b\3\2\2\2\u014b\u0153\7$\2\2\u014c\u014d\7#\2\2\u014d\u014e\5\60"+
-		"\31\2\u014e\u014f\7$\2\2\u014f\u0153\3\2\2\2\u0150\u0153\58\35\2\u0151"+
-		"\u0153\5(\25\2\u0152\u013c\3\2\2\2\u0152\u013d\3\2\2\2\u0152\u013e\3\2"+
-		"\2\2\u0152\u013f\3\2\2\2\u0152\u014c\3\2\2\2\u0152\u0150\3\2\2\2\u0152"+
-		"\u0151\3\2\2\2\u0153\u015a\3\2\2\2\u0154\u0157\5\64\33\2\u0155\u0157\5"+
-		"\66\34\2\u0156\u0154\3\2\2\2\u0156\u0155\3\2\2\2\u0157\u0158\3\2\2\2\u0158"+
-		"\u0159\5\60\31\2\u0159\u015b\3\2\2\2\u015a\u0156\3\2\2\2\u015a\u015b\3"+
-		"\2\2\2\u015b\61\3\2\2\2\u015c\u015e\7%\2\2\u015d\u015c\3\2\2\2\u015d\u015e"+
-		"\3\2\2\2\u015e\u015f\3\2\2\2\u015f\u016b\7\22\2\2\u0160\u016b\7&\2\2\u0161"+
-		"\u016b\7\'\2\2\u0162\u0163\7(\2\2\u0163\u016b\7)\2\2\u0164\u0167\5D#\2"+
-		"\u0165\u0167\7*\2\2\u0166\u0164\3\2\2\2\u0166\u0165\3\2\2\2\u0167\u0168"+
-		"\3\2\2\2\u0168\u016b\7+\2\2\u0169\u016b\7,\2\2\u016a\u015d\3\2\2\2\u016a"+
-		"\u0160\3\2\2\2\u016a\u0161\3\2\2\2\u016a\u0162\3\2\2\2\u016a\u0166\3\2"+
-		"\2\2\u016a\u0169\3\2\2\2\u016b\63\3\2\2\2\u016c\u0172\7-\2\2\u016d\u0172"+
-		"\7%\2\2\u016e\u0172\7.\2\2\u016f\u0172\7/\2\2\u0170\u0172\7\60\2\2\u0171"+
-		"\u016c\3\2\2\2\u0171\u016d\3\2\2\2\u0171\u016e\3\2\2\2\u0171\u016f\3\2"+
-		"\2\2\u0171\u0170\3\2\2\2\u0172\65\3\2\2\2\u0173\u0179\7\4\2\2\u0174\u0179"+
-		"\7\61\2\2\u0175\u0179\7\62\2\2\u0176\u0179\7\63\2\2\u0177\u0179\7\64\2"+
-		"\2\u0178\u0173\3\2\2\2\u0178\u0174\3\2\2\2\u0178\u0175\3\2\2\2\u0178\u0176"+
-		"\3\2\2\2\u0178\u0177\3\2\2\2\u0179\67\3\2\2\2\u017a\u0185\7\65\2\2\u017b"+
-		"\u0185\7\66\2\2\u017c\u017d\7\67\2\2\u017d\u017e\78\2\2\u017e\u0185\5"+
-		"F$\2\u017f\u0180\79\2\2\u0180\u0181\78\2\2\u0181\u0185\5F$\2\u0182\u0183"+
-		"\7:\2\2\u0183\u0185\5\60\31\2\u0184\u017a\3\2\2\2\u0184\u017b\3\2\2\2"+
-		"\u0184\u017c\3\2\2\2\u0184\u017f\3\2\2\2\u0184\u0182\3\2\2\2\u01859\3"+
-		"\2\2\2\u0186\u018f\5<\37\2\u0187\u0188\7;\2\2\u0188\u0189\7\21\2\2\u0189"+
-		"\u018a\5\60\31\2\u018a\u018b\7\23\2\2\u018b\u018c\5\60\31\2\u018c\u018d"+
-		"\7\24\2\2\u018d\u018f\3\2\2\2\u018e\u0186\3\2\2\2\u018e\u0187\3\2\2\2"+
-		"\u018f;\3\2\2\2\u0190\u0198\5> \2\u0191\u0198\7<\2\2\u0192\u0198\7=\2"+
-		"\2\u0193\u0198\7\67\2\2\u0194\u0198\7*\2\2\u0195\u0198\5D#\2\u0196\u0198"+
-		"\79\2\2\u0197\u0190\3\2\2\2\u0197\u0191\3\2\2\2\u0197\u0192\3\2\2\2\u0197"+
-		"\u0193\3\2\2\2\u0197\u0194\3\2\2\2\u0197\u0195\3\2\2\2\u0197\u0196\3\2"+
-		"\2\2\u0198=\3\2\2\2\u0199\u019d\7>\2\2\u019a\u019d\7?\2\2\u019b\u019d"+
-		"\7@\2\2\u019c\u0199\3\2\2\2\u019c\u019a\3\2\2\2\u019c\u019b\3\2\2\2\u019d"+
-		"?\3\2\2\2\u019e\u01a9\7\"\2\2\u019f\u01a0\7\"\2\2\u01a0\u01a1\7\21\2\2"+
-		"\u01a1\u01a4\5\60\31\2\u01a2\u01a3\7\23\2\2\u01a3\u01a5\5\60\31\2\u01a4"+
-		"\u01a2\3\2\2\2\u01a4\u01a5\3\2\2\2\u01a5\u01a6\3\2\2\2\u01a6\u01a7\7\24"+
-		"\2\2\u01a7\u01a9\3\2\2\2\u01a8\u019e\3\2\2\2\u01a8\u019f\3\2\2\2\u01a9"+
-		"A\3\2\2\2\u01aa\u01ab\7A\2\2\u01ab\u01b3\5F$\2\u01ac\u01ad\7B\2\2\u01ad"+
-		"\u01b3\5F$\2\u01ae\u01af\7C\2\2\u01af\u01b3\5D#\2\u01b0\u01b1\7\f\2\2"+
-		"\u01b1\u01b3\7D\2\2\u01b2\u01aa\3\2\2\2\u01b2\u01ac\3\2\2\2\u01b2\u01ae"+
-		"\3\2\2\2\u01b2\u01b0\3\2\2\2\u01b3C\3\2\2\2\u01b4\u01b9\7E\2\2\u01b5\u01b9"+
-		"\7F\2\2\u01b6\u01b9\7G\2\2\u01b7\u01b9\7H\2\2\u01b8\u01b4\3\2\2\2\u01b8"+
-		"\u01b5\3\2\2\2\u01b8\u01b6\3\2\2\2\u01b8\u01b7\3\2\2\2\u01b9E\3\2\2\2"+
-		"\u01ba\u01bf\7I\2\2\u01bb\u01bf\7J\2\2\u01bc\u01bf\7K\2\2\u01bd\u01bf"+
-		"\7L\2\2\u01be\u01ba\3\2\2\2\u01be\u01bb\3\2\2\2\u01be\u01bc\3\2\2\2\u01be"+
-		"\u01bd\3\2\2\2\u01bfG\3\2\2\2\u01c0\u01c1\5,\27\2\u01c1I\3\2\2\2\u01c2"+
-		"\u01c3\7\"\2\2\u01c3\u01c4\7\17\2\2\u01c4\u01c5\7M\2\2\u01c5\u01ce\7#"+
-		"\2\2\u01c6\u01cb\5H%\2\u01c7\u01c8\7\23\2\2\u01c8\u01ca\5H%\2\u01c9\u01c7"+
-		"\3\2\2\2\u01ca\u01cd\3\2\2\2\u01cb\u01c9\3\2\2\2\u01cb\u01cc\3\2\2\2\u01cc"+
-		"\u01cf\3\2\2\2\u01cd\u01cb\3\2\2\2\u01ce\u01c6\3\2\2\2\u01ce\u01cf\3\2"+
-		"\2\2\u01cf\u01d0\3\2\2\2\u01d0\u01d1\7$\2\2\u01d1\u01d4\7N\2\2\u01d2\u01d5"+
-		"\5&\24\2\u01d3\u01d5\7O\2\2\u01d4\u01d2\3\2\2\2\u01d4\u01d3\3\2\2\2\u01d5"+
-		"\u01df\3\2\2\2\u01d6\u01d7\7\3\2\2\u01d7\u01db\7\37\2\2\u01d8\u01d9\5"+
-		",\27\2\u01d9\u01da\7\6\2\2\u01da\u01dc\3\2\2\2\u01db\u01d8\3\2\2\2\u01dc"+
-		"\u01dd\3\2\2\2\u01dd\u01db\3\2\2\2\u01dd\u01de\3\2\2\2\u01de\u01e0\3\2"+
-		"\2\2\u01df\u01d6\3\2\2\2\u01df\u01e0\3\2\2\2\u01e0\u01e1\3\2\2\2\u01e1"+
-		"\u01e3\7\f\2\2\u01e2\u01e4\5\24\13\2\u01e3\u01e2\3\2\2\2\u01e4\u01e5\3"+
-		"\2\2\2\u01e5\u01e3\3\2\2\2\u01e5\u01e6\3\2\2\2\u01e6\u01e7\3\2\2\2\u01e7"+
-		"\u01ea\7P\2\2\u01e8\u01eb\5\60\31\2\u01e9\u01eb\7O\2\2\u01ea\u01e8\3\2"+
-		"\2\2\u01ea\u01e9\3\2\2\2\u01eb\u01ec\3\2\2\2\u01ec\u01ed\7\r\2\2\u01ed"+
-		"K\3\2\2\2\u01ee\u01ef\7Q\2\2\u01ef\u01f0\5N(\2\u01f0M\3\2\2\2\u01f1\u01f2"+
-		"\5P)\2\u01f2\u01f3\7R\2\2\u01f3O\3\2\2\2\u01f4\u01f5\7\"\2\2\u01f5Q\3"+
-		"\2\2\28U^`hjpx\u008e\u0090\u0099\u00a1\u00a7\u00a9\u00b3\u00bd\u00c3\u00c5"+
-		"\u00cf\u00da\u00f6\u00f8\u0101\u0116\u0118\u011e\u0124\u012b\u0132\u0146"+
-		"\u0149\u0152\u0156\u015a\u015d\u0166\u016a\u0171\u0178\u0184\u018e\u0197"+
-		"\u019c\u01a4\u01a8\u01b2\u01b8\u01be\u01cb\u01ce\u01d4\u01dd\u01df\u01e5"+
-		"\u01ea";
+		"\t!\4\"\t\"\4#\t#\4$\t$\4%\t%\4&\t&\4\'\t\'\4(\t(\4)\t)\4*\t*\4+\t+\3"+
+		"\2\3\2\3\2\5\2Z\n\2\3\3\3\3\3\3\3\3\3\3\3\3\3\3\7\3c\n\3\f\3\16\3f\13"+
+		"\3\3\3\3\3\3\3\3\3\3\3\7\3m\n\3\f\3\16\3p\13\3\3\3\3\3\3\3\5\3u\n\3\3"+
+		"\3\3\3\3\3\3\3\6\3{\n\3\r\3\16\3|\3\3\3\3\3\3\3\4\3\4\3\4\3\4\3\4\3\4"+
+		"\3\4\3\4\3\4\3\4\3\5\3\5\3\5\3\5\3\5\3\5\3\5\6\5\u0093\n\5\r\5\16\5\u0094"+
+		"\3\5\3\5\3\6\3\6\3\6\3\6\3\6\5\6\u009e\n\6\3\7\3\7\3\7\3\7\6\7\u00a4\n"+
+		"\7\r\7\16\7\u00a5\3\7\5\7\u00a9\n\7\3\7\3\7\3\b\3\b\6\b\u00af\n\b\r\b"+
+		"\16\b\u00b0\3\t\3\t\3\t\3\t\6\t\u00b7\n\t\r\t\16\t\u00b8\3\t\3\t\3\n\3"+
+		"\n\3\n\3\n\6\n\u00c1\n\n\r\n\16\n\u00c2\3\n\5\n\u00c6\n\n\3\n\3\n\3\13"+
+		"\3\13\6\13\u00cc\n\13\r\13\16\13\u00cd\3\f\3\f\3\f\3\f\6\f\u00d4\n\f\r"+
+		"\f\16\f\u00d5\3\f\3\f\3\r\3\r\3\r\3\r\3\r\3\r\3\r\5\r\u00e1\n\r\3\16\3"+
+		"\16\3\16\3\17\3\17\3\17\3\17\3\17\3\17\3\17\3\17\3\17\3\17\3\20\3\20\3"+
+		"\20\3\20\3\20\3\21\3\21\3\21\3\21\3\21\3\21\3\21\3\21\7\21\u00fd\n\21"+
+		"\f\21\16\21\u0100\13\21\3\21\3\21\3\21\3\21\7\21\u0106\n\21\f\21\16\21"+
+		"\u0109\13\21\3\21\3\21\3\21\3\22\3\22\3\22\3\22\3\23\3\23\3\23\3\23\3"+
+		"\24\3\24\3\24\3\24\3\24\6\24\u011b\n\24\r\24\16\24\u011c\5\24\u011f\n"+
+		"\24\3\24\3\24\6\24\u0123\n\24\r\24\16\24\u0124\3\24\3\24\3\25\3\25\5\25"+
+		"\u012b\n\25\3\26\3\26\3\27\3\27\3\27\5\27\u0132\n\27\3\30\3\30\3\30\3"+
+		"\30\3\30\5\30\u0139\n\30\3\30\3\30\3\31\3\31\3\31\3\31\3\32\3\32\3\32"+
+		"\3\32\3\32\3\32\3\32\3\32\3\32\5\32\u014a\n\32\3\32\3\32\5\32\u014e\n"+
+		"\32\3\32\3\32\5\32\u0152\n\32\3\33\3\33\3\33\3\33\3\33\7\33\u0159\n\33"+
+		"\f\33\16\33\u015c\13\33\5\33\u015e\n\33\3\33\3\33\3\34\5\34\u0163\n\34"+
+		"\3\34\3\34\3\34\3\34\3\34\3\34\3\34\5\34\u016c\n\34\3\34\3\34\5\34\u0170"+
+		"\n\34\3\35\3\35\3\35\3\35\3\35\5\35\u0177\n\35\3\36\3\36\3\36\3\36\3\36"+
+		"\5\36\u017e\n\36\3\37\3\37\3\37\3\37\3\37\3\37\3\37\3\37\3\37\3\37\5\37"+
+		"\u018a\n\37\3 \3 \3 \3 \3 \3 \3 \3 \5 \u0194\n \3!\3!\3!\3!\3!\3!\3!\5"+
+		"!\u019d\n!\3\"\3\"\3\"\5\"\u01a2\n\"\3#\3#\3#\3#\3#\3#\5#\u01aa\n#\3#"+
+		"\3#\5#\u01ae\n#\3$\3$\3$\3$\3$\3$\3$\3$\5$\u01b8\n$\3%\3%\3%\3%\5%\u01be"+
+		"\n%\3&\3&\3&\3&\5&\u01c4\n&\3\'\3\'\3(\3(\3(\3(\3(\3(\3(\7(\u01cf\n(\f"+
+		"(\16(\u01d2\13(\5(\u01d4\n(\3(\3(\3(\3(\5(\u01da\n(\3(\3(\3(\3(\3(\6("+
+		"\u01e1\n(\r(\16(\u01e2\5(\u01e5\n(\3(\3(\6(\u01e9\n(\r(\16(\u01ea\3(\3"+
+		"(\3(\5(\u01f0\n(\3(\3(\3)\3)\3)\3*\3*\3*\3+\3+\3+\3\u00b0\2,\2\4\6\b\n"+
+		"\f\16\20\22\24\26\30\32\34\36 \"$&(*,.\60\62\64\668:<>@BDFHJLNPRT\2\2"+
+		"\2\u022e\2Y\3\2\2\2\4[\3\2\2\2\6\u0081\3\2\2\2\b\u008b\3\2\2\2\n\u009d"+
+		"\3\2\2\2\f\u009f\3\2\2\2\16\u00ac\3\2\2\2\20\u00b2\3\2\2\2\22\u00bc\3"+
+		"\2\2\2\24\u00c9\3\2\2\2\26\u00cf\3\2\2\2\30\u00e0\3\2\2\2\32\u00e2\3\2"+
+		"\2\2\34\u00e5\3\2\2\2\36\u00ef\3\2\2\2 \u00f4\3\2\2\2\"\u010d\3\2\2\2"+
+		"$\u0111\3\2\2\2&\u011e\3\2\2\2(\u012a\3\2\2\2*\u012c\3\2\2\2,\u0131\3"+
+		"\2\2\2.\u0133\3\2\2\2\60\u013c\3\2\2\2\62\u0149\3\2\2\2\64\u0153\3\2\2"+
+		"\2\66\u016f\3\2\2\28\u0176\3\2\2\2:\u017d\3\2\2\2<\u0189\3\2\2\2>\u0193"+
+		"\3\2\2\2@\u019c\3\2\2\2B\u01a1\3\2\2\2D\u01ad\3\2\2\2F\u01b7\3\2\2\2H"+
+		"\u01bd\3\2\2\2J\u01c3\3\2\2\2L\u01c5\3\2\2\2N\u01c7\3\2\2\2P\u01f3\3\2"+
+		"\2\2R\u01f6\3\2\2\2T\u01f9\3\2\2\2VZ\5 \21\2WZ\5\4\3\2XZ\5\b\5\2YV\3\2"+
+		"\2\2YW\3\2\2\2YX\3\2\2\2Z\3\3\2\2\2[\\\7\3\2\2\\]\7\4\2\2]d\7\5\2\2^_"+
+		"\5\60\31\2_`\7\6\2\2`c\3\2\2\2ac\5N(\2b^\3\2\2\2ba\3\2\2\2cf\3\2\2\2d"+
+		"b\3\2\2\2de\3\2\2\2eg\3\2\2\2fd\3\2\2\2gn\5\6\4\2hi\5\60\31\2ij\7\6\2"+
+		"\2jm\3\2\2\2km\5N(\2lh\3\2\2\2lk\3\2\2\2mp\3\2\2\2nl\3\2\2\2no\3\2\2\2"+
+		"ot\3\2\2\2pn\3\2\2\2qr\7\7\2\2rs\7\b\2\2su\7\t\2\2tq\3\2\2\2tu\3\2\2\2"+
+		"uv\3\2\2\2vw\7\n\2\2wx\7\13\2\2xz\7\f\2\2y{\5\n\6\2zy\3\2\2\2{|\3\2\2"+
+		"\2|z\3\2\2\2|}\3\2\2\2}~\3\2\2\2~\177\7\r\2\2\177\u0080\7\2\2\3\u0080"+
+		"\5\3\2\2\2\u0081\u0082\7\16\2\2\u0082\u0083\7\17\2\2\u0083\u0084\7\20"+
+		"\2\2\u0084\u0085\7\21\2\2\u0085\u0086\7\22\2\2\u0086\u0087\7\23\2\2\u0087"+
+		"\u0088\7\22\2\2\u0088\u0089\7\24\2\2\u0089\u008a\7\6\2\2\u008a\7\3\2\2"+
+		"\2\u008b\u008c\7\3\2\2\u008c\u008d\7\4\2\2\u008d\u0092\7\5\2\2\u008e\u008f"+
+		"\5\60\31\2\u008f\u0090\7\6\2\2\u0090\u0093\3\2\2\2\u0091\u0093\5N(\2\u0092"+
+		"\u008e\3\2\2\2\u0092\u0091\3\2\2\2\u0093\u0094\3\2\2\2\u0094\u0092\3\2"+
+		"\2\2\u0094\u0095\3\2\2\2\u0095\u0096\3\2\2\2\u0096\u0097\7\2\2\3\u0097"+
+		"\t\3\2\2\2\u0098\u009e\5\22\n\2\u0099\u009e\5\26\f\2\u009a\u009e\5\34"+
+		"\17\2\u009b\u009e\5\36\20\2\u009c\u009e\7\25\2\2\u009d\u0098\3\2\2\2\u009d"+
+		"\u0099\3\2\2\2\u009d\u009a\3\2\2\2\u009d\u009b\3\2\2\2\u009d\u009c\3\2"+
+		"\2\2\u009e\13\3\2\2\2\u009f\u00a0\7\26\2\2\u00a0\u00a1\5\62\32\2\u00a1"+
+		"\u00a3\7\27\2\2\u00a2\u00a4\5\30\r\2\u00a3\u00a2\3\2\2\2\u00a4\u00a5\3"+
+		"\2\2\2\u00a5\u00a3\3\2\2\2\u00a5\u00a6\3\2\2\2\u00a6\u00a8\3\2\2\2\u00a7"+
+		"\u00a9\5\16\b\2\u00a8\u00a7\3\2\2\2\u00a8\u00a9\3\2\2\2\u00a9\u00aa\3"+
+		"\2\2\2\u00aa\u00ab\7\r\2\2\u00ab\r\3\2\2\2\u00ac\u00ae\7\30\2\2\u00ad"+
+		"\u00af\5\30\r\2\u00ae\u00ad\3\2\2\2\u00af\u00b0\3\2\2\2\u00b0\u00b1\3"+
+		"\2\2\2\u00b0\u00ae\3\2\2\2\u00b1\17\3\2\2\2\u00b2\u00b3\7\31\2\2\u00b3"+
+		"\u00b4\5\62\32\2\u00b4\u00b6\7\f\2\2\u00b5\u00b7\5\30\r\2\u00b6\u00b5"+
+		"\3\2\2\2\u00b7\u00b8\3\2\2\2\u00b8\u00b6\3\2\2\2\u00b8\u00b9\3\2\2\2\u00b9"+
+		"\u00ba\3\2\2\2\u00ba\u00bb\7\r\2\2\u00bb\21\3\2\2\2\u00bc\u00bd\7\26\2"+
+		"\2\u00bd\u00be\5\62\32\2\u00be\u00c0\7\27\2\2\u00bf\u00c1\5\n\6\2\u00c0"+
+		"\u00bf\3\2\2\2\u00c1\u00c2\3\2\2\2\u00c2\u00c0\3\2\2\2\u00c2\u00c3\3\2"+
+		"\2\2\u00c3\u00c5\3\2\2\2\u00c4\u00c6\5\24\13\2\u00c5\u00c4\3\2\2\2\u00c5"+
+		"\u00c6\3\2\2\2\u00c6\u00c7\3\2\2\2\u00c7\u00c8\7\r\2\2\u00c8\23\3\2\2"+
+		"\2\u00c9\u00cb\7\30\2\2\u00ca\u00cc\5\n\6\2\u00cb\u00ca\3\2\2\2\u00cc"+
+		"\u00cd\3\2\2\2\u00cd\u00cb\3\2\2\2\u00cd\u00ce\3\2\2\2\u00ce\25\3\2\2"+
+		"\2\u00cf\u00d0\7\31\2\2\u00d0\u00d1\5\62\32\2\u00d1\u00d3\7\f\2\2\u00d2"+
+		"\u00d4\5\n\6\2\u00d3\u00d2\3\2\2\2\u00d4\u00d5\3\2\2\2\u00d5\u00d3\3\2"+
+		"\2\2\u00d5\u00d6\3\2\2\2\u00d6\u00d7\3\2\2\2\u00d7\u00d8\7\r\2\2\u00d8"+
+		"\27\3\2\2\2\u00d9\u00e1\7\32\2\2\u00da\u00e1\5\f\7\2\u00db\u00e1\5\20"+
+		"\t\2\u00dc\u00e1\5\36\20\2\u00dd\u00de\7\33\2\2\u00de\u00e1\5F$\2\u00df"+
+		"\u00e1\5\32\16\2\u00e0\u00d9\3\2\2\2\u00e0\u00da\3\2\2\2\u00e0\u00db\3"+
+		"\2\2\2\u00e0\u00dc\3\2\2\2\u00e0\u00dd\3\2\2\2\u00e0\u00df\3\2\2\2\u00e1"+
+		"\31\3\2\2\2\u00e2\u00e3\7\34\2\2\u00e3\u00e4\5\62\32\2\u00e4\33\3\2\2"+
+		"\2\u00e5\u00e6\7\35\2\2\u00e6\u00e7\7\16\2\2\u00e7\u00e8\7\21\2\2\u00e8"+
+		"\u00e9\5\62\32\2\u00e9\u00ea\7\23\2\2\u00ea\u00eb\5\62\32\2\u00eb\u00ec"+
+		"\7\24\2\2\u00ec\u00ed\7\36\2\2\u00ed\u00ee\5@!\2\u00ee\35\3\2\2\2\u00ef"+
+		"\u00f0\7\35\2\2\u00f0\u00f1\5D#\2\u00f1\u00f2\7\36\2\2\u00f2\u00f3\5\62"+
+		"\32\2\u00f3\37\3\2\2\2\u00f4\u00f5\7\3\2\2\u00f5\u00f6\7\4\2\2\u00f6\u00fe"+
+		"\7\5\2\2\u00f7\u00f8\5\60\31\2\u00f8\u00f9\7\6\2\2\u00f9\u00fd\3\2\2\2"+
+		"\u00fa\u00fd\5N(\2\u00fb\u00fd\5P)\2\u00fc\u00f7\3\2\2\2\u00fc\u00fa\3"+
+		"\2\2\2\u00fc\u00fb\3\2\2\2\u00fd\u0100\3\2\2\2\u00fe\u00fc\3\2\2\2\u00fe"+
+		"\u00ff\3\2\2\2\u00ff\u0101\3\2\2\2\u0100\u00fe\3\2\2\2\u0101\u0102\7\7"+
+		"\2\2\u0102\u0103\7\b\2\2\u0103\u0107\7\t\2\2\u0104\u0106\5$\23\2\u0105"+
+		"\u0104\3\2\2\2\u0106\u0109\3\2\2\2\u0107\u0105\3\2\2\2\u0107\u0108\3\2"+
+		"\2\2\u0108\u010a\3\2\2\2\u0109\u0107\3\2\2\2\u010a\u010b\5\"\22\2\u010b"+
+		"\u010c\7\2\2\3\u010c!\3\2\2\2\u010d\u010e\7\n\2\2\u010e\u010f\7\13\2\2"+
+		"\u010f\u0110\5&\24\2\u0110#\3\2\2\2\u0111\u0112\7\7\2\2\u0112\u0113\5"+
+		"\62\32\2\u0113\u0114\5&\24\2\u0114%\3\2\2\2\u0115\u0116\7\3\2\2\u0116"+
+		"\u011a\7\37\2\2\u0117\u0118\5\60\31\2\u0118\u0119\7\6\2\2\u0119\u011b"+
+		"\3\2\2\2\u011a\u0117\3\2\2\2\u011b\u011c\3\2\2\2\u011c\u011a\3\2\2\2\u011c"+
+		"\u011d\3\2\2\2\u011d\u011f\3\2\2\2\u011e\u0115\3\2\2\2\u011e\u011f\3\2"+
+		"\2\2\u011f\u0120\3\2\2\2\u0120\u0122\7\f\2\2\u0121\u0123\5\30\r\2\u0122"+
+		"\u0121\3\2\2\2\u0123\u0124\3\2\2\2\u0124\u0122\3\2\2\2\u0124\u0125\3\2"+
+		"\2\2\u0125\u0126\3\2\2\2\u0126\u0127\7\r\2\2\u0127\'\3\2\2\2\u0128\u012b"+
+		"\5*\26\2\u0129\u012b\5.\30\2\u012a\u0128\3\2\2\2\u012a\u0129\3\2\2\2\u012b"+
+		")\3\2\2\2\u012c\u012d\5,\27\2\u012d+\3\2\2\2\u012e\u0132\7 \2\2\u012f"+
+		"\u0132\7!\2\2\u0130\u0132\7\20\2\2\u0131\u012e\3\2\2\2\u0131\u012f\3\2"+
+		"\2\2\u0131\u0130\3\2\2\2\u0132-\3\2\2\2\u0133\u0134\5*\26\2\u0134\u0135"+
+		"\7\21\2\2\u0135\u0138\7\22\2\2\u0136\u0137\7\23\2\2\u0137\u0139\7\22\2"+
+		"\2\u0138\u0136\3\2\2\2\u0138\u0139\3\2\2\2\u0139\u013a\3\2\2\2\u013a\u013b"+
+		"\7\24\2\2\u013b/\3\2\2\2\u013c\u013d\7\"\2\2\u013d\u013e\7\17\2\2\u013e"+
+		"\u013f\5(\25\2\u013f\61\3\2\2\2\u0140\u014a\5\66\34\2\u0141\u014a\5> "+
+		"\2\u0142\u014a\5D#\2\u0143\u014a\5\64\33\2\u0144\u0145\7#\2\2\u0145\u0146"+
+		"\5\62\32\2\u0146\u0147\7$\2\2\u0147\u014a\3\2\2\2\u0148\u014a\5<\37\2"+
+		"\u0149\u0140\3\2\2\2\u0149\u0141\3\2\2\2\u0149\u0142\3\2\2\2\u0149\u0143"+
+		"\3\2\2\2\u0149\u0144\3\2\2\2\u0149\u0148\3\2\2\2\u014a\u0151\3\2\2\2\u014b"+
+		"\u014e\58\35\2\u014c\u014e\5:\36\2\u014d\u014b\3\2\2\2\u014d\u014c\3\2"+
+		"\2\2\u014e\u014f\3\2\2\2\u014f\u0150\5\62\32\2\u0150\u0152\3\2\2\2\u0151"+
+		"\u014d\3\2\2\2\u0151\u0152\3\2\2\2\u0152\63\3\2\2\2\u0153\u0154\7\"\2"+
+		"\2\u0154\u015d\7#\2\2\u0155\u015a\5\62\32\2\u0156\u0157\7\23\2\2\u0157"+
+		"\u0159\5\62\32\2\u0158\u0156\3\2\2\2\u0159\u015c\3\2\2\2\u015a\u0158\3"+
+		"\2\2\2\u015a\u015b\3\2\2\2\u015b\u015e\3\2\2\2\u015c\u015a\3\2\2\2\u015d"+
+		"\u0155\3\2\2\2\u015d\u015e\3\2\2\2\u015e\u015f\3\2\2\2\u015f\u0160\7$"+
+		"\2\2\u0160\65\3\2\2\2\u0161\u0163\7%\2\2\u0162\u0161\3\2\2\2\u0162\u0163"+
+		"\3\2\2\2\u0163\u0164\3\2\2\2\u0164\u0170\7\22\2\2\u0165\u0170\7&\2\2\u0166"+
+		"\u0170\7\'\2\2\u0167\u0168\7(\2\2\u0168\u0170\7)\2\2\u0169\u016c\5H%\2"+
+		"\u016a\u016c\7*\2\2\u016b\u0169\3\2\2\2\u016b\u016a\3\2\2\2\u016c\u016d"+
+		"\3\2\2\2\u016d\u0170\7+\2\2\u016e\u0170\7,\2\2\u016f\u0162\3\2\2\2\u016f"+
+		"\u0165\3\2\2\2\u016f\u0166\3\2\2\2\u016f\u0167\3\2\2\2\u016f\u016b\3\2"+
+		"\2\2\u016f\u016e\3\2\2\2\u0170\67\3\2\2\2\u0171\u0177\7-\2\2\u0172\u0177"+
+		"\7%\2\2\u0173\u0177\7.\2\2\u0174\u0177\7/\2\2\u0175\u0177\7\60\2\2\u0176"+
+		"\u0171\3\2\2\2\u0176\u0172\3\2\2\2\u0176\u0173\3\2\2\2\u0176\u0174\3\2"+
+		"\2\2\u0176\u0175\3\2\2\2\u01779\3\2\2\2\u0178\u017e\7\4\2\2\u0179\u017e"+
+		"\7\61\2\2\u017a\u017e\7\62\2\2\u017b\u017e\7\63\2\2\u017c\u017e\7\64\2"+
+		"\2\u017d\u0178\3\2\2\2\u017d\u0179\3\2\2\2\u017d\u017a\3\2\2\2\u017d\u017b"+
+		"\3\2\2\2\u017d\u017c\3\2\2\2\u017e;\3\2\2\2\u017f\u018a\7\65\2\2\u0180"+
+		"\u018a\7\66\2\2\u0181\u0182\7\67\2\2\u0182\u0183\78\2\2\u0183\u018a\5"+
+		"J&\2\u0184\u0185\79\2\2\u0185\u0186\78\2\2\u0186\u018a\5J&\2\u0187\u0188"+
+		"\7:\2\2\u0188\u018a\5\62\32\2\u0189\u017f\3\2\2\2\u0189\u0180\3\2\2\2"+
+		"\u0189\u0181\3\2\2\2\u0189\u0184\3\2\2\2\u0189\u0187\3\2\2\2\u018a=\3"+
+		"\2\2\2\u018b\u0194\5@!\2\u018c\u018d\7;\2\2\u018d\u018e\7\21\2\2\u018e"+
+		"\u018f\5\62\32\2\u018f\u0190\7\23\2\2\u0190\u0191\5\62\32\2\u0191\u0192"+
+		"\7\24\2\2\u0192\u0194\3\2\2\2\u0193\u018b\3\2\2\2\u0193\u018c\3\2\2\2"+
+		"\u0194?\3\2\2\2\u0195\u019d\5B\"\2\u0196\u019d\7<\2\2\u0197\u019d\7=\2"+
+		"\2\u0198\u019d\7\67\2\2\u0199\u019d\7*\2\2\u019a\u019d\5H%\2\u019b\u019d"+
+		"\79\2\2\u019c\u0195\3\2\2\2\u019c\u0196\3\2\2\2\u019c\u0197\3\2\2\2\u019c"+
+		"\u0198\3\2\2\2\u019c\u0199\3\2\2\2\u019c\u019a\3\2\2\2\u019c\u019b\3\2"+
+		"\2\2\u019dA\3\2\2\2\u019e\u01a2\7>\2\2\u019f\u01a2\7?\2\2\u01a0\u01a2"+
+		"\7@\2\2\u01a1\u019e\3\2\2\2\u01a1\u019f\3\2\2\2\u01a1\u01a0\3\2\2\2\u01a2"+
+		"C\3\2\2\2\u01a3\u01ae\7\"\2\2\u01a4\u01a5\7\"\2\2\u01a5\u01a6\7\21\2\2"+
+		"\u01a6\u01a9\5\62\32\2\u01a7\u01a8\7\23\2\2\u01a8\u01aa\5\62\32\2\u01a9"+
+		"\u01a7\3\2\2\2\u01a9\u01aa\3\2\2\2\u01aa\u01ab\3\2\2\2\u01ab\u01ac\7\24"+
+		"\2\2\u01ac\u01ae\3\2\2\2\u01ad\u01a3\3\2\2\2\u01ad\u01a4\3\2\2\2\u01ae"+
+		"E\3\2\2\2\u01af\u01b0\7A\2\2\u01b0\u01b8\5J&\2\u01b1\u01b2\7B\2\2\u01b2"+
+		"\u01b8\5J&\2\u01b3\u01b4\7C\2\2\u01b4\u01b8\5H%\2\u01b5\u01b6\7\f\2\2"+
+		"\u01b6\u01b8\7D\2\2\u01b7\u01af\3\2\2\2\u01b7\u01b1\3\2\2\2\u01b7\u01b3"+
+		"\3\2\2\2\u01b7\u01b5\3\2\2\2\u01b8G\3\2\2\2\u01b9\u01be\7E\2\2\u01ba\u01be"+
+		"\7F\2\2\u01bb\u01be\7G\2\2\u01bc\u01be\7H\2\2\u01bd\u01b9\3\2\2\2\u01bd"+
+		"\u01ba\3\2\2\2\u01bd\u01bb\3\2\2\2\u01bd\u01bc\3\2\2\2\u01beI\3\2\2\2"+
+		"\u01bf\u01c4\7I\2\2\u01c0\u01c4\7J\2\2\u01c1\u01c4\7K\2\2\u01c2\u01c4"+
+		"\7L\2\2\u01c3\u01bf\3\2\2\2\u01c3\u01c0\3\2\2\2\u01c3\u01c1\3\2\2\2\u01c3"+
+		"\u01c2\3\2\2\2\u01c4K\3\2\2\2\u01c5\u01c6\5\60\31\2\u01c6M\3\2\2\2\u01c7"+
+		"\u01c8\7\"\2\2\u01c8\u01c9\7\17\2\2\u01c9\u01ca\7M\2\2\u01ca\u01d3\7#"+
+		"\2\2\u01cb\u01d0\5L\'\2\u01cc\u01cd\7\23\2\2\u01cd\u01cf\5L\'\2\u01ce"+
+		"\u01cc\3\2\2\2\u01cf\u01d2\3\2\2\2\u01d0\u01ce\3\2\2\2\u01d0\u01d1\3\2"+
+		"\2\2\u01d1\u01d4\3\2\2\2\u01d2\u01d0\3\2\2\2\u01d3\u01cb\3\2\2\2\u01d3"+
+		"\u01d4\3\2\2\2\u01d4\u01d5\3\2\2\2\u01d5\u01d6\7$\2\2\u01d6\u01d9\7N\2"+
+		"\2\u01d7\u01da\5*\26\2\u01d8\u01da\7O\2\2\u01d9\u01d7\3\2\2\2\u01d9\u01d8"+
+		"\3\2\2\2\u01da\u01e4\3\2\2\2\u01db\u01dc\7\3\2\2\u01dc\u01e0\7\37\2\2"+
+		"\u01dd\u01de\5\60\31\2\u01de\u01df\7\6\2\2\u01df\u01e1\3\2\2\2\u01e0\u01dd"+
+		"\3\2\2\2\u01e1\u01e2\3\2\2\2\u01e2\u01e0\3\2\2\2\u01e2\u01e3\3\2\2\2\u01e3"+
+		"\u01e5\3\2\2\2\u01e4\u01db\3\2\2\2\u01e4\u01e5\3\2\2\2\u01e5\u01e6\3\2"+
+		"\2\2\u01e6\u01e8\7\f\2\2\u01e7\u01e9\5\30\r\2\u01e8\u01e7\3\2\2\2\u01e9"+
+		"\u01ea\3\2\2\2\u01ea\u01e8\3\2\2\2\u01ea\u01eb\3\2\2\2\u01eb\u01ec\3\2"+
+		"\2\2\u01ec\u01ef\7P\2\2\u01ed\u01f0\5\62\32\2\u01ee\u01f0\7O\2\2\u01ef"+
+		"\u01ed\3\2\2\2\u01ef\u01ee\3\2\2\2\u01f0\u01f1\3\2\2\2\u01f1\u01f2\7\r"+
+		"\2\2\u01f2O\3\2\2\2\u01f3\u01f4\7Q\2\2\u01f4\u01f5\5R*\2\u01f5Q\3\2\2"+
+		"\2\u01f6\u01f7\5T+\2\u01f7\u01f8\7R\2\2\u01f8S\3\2\2\2\u01f9\u01fa\7\""+
+		"\2\2\u01faU\3\2\2\28Ybdlnt|\u0092\u0094\u009d\u00a5\u00a8\u00b0\u00b8"+
+		"\u00c2\u00c5\u00cd\u00d5\u00e0\u00fc\u00fe\u0107\u011c\u011e\u0124\u012a"+
+		"\u0131\u0138\u0149\u014d\u0151\u015a\u015d\u0162\u016b\u016f\u0176\u017d"+
+		"\u0189\u0193\u019c\u01a1\u01a9\u01ad\u01b7\u01bd\u01c3\u01d0\u01d3\u01d9"+
+		"\u01e2\u01e4\u01ea\u01ef";
 	public static final ATN _ATN =
 		new ATNDeserializer().deserialize(_serializedATN.toCharArray());
 	static {

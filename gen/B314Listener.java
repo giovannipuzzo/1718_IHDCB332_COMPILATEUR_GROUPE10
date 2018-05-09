@@ -93,6 +93,16 @@ public interface B314Listener extends ParseTreeListener {
 	 */
 	void exitIfInstr(B314Parser.IfInstrContext ctx);
 	/**
+	 * Enter a parse tree produced by {@link B314Parser#casualElse}.
+	 * @param ctx the parse tree
+	 */
+	void enterCasualElse(B314Parser.CasualElseContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link B314Parser#casualElse}.
+	 * @param ctx the parse tree
+	 */
+	void exitCasualElse(B314Parser.CasualElseContext ctx);
+	/**
 	 * Enter a parse tree produced by {@link B314Parser#whileInstr}.
 	 * @param ctx the parse tree
 	 */
@@ -112,6 +122,16 @@ public interface B314Listener extends ParseTreeListener {
 	 * @param ctx the parse tree
 	 */
 	void exitIfInstrWorld(B314Parser.IfInstrWorldContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link B314Parser#worldElse}.
+	 * @param ctx the parse tree
+	 */
+	void enterWorldElse(B314Parser.WorldElseContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link B314Parser#worldElse}.
+	 * @param ctx the parse tree
+	 */
+	void exitWorldElse(B314Parser.WorldElseContext ctx);
 	/**
 	 * Enter a parse tree produced by {@link B314Parser#whileInstrWorld}.
 	 * @param ctx the parse tree
@@ -297,16 +317,6 @@ public interface B314Listener extends ParseTreeListener {
 	 */
 	void exitVarDecl(B314Parser.VarDeclContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link B314Parser#exprDFuncVar}.
-	 * @param ctx the parse tree
-	 */
-	void enterExprDFuncVar(B314Parser.ExprDFuncVarContext ctx);
-	/**
-	 * Exit a parse tree produced by {@link B314Parser#exprDFuncVar}.
-	 * @param ctx the parse tree
-	 */
-	void exitExprDFuncVar(B314Parser.ExprDFuncVarContext ctx);
-	/**
 	 * Enter a parse tree produced by {@link B314Parser#exprD}.
 	 * @param ctx the parse tree
 	 */
@@ -316,6 +326,16 @@ public interface B314Listener extends ParseTreeListener {
 	 * @param ctx the parse tree
 	 */
 	void exitExprD(B314Parser.ExprDContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link B314Parser#fctCall}.
+	 * @param ctx the parse tree
+	 */
+	void enterFctCall(B314Parser.FctCallContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link B314Parser#fctCall}.
+	 * @param ctx the parse tree
+	 */
+	void exitFctCall(B314Parser.FctCallContext ctx);
 	/**
 	 * Enter a parse tree produced by the {@code Num}
 	 * labeled alternative in {@link B314Parser#exprEnt}.
@@ -713,29 +733,15 @@ public interface B314Listener extends ParseTreeListener {
 	 */
 	void exitNameOfVines(B314Parser.NameOfVinesContext ctx);
 	/**
-	 * Enter a parse tree produced by the {@code NameOfID}
-	 * labeled alternative in {@link B314Parser#exprG}.
+	 * Enter a parse tree produced by {@link B314Parser#exprG}.
 	 * @param ctx the parse tree
 	 */
-	void enterNameOfID(B314Parser.NameOfIDContext ctx);
+	void enterExprG(B314Parser.ExprGContext ctx);
 	/**
-	 * Exit a parse tree produced by the {@code NameOfID}
-	 * labeled alternative in {@link B314Parser#exprG}.
+	 * Exit a parse tree produced by {@link B314Parser#exprG}.
 	 * @param ctx the parse tree
 	 */
-	void exitNameOfID(B314Parser.NameOfIDContext ctx);
-	/**
-	 * Enter a parse tree produced by the {@code NameOfExprG}
-	 * labeled alternative in {@link B314Parser#exprG}.
-	 * @param ctx the parse tree
-	 */
-	void enterNameOfExprG(B314Parser.NameOfExprGContext ctx);
-	/**
-	 * Exit a parse tree produced by the {@code NameOfExprG}
-	 * labeled alternative in {@link B314Parser#exprG}.
-	 * @param ctx the parse tree
-	 */
-	void exitNameOfExprG(B314Parser.NameOfExprGContext ctx);
+	void exitExprG(B314Parser.ExprGContext ctx);
 	/**
 	 * Enter a parse tree produced by the {@code NameOfMoveDirection}
 	 * labeled alternative in {@link B314Parser#action}.
