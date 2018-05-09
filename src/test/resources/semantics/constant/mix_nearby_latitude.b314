@@ -5,5 +5,5 @@ s as square;
 when your turn
 by default
 do
-set s to nearby [ 7 - 5 / 2,  2+ 1]
+set s to nearby [ 7 - 5 % latitude,  2+ 1]
 done
