@@ -164,7 +164,7 @@ public class PrinterUtilities {
 
     public Object printObjectConstant(int constant, PCodePrinter printer) {
         if(content) {
-            printer.printLoadConstant(PCodePrinter.PCodeTypes.Int, constant);
+            printer.printLoadConstant(PCodePrinter.PCodeTypes.Adr, constant);
         }
         return new TypeForB314(Square.class, constant);
     }

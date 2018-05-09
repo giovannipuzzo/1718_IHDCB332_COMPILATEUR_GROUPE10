@@ -106,6 +106,7 @@ public class PCodeStack {
             }
         }
         if((stack.size()==1) && !(stack.get(0) instanceof Operator)){ // CASE JUST A CONSTANT WITHOUT OPERATOR
+            LOG.trace("Simple element here.");
             pCodeVisitor.visit((ParseTree)stack.get(0));
             stack.remove(0);
         }

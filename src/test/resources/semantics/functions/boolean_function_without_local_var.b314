@@ -17,8 +17,7 @@ declare and retain
     by default
         do
             if func() then
-                next move north
-            done
-             next shoot north
              next do nothing
+            done
+                next move north
          done
