@@ -207,7 +207,7 @@ public PCodePrinter getPrinter(){
             PrinterUtilities.getInstance().endContent();
 
         }
-        return PCodePrinter.PCodeTypes.Adr;
+        return PCodePrinter.PCodeTypes.Int;
     }
 
 
@@ -618,13 +618,13 @@ public PCodePrinter getPrinter(){
      */
     @Override
     public Object visitNameOfExprCase(B314Parser.NameOfExprCaseContext ctx) {
-        printer.printLoadAdress(PCodePrinter.PCodeTypes.Adr, 0, 17); //SET POINTER TO FIRST CASE
+        printer.printLoadAdress(PCodePrinter.PCodeTypes.Int, 0, 17); //SET POINTER TO FIRST CASE
         visit(ctx.exprD(0));
         printer.printIndexedAdressComputation(9);
         visit(ctx.exprD(1));
         printer.printIndexedAdressComputation(1);
-        printer.printIndexedFetch(PCodePrinter.PCodeTypes.Adr);
-        return TypeForB314.NOTHING;
+        printer.printIndexedFetch(PCodePrinter.PCodeTypes.Int);
+        return PCodePrinter.PCodeTypes.Int;
     }
 
     @Override

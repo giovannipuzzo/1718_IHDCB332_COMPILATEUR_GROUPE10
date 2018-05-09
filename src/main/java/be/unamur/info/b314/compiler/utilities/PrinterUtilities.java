@@ -67,9 +67,9 @@ public class PrinterUtilities {
                 printer.printStore(PCodePrinter.PCodeTypes.Bool);
             }
             if(i>16){
-                printer.printLoadAdress(PCodePrinter.PCodeTypes.Adr, 0, i);
-                printer.printLoadConstant(PCodePrinter.PCodeTypes.Adr, 0);
-                printer.printStore(PCodePrinter.PCodeTypes.Adr);
+                printer.printLoadAdress(PCodePrinter.PCodeTypes.Int, 0, i);
+                printer.printLoadConstant(PCodePrinter.PCodeTypes.Int, 0);
+                printer.printStore(PCodePrinter.PCodeTypes.Int);
             }
         }
     }
@@ -98,7 +98,7 @@ public class PrinterUtilities {
         if(c.equals(Boolean.class)){
             return PCodePrinter.PCodeTypes.Bool;
         }else if(c.equals(Square.class)){
-            return PCodePrinter.PCodeTypes.Adr;
+            return PCodePrinter.PCodeTypes.Int;
         }else if(c.equals(Integer.class)){
             return PCodePrinter.PCodeTypes.Int;
         }else if(c.equals(Void.class)){
@@ -156,9 +156,9 @@ public class PrinterUtilities {
 
     public Object printObjectConstant(int constant, PCodePrinter printer) {
         if(content) {
-            printer.printLoadConstant(PCodePrinter.PCodeTypes.Adr, constant);
+            printer.printLoadConstant(PCodePrinter.PCodeTypes.Int, constant);
         }
-        return PCodePrinter.PCodeTypes.Adr;
+        return PCodePrinter.PCodeTypes.Int;
     }
 
     public void beginContent() {
