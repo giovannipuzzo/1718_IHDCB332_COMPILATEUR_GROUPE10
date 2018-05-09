@@ -29,7 +29,7 @@ public class B314functionsSemanticsTest {
 
     @Test
     public void testfunctions_boolean_function_without_local_var() throws Exception{
-        CompilerTestHelper.testSemanticsAllSameOutput(testFolder,"/semantics/functions/boolean_function_without_local_var.b314",suffix+"boolean_function_without_local_var", true, "0"  );
+        CompilerTestHelper.testSemanticsAllSameOutput(testFolder,"/semantics/functions/boolean_function_without_local_var.b314",suffix+"boolean_function_without_local_var", true, "1"  );
     }
 
     @Test

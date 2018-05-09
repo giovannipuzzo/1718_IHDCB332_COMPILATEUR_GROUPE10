@@ -17,10 +17,10 @@ declare and retain
     by default
         do
             if func() > 200 then
-                if func() = 234 then
-                  next move north
+             if func() = 234 then
+                next do nothing
                 done
             else
-                next do nothing
+                  next move north
             done
         done

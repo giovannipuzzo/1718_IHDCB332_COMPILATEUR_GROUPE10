@@ -1,10 +1,10 @@
 /*
 
-0
+1
 
-0,0,0
+1,1,1
 
-0,0,0,0,0
+1,1,1,1,1
 */
 declare and retain
         a as boolean;
@@ -17,7 +17,7 @@ declare and retain
     by default
         do
             if func() then
-             next do nothing
+             next move north
             done
-                next move north
+                next do nothing
          done

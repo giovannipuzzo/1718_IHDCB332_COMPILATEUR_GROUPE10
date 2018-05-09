@@ -10,7 +10,7 @@ declare and retain
         sq as square;
         func as function():square
         do
-            set sq to map
+            set sq to dirt
             return sq
         done
     when your turn

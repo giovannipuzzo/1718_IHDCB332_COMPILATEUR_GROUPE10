@@ -224,7 +224,7 @@ public class Global extends Scope{
     @Override
     public int getSymbolTableSize() {
         if(isInSubScope()){
-            return super.getSymbolTableSize()+current.getSymbolTableSize()-1+getPARAMETERS_OFFSET();
+            return  super.getSymbolTableSize()+current.getSymbolTableSize()-1+getPARAMETERS_OFFSET();
         }else{
             return super.getSymbolTableSize()+getPARAMETERS_OFFSET();
         }

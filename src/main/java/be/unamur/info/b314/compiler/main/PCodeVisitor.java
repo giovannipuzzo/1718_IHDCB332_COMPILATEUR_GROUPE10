@@ -64,7 +64,15 @@ public PCodePrinter getPrinter(){
         PrinterUtilities.getInstance().endProgram(printer);
         return TypeForB314.NOTHING;
     }
-
+    @Override
+    public Object visitFctCall(B314Parser.FctCallContext ctx) {
+        for(B314Parser.ExprDContext exprDContext : ctx.exprD()){
+            visit(exprDContext);
+        }
+        printer.printMarkStack(0);
+        printer.printCallUserProcedure(ctx.exprD().size(), "function_"+ctx.ID().getText());
+        return PrinterUtilities.getInstance().matchPCodeType(scope.getFuncType(ctx.ID().getText()));
+    }
     @Override
     public Object visitFctDecl(B314Parser.FctDeclContext ctx) {
         String name = ctx.ID().getText();
@@ -79,13 +87,15 @@ public PCodePrinter getPrinter(){
         for(B314Parser.InstructionContext instructionContext: ctx.instruction()){
             visit(instructionContext);
         }
-        scope.unloadFunctionScope(name);
-        if(ctx.VOID() == null){
+        if(ctx.exprD() != null){
+            printer.printLoadAdress(PrinterUtilities.getInstance().matchPCodeType(scope.getFuncType(name)),0,0);
             visit(ctx.exprD());
+            printer.printStore(PrinterUtilities.getInstance().matchPCodeType(scope.getFuncType(name)));
             printer.printReturnFromFunction();
         }else{
             printer.printReturnFromProcedure();
         }
+        scope.unloadFunctionScope(name);
         PrinterUtilities.getInstance().printFunctionFooter(printer, name);
         return PrinterUtilities.getInstance().matchPCodeType(scope.getFuncType(name));
     }
@@ -499,15 +509,7 @@ public PCodePrinter getPrinter(){
         return o;
     }
 
-    @Override
-    public Object visitFctCall(B314Parser.FctCallContext ctx) {
-        for(B314Parser.ExprDContext exprDContext : ctx.exprD()){
-            visit(exprDContext);
-        }
-        printer.printMarkStack(0);
-        printer.printCallUserProcedure(ctx.exprD().size(), "function_"+ctx.ID().getText());
-        return PrinterUtilities.getInstance().matchPCodeType(scope.getFuncType(ctx.ID().getText()));
-    }
+
 
     @Override
     public Object visitIfInstr(B314Parser.IfInstrContext ctx) {
