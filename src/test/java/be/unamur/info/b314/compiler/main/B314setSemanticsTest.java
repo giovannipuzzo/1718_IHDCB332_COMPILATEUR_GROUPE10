@@ -50,5 +50,8 @@ public class B314setSemanticsTest {
     @Test
     public void set_integer() throws Exception{
         CompilerTestHelper.testSemanticsAllSameOutput(testFolder,"/semantics/set/set_integer.b314",suffix+"set_integer", true, "0"  );
+    }@Test
+    public void set_array() throws Exception{
+        CompilerTestHelper.testSemanticsAllSameOutput(testFolder,"/semantics/set/set_array.b314",suffix+"set_array", true, "0"  );
     }
 }

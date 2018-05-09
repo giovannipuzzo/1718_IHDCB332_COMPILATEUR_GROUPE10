@@ -133,11 +133,11 @@ public class PCodeStack {
      */
     private void processAndRemove() {
         if(index > 0 && stack.size() > index +1 && !(stack.get(index-1) instanceof  Operator) && !(stack.get(index+1) instanceof  Operator)){
-            if(index-3 >=0 && (stack.get(index-2) instanceof  Operator) && (stack.get(index-3) instanceof ParseTree)){
+           /* if(index-3 >=0 && (stack.get(index-2) instanceof  Operator) && (stack.get(index-3) instanceof ParseTree)){
                 type=pCodeVisitor.visit((ParseTree) stack.get(index-3));
                 stack.remove(index-3);
                 index--;
-            }
+            }*/
             LOG.trace("case A: x oper y");
             type = pCodeVisitor.visit((ParseTree) stack.get(index-1));
             LOG.trace("OOOO:"+type);
