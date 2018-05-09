@@ -87,8 +87,14 @@ public PCodePrinter getPrinter(){
         String name = "when@"+ctx.exprD().getText();
         scope.loadWhenScope(name);
         PrinterUtilities.getInstance().printStackSize(scope.getSymbolTableSize(), printer, name);
-        super.visitClauseWhen(ctx);
+        visit(ctx.exprD());
+        printer.printNot();
+        printer.printFalseJump("when_"+name);
+        printer.printUnconditionalJump("end_when_"+name);
+        printer.printDefineLabel("when_"+name);
+        visit(ctx.instrBloc());
         scope.unloadWhenScope(name);
+        printer.printDefineLabel("end_when_"+name);
         return TypeForB314.NOTHING;
     }
 
