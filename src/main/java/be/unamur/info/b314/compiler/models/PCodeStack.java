@@ -20,6 +20,7 @@ public class PCodeStack {
     private int index;
     private boolean invert;
     private ArrayList<Object> stack;
+    private Object type;
     public PCodeStack(PCodeVisitor pCodeVisitor){
         this.pCodeVisitor=pCodeVisitor;
         stack = new ArrayList<>();
@@ -90,7 +91,13 @@ public class PCodeStack {
                             break;
                         case Properties.EQUALS:
                             processAndRemove();
-                            pCodeVisitor.getPrinter().printEqualsValues(PCodePrinter.PCodeTypes.Int);
+                            if(type instanceof PCodePrinter.PCodeTypes){
+                                LOG.trace("Found type!");
+                                pCodeVisitor.getPrinter().printEqualsValues((PCodePrinter.PCodeTypes) type);
+                            }else{
+                                LOG.trace("Assumed integer.");
+                                pCodeVisitor.getPrinter().printEqualsValues(PCodePrinter.PCodeTypes.Int);
+                            }
                             break;
                         case Properties.OR:
                             processAndRemove();
@@ -127,8 +134,10 @@ public class PCodeStack {
     private void processAndRemove() {
         if(index > 0 && stack.size() > index +1 && !(stack.get(index-1) instanceof  Operator) && !(stack.get(index+1) instanceof  Operator)){
             LOG.trace("case A: x oper y");
-            pCodeVisitor.visit((ParseTree) stack.get(index-1));
-            pCodeVisitor.visit((ParseTree) stack.get(index+1));
+            type = pCodeVisitor.visit((ParseTree) stack.get(index-1));
+            LOG.trace("OOOO:"+type);
+            type = pCodeVisitor.visit((ParseTree) stack.get(index+1));
+            LOG.trace("OOOO:"+type);
             stack.remove(index-1);
             stack.remove(index-1);
             stack.remove(index-1);
@@ -136,7 +145,7 @@ public class PCodeStack {
         }else{
             if(stack.size()> index+1 && ! (stack.get(index+1) instanceof  Operator)){
                 LOG.trace("case B: oper y");
-                pCodeVisitor.visit((ParseTree) stack.get(index+1));
+                type = pCodeVisitor.visit((ParseTree) stack.get(index+1));
                 stack.remove(index);
                 stack.remove(index);
             }
@@ -155,7 +164,7 @@ public class PCodeStack {
                         }else {
                             LOG.trace("case F: x oper");
                             invert=true;
-                            pCodeVisitor.visit((ParseTree) stack.get(index - 1));
+                            type = pCodeVisitor.visit((ParseTree) stack.get(index - 1));
                             stack.remove(index - 1);
                             stack.remove(index - 1);
                             index--;

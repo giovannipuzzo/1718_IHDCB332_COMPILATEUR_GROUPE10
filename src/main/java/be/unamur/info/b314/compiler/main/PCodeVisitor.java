@@ -123,25 +123,25 @@ public PCodePrinter getPrinter(){
             LOG.trace(varName+"is a not an array.");
             PrinterUtilities.getInstance().printLoadExprG(printer,PrinterUtilities.getInstance().matchPCodeType(type), scope.getOffset(varName), storage);
         }
-        return TypeForB314.NOTHING;
+        return PrinterUtilities.getInstance().matchPCodeType(type);
     }
 
     @Override
     public Object visitNameOfLatitude(B314Parser.NameOfLatitudeContext ctx) {
         PrinterUtilities.getInstance().printLoadConstant(printer, PCodePrinter.PCodeTypes.Int , 0);
-        return TypeForB314.NOTHING;
+        return PCodePrinter.PCodeTypes.Int;
     }
 
     @Override
     public Object visitNameOfLongitude(B314Parser.NameOfLongitudeContext ctx) {
         PrinterUtilities.getInstance().printLoadConstant(printer, PCodePrinter.PCodeTypes.Int , 1);
-        return TypeForB314.NOTHING;
+        return PCodePrinter.PCodeTypes.Int;
     }
 
     @Override
     public Object visitNameOfGridSize(B314Parser.NameOfGridSizeContext ctx) {
         PrinterUtilities.getInstance().printLoadConstant(printer, PCodePrinter.PCodeTypes.Int , 2);
-        return TypeForB314.NOTHING;
+        return PCodePrinter.PCodeTypes.Int;
     }
 
     @Override
@@ -167,13 +167,13 @@ public PCodePrinter getPrinter(){
                         throw new CompilationException("Invalid counter for "+counter);
             }
         }
-        return TypeForB314.NOTHING;
+        return PCodePrinter.PCodeTypes.Int;
     }
 
     @Override
     public Object visitNameOfLife(B314Parser.NameOfLifeContext ctx) {
         PrinterUtilities.getInstance().printLoadConstant(printer, PCodePrinter.PCodeTypes.Int , 8);
-        return TypeForB314.NOTHING;
+        return PCodePrinter.PCodeTypes.Int;
     }
 
     @Override
@@ -199,7 +199,7 @@ public PCodePrinter getPrinter(){
             PrinterUtilities.getInstance().endContent();
 
         }
-        return TypeForB314.NOTHING;
+        return PCodePrinter.PCodeTypes.Adr;
     }
 
 
@@ -455,13 +455,13 @@ public PCodePrinter getPrinter(){
     @Override
     public Object visitNameOfTrue(B314Parser.NameOfTrueContext ctx) {
         printer.printLoadConstant(PCodePrinter.PCodeTypes.Bool, 1);
-        return null;
+        return PCodePrinter.PCodeTypes.Bool;
     }
 
     @Override
     public Object visitNameOfFalse(B314Parser.NameOfFalseContext ctx) {
         printer.printLoadConstant(PCodePrinter.PCodeTypes.Bool, 0);
-        return null;
+        return PCodePrinter.PCodeTypes.Bool;
     }
 
     @Override
@@ -473,7 +473,7 @@ public PCodePrinter getPrinter(){
             }
             LOG.trace("Analyzed PCODE integer as "+value);
             printer.printLoadConstant(PCodePrinter.PCodeTypes.Int, value);
-            return null;
+            return PCodePrinter.PCodeTypes.Int;
         }catch (NumberFormatException e){
             throw new CompilationException("Invalid format for integer: "+ctx.POSITIVE().getText());
         }
@@ -482,13 +482,13 @@ public PCodePrinter getPrinter(){
     @Override
     public Object visitNameOfSet(B314Parser.NameOfSetContext ctx) {
         storage=true;
-        visit(ctx.exprG());
+        Object o = visit(ctx.exprG());
         storage=false;
         visit(ctx.exprD());
         String name = ctx.exprG().getChild(0).getText();
         LOG.trace("PCODE will store in "+name);
         printer.printStore(PrinterUtilities.getInstance().matchPCodeType(scope.getType(name)));
-        return TypeForB314.NOTHING;
+        return o;
     }
 
     @Override
@@ -638,7 +638,7 @@ public PCodePrinter getPrinter(){
             default:
                 throw new CompilationException("Invalid direction for ennemi");
         }
-        return TypeForB314.NOTHING;
+        return PCodePrinter.PCodeTypes.Bool;
     }
 
     @Override
@@ -660,10 +660,14 @@ public PCodePrinter getPrinter(){
             default:
                 throw new CompilationException("Invalid direction for graal");
         }
-        return TypeForB314.NOTHING;
+        return PCodePrinter.PCodeTypes.Bool;
     }
 
 
+    @Override
+    public Object visitComputeExpr(B314Parser.ComputeExprContext ctx) {
+        return visit(ctx.exprD());
+    }
 
     @Override
     public Object visitNameOfCase(B314Parser.NameOfCaseContext ctx) {
