@@ -61,6 +61,12 @@ public interface B314Visitor<T> extends ParseTreeVisitor<T> {
 	 */
 	T visitIfInstr(B314Parser.IfInstrContext ctx);
 	/**
+	 * Visit a parse tree produced by {@link B314Parser#casualElse}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitCasualElse(B314Parser.CasualElseContext ctx);
+	/**
 	 * Visit a parse tree produced by {@link B314Parser#whileInstr}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
@@ -72,6 +78,12 @@ public interface B314Visitor<T> extends ParseTreeVisitor<T> {
 	 * @return the visitor result
 	 */
 	T visitIfInstrWorld(B314Parser.IfInstrWorldContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link B314Parser#worldElse}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitWorldElse(B314Parser.WorldElseContext ctx);
 	/**
 	 * Visit a parse tree produced by {@link B314Parser#whileInstrWorld}.
 	 * @param ctx the parse tree
@@ -182,17 +194,17 @@ public interface B314Visitor<T> extends ParseTreeVisitor<T> {
 	 */
 	T visitVarDecl(B314Parser.VarDeclContext ctx);
 	/**
-	 * Visit a parse tree produced by {@link B314Parser#exprDFuncVar}.
-	 * @param ctx the parse tree
-	 * @return the visitor result
-	 */
-	T visitExprDFuncVar(B314Parser.ExprDFuncVarContext ctx);
-	/**
 	 * Visit a parse tree produced by {@link B314Parser#exprD}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
 	T visitExprD(B314Parser.ExprDContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link B314Parser#fctCall}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitFctCall(B314Parser.FctCallContext ctx);
 	/**
 	 * Visit a parse tree produced by the {@code Num}
 	 * labeled alternative in {@link B314Parser#exprEnt}.
@@ -425,19 +437,11 @@ public interface B314Visitor<T> extends ParseTreeVisitor<T> {
 	 */
 	T visitNameOfVines(B314Parser.NameOfVinesContext ctx);
 	/**
-	 * Visit a parse tree produced by the {@code NameOfID}
-	 * labeled alternative in {@link B314Parser#exprG}.
+	 * Visit a parse tree produced by {@link B314Parser#exprG}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitNameOfID(B314Parser.NameOfIDContext ctx);
-	/**
-	 * Visit a parse tree produced by the {@code NameOfExprG}
-	 * labeled alternative in {@link B314Parser#exprG}.
-	 * @param ctx the parse tree
-	 * @return the visitor result
-	 */
-	T visitNameOfExprG(B314Parser.NameOfExprGContext ctx);
+	T visitExprG(B314Parser.ExprGContext ctx);
 	/**
 	 * Visit a parse tree produced by the {@code NameOfMoveDirection}
 	 * labeled alternative in {@link B314Parser#action}.
