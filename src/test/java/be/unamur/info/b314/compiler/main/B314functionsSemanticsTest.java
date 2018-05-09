@@ -55,5 +55,17 @@ public class B314functionsSemanticsTest {
     public void testfunctions_integer_function_local_var() throws Exception{
         CompilerTestHelper.testSemanticsAllSameOutput(testFolder,"/semantics/functions/integer_function_local.b314",suffix+"integer_function_local", true, "0"  );
     }
+    @Test
+    public void testfunctions_factorial() throws Exception{
+        CompilerTestHelper.testSemanticsAllSameOutput(testFolder,"/semantics/functions/factorial.b314",suffix+"factorial", true, "0"  );
+    }
+    @Test
+    public void testfunctions_procedure() throws Exception{
+        CompilerTestHelper.testSemanticsAllSameOutput(testFolder,"/semantics/functions/procedure.b314",suffix+"procedure", true, "0"  );
+    }
+    @Test
+    public void testfunctions_math() throws Exception{
+        CompilerTestHelper.testSemanticsAllSameOutput(testFolder,"/semantics/functions/math.b314",suffix+"math", true, "0"  );
+    }
 
 }

@@ -1,0 +1,22 @@
+/*
+
+1
+
+1,1,1
+
+1,1,1,1,1
+*/
+declare and retain
+    func as function(x as integer):integer
+        do
+            set x to x*2
+            return x
+        done
+    when your turn
+    by default do
+        if func(3)=6 then
+            next move north
+        else
+            next move west
+        done
+    done

@@ -1,0 +1,25 @@
+/*
+
+1
+
+1,1,1
+
+1,1,1,1,1
+*/
+declare and retain
+        a as boolean;
+    func as function():void
+        do
+             set a to true
+             return void
+        done
+    when your turn
+    by default do
+        set a to false
+        compute func()
+        if a then
+            next move north
+        else
+            next move west
+        done
+    done
