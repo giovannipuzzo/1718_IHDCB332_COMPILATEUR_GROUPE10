@@ -66,21 +66,21 @@ public PCodePrinter getPrinter(){
     }
     @Override
     public Object visitFctCall(B314Parser.FctCallContext ctx) {
+        printer.printMarkStack(0);
+        PrinterUtilities.getInstance().printAllGlobalAddress(printer, scope);
         for(B314Parser.ExprDContext exprDContext : ctx.exprD()){
             visit(exprDContext);
         }
-        printer.printMarkStack(0);
-        printer.printCallUserProcedure(ctx.exprD().size(), "function_"+ctx.ID().getText());
+        LOG.trace("Cup detail compute: "+ctx.exprD().size()+" + "+scope.getGlobalSymbolTableSize());
+        printer.printCallUserProcedure(ctx.exprD().size()+scope.getGlobalSymbolTableSize(), "function_"+ctx.ID().getText());
         return PrinterUtilities.getInstance().matchPCodeType(scope.getFuncType(ctx.ID().getText()));
     }
     @Override
     public Object visitFctDecl(B314Parser.FctDeclContext ctx) {
         String name = ctx.ID().getText();
         PrinterUtilities.getInstance().printtFunctionHeader(printer, name);
-        PrinterUtilities.getInstance().printStackSize(scope.getSymbolTableSize(), printer, "Global");
         scope.loadFunctionScope(name);
-        PrinterUtilities.getInstance().printStackSize(scope.getSymbolTableSize(), printer, name);
-        //PrinterUtilities.getInstance().printRawStackSize(scope.getSymbolTableSize(), printer, name);
+        PrinterUtilities.getInstance().printStackSize(scope.getSymbolTableSize()+5-scope.getPARAMETERS_OFFSET(), printer, name); //5 is constant function size
         for(B314Parser.VarFuncDeclContext varFuncDeclContext : ctx.varFuncDecl()){
             visit(varFuncDeclContext);
         }
@@ -100,21 +100,12 @@ public PCodePrinter getPrinter(){
         return PrinterUtilities.getInstance().matchPCodeType(scope.getFuncType(name));
     }
 
-        @Override
-    public Object visitClauseWhen(B314Parser.ClauseWhenContext ctx) {
-        String name = "when@"+ctx.exprD().getText();
-        scope.loadWhenScope(name);
-        PrinterUtilities.getInstance().printStackSize(scope.getSymbolTableSize(), printer, name);
-        visit(ctx.exprD());
-        printer.printNot();
-        printer.printFalseJump("when_"+name);
-        printer.printUnconditionalJump("end_when_"+name);
-        printer.printDefineLabel("when_"+name);
-        visit(ctx.instrBloc());
-        scope.unloadWhenScope(name);
-        printer.printDefineLabel("end_when_"+name);
+    @Override
+    public Object visitVarFuncDecl(B314Parser.VarFuncDeclContext ctx) {
+        //ctx.varDecl()
         return TypeForB314.NOTHING;
     }
+
     @Override
     public Object visitNameOfSet(B314Parser.NameOfSetContext ctx) {
         storage=true;
@@ -123,7 +114,7 @@ public PCodePrinter getPrinter(){
         visit(ctx.exprD());
         String name = ctx.exprG().getChild(0).getText();
         LOG.trace("PCODE will store in "+name);
-        printer.printStore(PrinterUtilities.getInstance().matchPCodeType(scope.getType(name)));
+            printer.printStore(PrinterUtilities.getInstance().matchPCodeType(scope.getType(name)));
         return o;
     }
     @Override
@@ -135,12 +126,12 @@ public PCodePrinter getPrinter(){
             ArrayList<Integer> sizes = scope.getSizeOfArray(varName);
             LOG.trace(varName + " is an array of "+sizes.size()+" dimensions.");
             if(sizes.size() == 1 ){
-                PrinterUtilities.getInstance().printLoadExprG(printer,PrinterUtilities.getInstance().matchPCodeType(type), scope.getOffset(varName+"_0"), storage);
+                PrinterUtilities.getInstance().printLoadExprG(printer,scope, varName+"_0", storage);
                 storage=false;
                 visit(ctx.exprD().get(0));
                 printer.printIndexedAdressComputation(1);
             }else if(sizes.size() == 2){
-                PrinterUtilities.getInstance().printLoadExprG(printer,PrinterUtilities.getInstance().matchPCodeType(type), scope.getOffset(varName+"_0_0"), storage);
+                PrinterUtilities.getInstance().printLoadExprG(printer,scope,varName+"_0_0", storage);
                 storage=false;
                 visit(ctx.exprD().get(0));
                 printer.printIndexedAdressComputation(sizes.get(1));
@@ -151,7 +142,7 @@ public PCodePrinter getPrinter(){
             }
         }else{
             LOG.trace(varName+"is a not an array.");
-            PrinterUtilities.getInstance().printLoadExprG(printer,PrinterUtilities.getInstance().matchPCodeType(type), scope.getOffset(varName), storage);
+            PrinterUtilities.getInstance().printLoadExprG(printer,scope, varName, storage);
         }
         return PrinterUtilities.getInstance().matchPCodeType(type);
     }
@@ -206,6 +197,21 @@ public PCodePrinter getPrinter(){
         return PCodePrinter.PCodeTypes.Int;
     }
 
+    @Override
+    public Object visitClauseWhen(B314Parser.ClauseWhenContext ctx) {
+        String name = "when@"+ctx.exprD().getText();
+        scope.loadWhenScope(name);
+        PrinterUtilities.getInstance().printStackSize(scope.getSymbolTableSize(), printer, name);
+        visit(ctx.exprD());
+        printer.printNot();
+        printer.printFalseJump("when_"+name);
+        printer.printUnconditionalJump("end_when_"+name);
+        printer.printDefineLabel("when_"+name);
+        visit(ctx.instrBloc());
+        scope.unloadWhenScope(name);
+        printer.printDefineLabel("end_when_"+name);
+        return TypeForB314.NOTHING;
+    }
     @Override
     public Object visitClauseDefault(B314Parser.ClauseDefaultContext ctx) {
         LOG.trace(Properties.PCODE+"Default clause");

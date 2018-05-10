@@ -14,6 +14,7 @@ import java.util.Objects;
  * Root of all the scopes
  */
 public class Global extends Scope{
+    private boolean function;
     private Scope current;
     private Map<String, Scope> function_scopes;
     private Map<String,Class> function_names;
@@ -24,6 +25,7 @@ public class Global extends Scope{
      */
     public Global() {
         super();
+        this.function=false;
         this.current = null ;
         this.function_scopes = new HashMap<>();
         this.function_names = new HashMap<>();
@@ -158,7 +160,7 @@ public class Global extends Scope{
      * Check if currently analyzing a function
      * @return true if in function, false if not
      */
-    private boolean isInSubScope() {
+    public boolean isInSubScope() {
         return ! (current==null);
     }
 
@@ -207,8 +209,12 @@ public class Global extends Scope{
 
     private Map<String, Class> function_Names() { return function_names; }
 
+    public boolean isInFunction(){
+        return function;
+    }
 
     public void loadFunctionScope(String name){
+        function=true;
         LOG.trace("PCODE Loading scope of "+name);
         loadWhenScope(name);
         if(!function_names.containsKey(name)){
@@ -218,6 +224,7 @@ public class Global extends Scope{
 
 
     public void unloadFunctionScope(String name){
+        function=false;
         unloadWhenScope(name);
     }
 
@@ -230,13 +237,31 @@ public class Global extends Scope{
         }
     }
 
+    public int getFunctionParametersNumber(String fctName){
+        return function_scopes.get(fctName).getSignatureSize();
+    }
+
+    private int getFunctionParametersNumber(){
+        return current.getSignatureSize();
+    }
+
     @Override
     public int getOffset(String var) {
         if(isInSubScope() && current.isDefined(var)) {
-            LOG.trace("In subscope : "+current.getOffset(var)+" + "+super.getSymbolTableSize());
-            return current.getOffset(var)+super.getSymbolTableSize()-1+getPARAMETERS_OFFSET();
+            if(function) {
+                LOG.trace("In FUNCTION subscope : " + current.getOffset(var));
+                return super.getSymbolTableSize()+current.getOffset(var)+4;
+            }else{
+                LOG.trace("In subscope : " + current.getOffset(var) + " + " + super.getSymbolTableSize());
+                return current.getOffset(var) + super.getSymbolTableSize() - 1 + getPARAMETERS_OFFSET();
+            }
         }else{
-            return super.getOffset(var)+getPARAMETERS_OFFSET();
+            if(function){
+                LOG.trace("In FUNCTION subscope: GLOBAL: "+super.getOffset(var));
+                return super.getOffset(var)+5;
+            }else{
+                return super.getOffset(var)+getPARAMETERS_OFFSET();
+            }
         }
     }
 
@@ -258,6 +283,19 @@ public class Global extends Scope{
         }
     }
 
+    /**
+     * Indicate if a variable is global from the context in which it is called
+     * @param varName the variable to check
+     * @return true if the variable is global, false if not
+     */
+    public boolean isGlobal(String varName){
+        if(isInSubScope() && current.isDefined(varName)){
+            return false;
+        }else{
+            return super.isDefined(varName);
+        }
+    }
+
     public void addSignature(TypeForB314 visit) {
         if(visit == null){
             throw new CompilationException("Cannot register signature for null");
@@ -268,6 +306,10 @@ public class Global extends Scope{
         current.addSignature(visit);
     }
 
+    public Map<String, Integer> getGlobals(){
+        return getSymbolTable();
+    }
+
     public void validFunctionParameter(TypeForB314 visit, int i, String id) {
         if(!function_scopes.containsKey(id)){
             throw new CompilationException("Invalid function "+id);
@@ -275,5 +317,9 @@ public class Global extends Scope{
         if(!function_scopes.get(id).isValidParameter(visit, i)){
             throw new CompilationException("Invalid parameter for function "+id +" ["+visit+"] is not part of its signature.");
         }
+    }
+
+    public int getGlobalSymbolTableSize() {
+        return super.getSymbolTableSize();
     }
 }

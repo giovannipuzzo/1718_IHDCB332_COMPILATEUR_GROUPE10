@@ -34,6 +34,13 @@ public class Scope {
         this.sign_index = 0;
     }
 
+    Map<String,Integer> getSymbolTable(){
+        return symbolTable;
+    }
+
+    int getSignatureSize(){
+        return signature.size();
+    }
 
     public int getPARAMETERS_OFFSET(){
         return PARAMETERS_OFFSET;

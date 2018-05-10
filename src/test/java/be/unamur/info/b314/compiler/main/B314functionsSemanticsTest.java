@@ -61,11 +61,14 @@ public class B314functionsSemanticsTest {
     }
     @Test
     public void testfunctions_procedure() throws Exception{
-        CompilerTestHelper.testSemanticsAllSameOutput(testFolder,"/semantics/functions/procedure.b314",suffix+"procedure", true, "0"  );
+        CompilerTestHelper.testSemanticsAllSameOutput(testFolder,"/semantics/functions/procedure.b314",suffix+"procedure", true, "1"  );
     }
     @Test
     public void testfunctions_math() throws Exception{
-        CompilerTestHelper.testSemanticsAllSameOutput(testFolder,"/semantics/functions/math.b314",suffix+"math", true, "0"  );
+        CompilerTestHelper.testSemanticsAllSameOutput(testFolder,"/semantics/functions/math.b314",suffix+"math", true, "1"  );
     }
-
+    @Test
+    public void testfunctions_return_global() throws Exception{
+        CompilerTestHelper.testSemanticsAllSameOutput(testFolder,"/semantics/functions/return_global.b314",suffix+"return_global", true, "1"  );
+    }
 }

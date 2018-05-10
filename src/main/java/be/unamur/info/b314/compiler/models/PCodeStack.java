@@ -135,9 +135,7 @@ public class PCodeStack {
         if(index > 0 && stack.size() > index +1 && !(stack.get(index-1) instanceof  Operator) && !(stack.get(index+1) instanceof  Operator)){
             LOG.trace("case A: x oper y");
             type = pCodeVisitor.visit((ParseTree) stack.get(index-1));
-            LOG.trace("OOOO:"+type);
             type = pCodeVisitor.visit((ParseTree) stack.get(index+1));
-            LOG.trace("OOOO:"+type);
             stack.remove(index-1);
             stack.remove(index-1);
             stack.remove(index-1);

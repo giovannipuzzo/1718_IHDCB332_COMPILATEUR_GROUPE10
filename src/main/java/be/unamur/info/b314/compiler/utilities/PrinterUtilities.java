@@ -179,12 +179,22 @@ public class PrinterUtilities {
         printer.printDefineLabel("end_function_"+name);
     }
 
-    public void printLoadExprG(PCodePrinter printer, PCodePrinter.PCodeTypes pCodeTypes, int offset, boolean storage) {
-        if(storage){
-            printer.printLoadAdress(pCodeTypes, 0, offset);
-        }else{
-            printer.printLoad(pCodeTypes, 0, offset);
+    public void printLoadExprG(PCodePrinter printer, Global scope, String name, boolean storage) {
 
+        if(scope.isInFunction() && scope.isGlobal(name)){
+            if(storage) {
+                printer.printLoad(PCodePrinter.PCodeTypes.Adr, 0, scope.getOffset(name));
+            }else{
+                printer.printLoad(PCodePrinter.PCodeTypes.Adr, 0, scope.getOffset(name));
+                printer.printIndexedFetch(matchPCodeType(scope.getType(name)));
+            }
+        }else {
+            if(storage){
+                printer.printLoadAdress(matchPCodeType(scope.getType(name)), 0, scope.getOffset(name));
+            }else{
+                printer.printLoad(matchPCodeType(scope.getType(name)), 0, scope.getOffset(name));
+
+            }
         }
     }
 
@@ -194,5 +204,12 @@ public class PrinterUtilities {
 
     public void printConstantDirectionIs(PCodePrinter printer, int i) {
         printer.printLoad(PCodePrinter.PCodeTypes.Bool,0, i);
+    }
+
+    public void printAllGlobalAddress(PCodePrinter printer, Global scope) {
+        printer.printComments("Now printing global addresses in case of future usage in function");
+        for(String s : scope.getGlobals().keySet()){
+            printer.printLoadAdress(matchPCodeType(scope.getType(s)), 0, scope.getGlobals().get(s)+scope.getPARAMETERS_OFFSET());
+        }
     }
 }
