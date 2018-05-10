@@ -4,6 +4,7 @@ import be.unamur.info.b314.compiler.exception.CompilationException;
 import be.unamur.info.b314.compiler.models.Global;
 import be.unamur.info.b314.compiler.models.Scope;
 import be.unamur.info.b314.compiler.models.Square;
+import be.unamur.info.b314.compiler.models.TypeForB314;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -179,20 +180,24 @@ public class PrinterUtilities {
         printer.printDefineLabel("end_function_"+name);
     }
 
-    public void printLoadExprG(PCodePrinter printer, Global scope, String name, boolean storage) {
+    public void printLoadExprG(PCodePrinter printer, Global scope, String name, boolean storage, Class type) {
 
         if(scope.isInFunction() && scope.isGlobal(name)){
             if(storage) {
+                LOG.trace("PC: Storage in function of global variable");
                 printer.printLoad(PCodePrinter.PCodeTypes.Adr, 0, scope.getOffset(name));
             }else{
+                LOG.trace("PC: Access in function of global variable");
                 printer.printLoad(PCodePrinter.PCodeTypes.Adr, 0, scope.getOffset(name));
                 printer.printIndexedFetch(matchPCodeType(scope.getType(name)));
             }
         }else {
             if(storage){
-                printer.printLoadAdress(matchPCodeType(scope.getType(name)), 0, scope.getOffset(name));
+                LOG.trace("PC: Storage of global variable");
+                printer.printLoadAdress(matchPCodeType(type), 0, scope.getOffset(name));
             }else{
-                printer.printLoad(matchPCodeType(scope.getType(name)), 0, scope.getOffset(name));
+                LOG.trace("PC: Access of global variable");
+                printer.printLoad(matchPCodeType(type), 0, scope.getOffset(name));
 
             }
         }

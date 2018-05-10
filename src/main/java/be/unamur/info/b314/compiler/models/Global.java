@@ -84,8 +84,10 @@ public class Global extends Scope{
     @Override
     public Class getType(String varName) {
         if(isInSubScope() && current.isDefined(varName)){
+            LOG.trace(varName+" is defined locally");
             return current.getType(varName);
         }
+        LOG.trace(varName+" was not defined locally. Check at global...");
         return super.getType(varName);
     }
 

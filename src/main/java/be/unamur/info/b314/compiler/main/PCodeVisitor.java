@@ -126,12 +126,12 @@ public PCodePrinter getPrinter(){
             ArrayList<Integer> sizes = scope.getSizeOfArray(varName);
             LOG.trace(varName + " is an array of "+sizes.size()+" dimensions.");
             if(sizes.size() == 1 ){
-                PrinterUtilities.getInstance().printLoadExprG(printer,scope, varName+"_0", storage);
+                PrinterUtilities.getInstance().printLoadExprG(printer,scope, varName+"_0", storage, type);
                 storage=false;
                 visit(ctx.exprD().get(0));
                 printer.printIndexedAdressComputation(1);
             }else if(sizes.size() == 2){
-                PrinterUtilities.getInstance().printLoadExprG(printer,scope,varName+"_0_0", storage);
+                PrinterUtilities.getInstance().printLoadExprG(printer,scope,varName+"_0_0", storage, type);
                 storage=false;
                 visit(ctx.exprD().get(0));
                 printer.printIndexedAdressComputation(sizes.get(1));
@@ -142,7 +142,7 @@ public PCodePrinter getPrinter(){
             }
         }else{
             LOG.trace(varName+"is a not an array.");
-            PrinterUtilities.getInstance().printLoadExprG(printer,scope, varName, storage);
+            PrinterUtilities.getInstance().printLoadExprG(printer,scope, varName, storage, type);
         }
         return PrinterUtilities.getInstance().matchPCodeType(type);
     }
