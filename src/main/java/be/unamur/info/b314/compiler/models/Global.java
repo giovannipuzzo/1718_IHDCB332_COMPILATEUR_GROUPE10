@@ -163,7 +163,7 @@ public class Global extends Scope{
      * Check if currently analyzing a function
      * @return true if in function, false if not
      */
-    public boolean isInSubScope() {
+    private boolean isInSubScope() {
         return ! (current==null);
     }
 
