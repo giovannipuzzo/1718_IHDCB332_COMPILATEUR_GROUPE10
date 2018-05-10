@@ -38,5 +38,8 @@ public class B314whenSemanticsTest {
     }@Test
     public void when_int_comp_true() throws Exception{
         CompilerTestHelper.testSemanticsAllSameOutput(testFolder,"/semantics/when/when_int_comp_true.b314",suffix+"when_int_comp_true", true, "0"  );
+    }@Test
+    public void when_local_vars() throws Exception{
+        CompilerTestHelper.testSemanticsAllSameOutput(testFolder,"/semantics/when/when_local_vars.b314",suffix+"when_local_vars", true, "0"  );
     }
 }

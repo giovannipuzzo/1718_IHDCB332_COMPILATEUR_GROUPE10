@@ -1,0 +1,23 @@
+/*
+
+0
+
+0,0,0
+
+0,0,0,0,0
+*/
+declare and retain
+i as integer;
+when your turn
+when true
+declare local
+j as integer;
+do
+set j to 1
+set i to 0
+next do nothing
+done
+by default
+do
+next move west
+done
