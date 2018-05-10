@@ -71,7 +71,7 @@ public class Scope {
      * @return an ArrayList of Integer containing the size of each dimension of the array. The size of the ArrayList is the number of dimension of the array.
      * @throws CompilationException if the variable doesn't exist or hasn't a size
      */
-    public ArrayList<Integer> getSizeOfArray(String varName) {
+    ArrayList<Integer> getSizeOfArray(String varName) {
         if(!typeTable.containsKey(varName)){
             throw new CompilationException("Array "+varName+" has not been declared.");
         }
@@ -86,13 +86,13 @@ public class Scope {
      * @param name the name of the variable to check
      * @return true if array, false if not
      */
-    public boolean isArray(String name){ return ((name != null && !name.isEmpty()) && sizeOfArray.containsKey(name)); }
+    boolean isArray(String name){ return ((name != null && !name.isEmpty()) && sizeOfArray.containsKey(name)); }
     /**
      * Check if a symbol is defined
      * @param varName the symbol to research
      * @return true if the symbol exists, false if not
      */
-    public boolean isDefined(String varName){ return (varName != null && !varName.isEmpty() && symbolTable.containsKey(varName)); }
+    boolean isDefined(String varName){ return (varName != null && !varName.isEmpty() && symbolTable.containsKey(varName)); }
     /**
      * Register an array with a name, a type and a size.
       * @param varName the name of the array to register
@@ -100,7 +100,7 @@ public class Scope {
      * @param size an ArrayList of Integer containing each size of each dimension
      * @throws CompilationException when the array size is not between 1 and 2 and if the name has already been registered
      */
-    public void putArray(String varName, Class type, ArrayList<Integer> size) {
+    void putArray(String varName, Class type, ArrayList<Integer> size) {
         putType(varName, type);
         if(size==null || size.size() > 2 || size.size() < 1){
             throw new CompilationException("Array size dimension not 1 or 2.");
@@ -129,7 +129,7 @@ public class Scope {
      * @param type the type of the variable
      * @throws CompilationException if the name of the variable has already been registered
      */
-    public void putType(String varName, Class type) {
+    void putType(String varName, Class type) {
         LOG.trace("Saving "+varName+" as "+type.getTypeName() + " in "+System.identityHashCode(typeTable));
         putVar(varName);
         if(typeTable.containsKey(varName)){
@@ -147,7 +147,7 @@ public class Scope {
      * @param varName the variable name
      * @return the type of the variable
      */
-    public Class getType(String varName) {
+    Class getType(String varName) {
         LOG.trace("TypeTable contains "+typeTable + " in "+System.identityHashCode(typeTable));
         if(typeTable.containsKey(varName)){
             LOG.trace("Found variable "+varName +" as "+typeTable.get(varName).getSimpleName());
@@ -162,7 +162,7 @@ public class Scope {
      * Returns the number of variables declared in this scope
      * @return the size of the symbol table as integer.
      */
- public int getSymbolTableSize(){
+    int getSymbolTableSize(){
         LOG.trace("Scope contains: "+symbolTable);
         return symbolTable.size();
  }
@@ -172,7 +172,7 @@ public class Scope {
      * @param var the name of the variable
      * @return the position of the offset
      */
- public int getOffset(String var){
+    int getOffset(String var){
     return symbolTable.get(var);
  }
 
@@ -186,7 +186,7 @@ public class Scope {
      * Register a parameter for a function (in order)
      * @param visit the type of the parameter that will be registered as a next element of the sequence of parameters
      */
-    public void addSignature(TypeForB314 visit) {
+    void addSignature(TypeForB314 visit) {
      signature.put( sign_index,visit);
      sign_index++;
     }
@@ -197,7 +197,7 @@ public class Scope {
      * @param i the position in the signature of the function
      * @return true if the type match, false if it doesn't
      */
-    public boolean isValidParameter(TypeForB314 visit, int i) {
+    boolean isValidParameter(TypeForB314 visit, int i) {
         LOG.trace("Let's check if "+visit+" at position "+i+" is in function signature...");
         LOG.trace(signature.toString());
      return signature.get(i).equals(visit);

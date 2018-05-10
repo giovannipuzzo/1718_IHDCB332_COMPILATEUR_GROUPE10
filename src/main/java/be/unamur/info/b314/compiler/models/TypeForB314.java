@@ -89,7 +89,7 @@ public class TypeForB314 extends Pushable{
      * Check if type is square
      * @return true if square or false if not
      */
-    public boolean isSquare(){
+    private boolean isSquare(){
         return type == Square.class;
     }
 }
