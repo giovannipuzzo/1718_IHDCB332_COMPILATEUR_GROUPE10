@@ -4,10 +4,7 @@ import be.unamur.info.b314.compiler.exception.CompilationException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Objects;
+import java.util.*;
 
 /**
  * Represents a context
@@ -26,10 +23,10 @@ public class Scope {
      * Create an empty scope
      */
     Scope(){
-        this.symbolTable = new HashMap<>();
-        this.typeTable = new HashMap<>();
-        this.sizeOfArray = new HashMap<>();
-        this.signature = new HashMap<>();
+        this.symbolTable = new TreeMap<>();
+        this.typeTable = new TreeMap<>();
+        this.sizeOfArray = new TreeMap<>();
+        this.signature = new TreeMap<>();
         this.current = 0;
         this.sign_index = 0;
     }
@@ -38,8 +35,16 @@ public class Scope {
         return symbolTable;
     }
 
+    Map<String, Class> getTypeTable(){
+        return typeTable;
+    }
+
     int getSignatureSize(){
         return signature.size();
+    }
+
+    int getNumberOfArray(){
+        return sizeOfArray.size();
     }
 
     public int getPARAMETERS_OFFSET(){

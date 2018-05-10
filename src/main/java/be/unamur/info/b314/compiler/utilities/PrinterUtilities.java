@@ -181,15 +181,15 @@ public class PrinterUtilities {
     }
 
     public void printLoadExprG(PCodePrinter printer, Global scope, String name, boolean storage, Class type, int offset) {
-
+        LOG.trace("PC: Will print exprG");
         if(scope.isInFunction() && scope.isGlobal(name)){
             if(storage) {
                 LOG.trace("PC: Storage in function of global variable");
-                printer.printLoad(PCodePrinter.PCodeTypes.Adr, 0, offset);
+                printer.printLoad(PCodePrinter.PCodeTypes.Adr, 0, offset-scope.getGlobalNumberOfArray());
             }else{
                 LOG.trace("PC: Access in function of global variable");
-                printer.printLoad(PCodePrinter.PCodeTypes.Adr, 0, offset);
-                printer.printIndexedFetch(matchPCodeType(scope.getType(name)));
+                printer.printLoad(PCodePrinter.PCodeTypes.Adr, 0, offset-scope.getGlobalNumberOfArray());
+                printer.printIndexedFetch(matchPCodeType(type));
             }
         }else {
             if(storage){
@@ -213,8 +213,32 @@ public class PrinterUtilities {
 
     public void printAllGlobalAddress(PCodePrinter printer, Global scope) {
         printer.printComments("Now printing global addresses in case of future usage in function");
-        for(String s : scope.getGlobals().keySet()){
-            printer.printLoadAdress(matchPCodeType(scope.getType(s)), 0, scope.getGlobals().get(s)+scope.getPARAMETERS_OFFSET());
+        for (String s : scope.getGlobals().keySet()) {
+            //if (!scope.isFunction(s)) {
+                Class type = scope.getGlobals().get(s);
+                if (scope.isGlobalArray(s)) {
+                    ArrayList<Integer> sizes = scope.getSizeOfArray(s);
+                    if (sizes.size() == 1) {
+                        for (int i = 0; i < sizes.get(0); i++) {
+                            printer.printComments(s + "_" + i);
+                            printer.printLoadAdress(matchPCodeType(type), 0, scope.getGlobalOffsets().get(s + "_" + i) + scope.getPARAMETERS_OFFSET());
+                        }
+                    } else if (sizes.size() == 2) {
+
+                        for (int i = 0; i < sizes.get(0); i++) {
+                            for (int j = 0; j < sizes.get(1); j++) {
+                                printer.printComments(s + "_" + i + "_" + j);
+                                printer.printLoadAdress(matchPCodeType(type), 0, scope.getGlobalOffsets().get(s + "_" + i + "_" + j) + scope.getPARAMETERS_OFFSET());
+                            }
+                        }
+                    }
+                } else {
+                    printer.printComments(s);
+                    printer.printLoadAdress(matchPCodeType(type), 0, scope.getGlobalOffsets().get(s) + scope.getPARAMETERS_OFFSET());
+                }
+           // }else {
+           //     LOG.trace("Skipped function "+s);
+           // }
         }
     }
 }

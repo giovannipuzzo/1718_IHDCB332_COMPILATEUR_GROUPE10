@@ -70,5 +70,8 @@ public class B314functionsSemanticsTest {
     @Test
     public void testfunctions_return_global() throws Exception{
         CompilerTestHelper.testSemanticsAllSameOutput(testFolder,"/semantics/functions/return_global.b314",suffix+"return_global", true, "1"  );
+    }@Test
+    public void testfunctions_global_array() throws Exception{
+        CompilerTestHelper.testSemanticsAllSameOutput(testFolder,"/semantics/functions/global_array.b314",suffix+"global_array", true, "1"  );
     }
 }

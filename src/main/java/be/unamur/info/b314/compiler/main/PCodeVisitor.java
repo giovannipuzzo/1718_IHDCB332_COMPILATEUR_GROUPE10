@@ -72,7 +72,7 @@ public PCodePrinter getPrinter(){
             visit(exprDContext);
         }
         LOG.trace("Cup detail compute: "+ctx.exprD().size()+" + "+scope.getGlobalSymbolTableSize());
-        printer.printCallUserProcedure(ctx.exprD().size()+scope.getGlobalSymbolTableSize(), "function_"+ctx.ID().getText());
+        printer.printCallUserProcedure(ctx.exprD().size()+scope.getGlobalSymbolTableSize()-scope.getGlobalNumberOfArray(), "function_"+ctx.ID().getText());
         return PrinterUtilities.getInstance().matchPCodeType(scope.getFuncType(ctx.ID().getText()));
     }
     @Override
@@ -80,7 +80,7 @@ public PCodePrinter getPrinter(){
         String name = ctx.ID().getText();
         PrinterUtilities.getInstance().printtFunctionHeader(printer, name);
         scope.loadFunctionScope(name);
-        PrinterUtilities.getInstance().printStackSize(scope.getSymbolTableSize()+5-scope.getPARAMETERS_OFFSET(), printer, name); //5 is constant function size
+        PrinterUtilities.getInstance().printStackSize(scope.getSymbolTableSize()+5-scope.getPARAMETERS_OFFSET()-scope.getGlobalNumberOfArray(), printer, name); //5 is constant function size
         for(B314Parser.VarFuncDeclContext varFuncDeclContext : ctx.varFuncDecl()){
             visit(varFuncDeclContext);
         }
@@ -126,12 +126,12 @@ public PCodePrinter getPrinter(){
             ArrayList<Integer> sizes = scope.getSizeOfArray(varName);
             LOG.trace(varName + " is an array of "+sizes.size()+" dimensions.");
             if(sizes.size() == 1 ){
-                PrinterUtilities.getInstance().printLoadExprG(printer,scope, varName+"_0", storage, type, scope.getOffset(varName));
+                PrinterUtilities.getInstance().printLoadExprG(printer,scope, varName+"_0", storage, type, scope.getOffset(varName+"_0"));
                 storage=false;
                 visit(ctx.exprD().get(0));
                 printer.printIndexedAdressComputation(1);
             }else if(sizes.size() == 2){
-                PrinterUtilities.getInstance().printLoadExprG(printer,scope,varName+"_0_0", storage, type, scope.getOffset(varName));
+                PrinterUtilities.getInstance().printLoadExprG(printer,scope,varName, storage, type, scope.getOffset(varName+"_0_0"));
                 storage=false;
                 visit(ctx.exprD().get(0));
                 printer.printIndexedAdressComputation(sizes.get(1));

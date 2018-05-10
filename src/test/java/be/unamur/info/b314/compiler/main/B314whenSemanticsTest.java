@@ -41,5 +41,11 @@ public class B314whenSemanticsTest {
     }@Test
     public void when_local_vars() throws Exception{
         CompilerTestHelper.testSemanticsAllSameOutput(testFolder,"/semantics/when/when_local_vars.b314",suffix+"when_local_vars", true, "0"  );
+    }@Test
+    public void when_fctcall() throws Exception{
+        CompilerTestHelper.testSemanticsAllSameOutput(testFolder,"/semantics/when/when_fctcall.b314",suffix+"when_fctcall", true, "1"  );
+    }@Test
+    public void when_fctcall_lm() throws Exception {
+        CompilerTestHelper.testSemanticsAllSameOutput(testFolder, "/semantics/when/when_fctcall_lm.b314", suffix + "when_fctcall_lm", true, "1");
     }
-}
+    }

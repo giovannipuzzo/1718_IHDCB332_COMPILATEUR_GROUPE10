@@ -4,10 +4,7 @@ import be.unamur.info.b314.compiler.exception.CompilationException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Objects;
+import java.util.*;
 
 /**
  *
@@ -20,6 +17,11 @@ public class Global extends Scope{
     private Map<String,Class> function_names;
     private static final Logger LOG = LoggerFactory.getLogger(Global.class);
 
+
+    public boolean isFunction(String name){
+        return function_scopes.containsKey(name);
+    }
+
     /**
      * Creates an empty Global scope
      */
@@ -27,8 +29,8 @@ public class Global extends Scope{
         super();
         this.function=false;
         this.current = null ;
-        this.function_scopes = new HashMap<>();
-        this.function_names = new HashMap<>();
+        this.function_scopes = new TreeMap<>();
+        this.function_names = new TreeMap<>();
     }
 
     @Override
@@ -308,8 +310,8 @@ public class Global extends Scope{
         current.addSignature(visit);
     }
 
-    public Map<String, Integer> getGlobals(){
-        return getSymbolTable();
+    public Map<String, Class> getGlobals(){
+        return getTypeTable();
     }
 
     public void validFunctionParameter(TypeForB314 visit, int i, String id) {
@@ -323,5 +325,21 @@ public class Global extends Scope{
 
     public int getGlobalSymbolTableSize() {
         return super.getSymbolTableSize();
+    }
+
+    public boolean isGlobalArray(String s) {
+        return super.isArray(s);
+    }
+
+    public Map<String, Integer> getGlobalOffsets(){
+        return super.getSymbolTable();
+    }
+
+    public int getNumberOfFunctions() {
+        return function_scopes.size();
+    }
+
+    public int getGlobalNumberOfArray() {
+        return super.getNumberOfArray();
     }
 }
