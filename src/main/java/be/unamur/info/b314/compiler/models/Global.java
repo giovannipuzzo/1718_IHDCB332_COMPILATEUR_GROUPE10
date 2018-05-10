@@ -240,13 +240,6 @@ public class Global extends Scope{
         }
     }
 
-    public int getFunctionParametersNumber(String fctName){
-        return function_scopes.get(fctName).getSignatureSize();
-    }
-
-    private int getFunctionParametersNumber(){
-        return current.getSignatureSize();
-    }
 
     @Override
     public int getOffset(String var) {
@@ -291,12 +284,8 @@ public class Global extends Scope{
      * @param varName the variable to check
      * @return true if the variable is global, false if not
      */
-    public boolean isGlobal(String varName){
-        if(isInSubScope() && current.isDefined(varName)){
-            return false;
-        }else{
-            return super.isDefined(varName);
-        }
+    public boolean isGlobal(String varName) {
+        return (!isInSubScope() || !current.isDefined(varName)) && super.isDefined(varName);
     }
 
     public void addSignature(TypeForB314 visit) {

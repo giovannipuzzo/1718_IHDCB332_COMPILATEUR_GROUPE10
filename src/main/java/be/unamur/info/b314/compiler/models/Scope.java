@@ -43,10 +43,6 @@ public class Scope {
         return signature.size();
     }
 
-    int getNumberOfArray(){
-        return sizeOfArray.size();
-    }
-
     public int getPARAMETERS_OFFSET(){
         return PARAMETERS_OFFSET;
     }
