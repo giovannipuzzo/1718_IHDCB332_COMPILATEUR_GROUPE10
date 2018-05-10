@@ -180,24 +180,24 @@ public class PrinterUtilities {
         printer.printDefineLabel("end_function_"+name);
     }
 
-    public void printLoadExprG(PCodePrinter printer, Global scope, String name, boolean storage, Class type) {
+    public void printLoadExprG(PCodePrinter printer, Global scope, String name, boolean storage, Class type, int offset) {
 
         if(scope.isInFunction() && scope.isGlobal(name)){
             if(storage) {
                 LOG.trace("PC: Storage in function of global variable");
-                printer.printLoad(PCodePrinter.PCodeTypes.Adr, 0, scope.getOffset(name));
+                printer.printLoad(PCodePrinter.PCodeTypes.Adr, 0, offset);
             }else{
                 LOG.trace("PC: Access in function of global variable");
-                printer.printLoad(PCodePrinter.PCodeTypes.Adr, 0, scope.getOffset(name));
+                printer.printLoad(PCodePrinter.PCodeTypes.Adr, 0, offset);
                 printer.printIndexedFetch(matchPCodeType(scope.getType(name)));
             }
         }else {
             if(storage){
                 LOG.trace("PC: Storage of global variable");
-                printer.printLoadAdress(matchPCodeType(type), 0, scope.getOffset(name));
+                printer.printLoadAdress(matchPCodeType(type), 0, offset);
             }else{
                 LOG.trace("PC: Access of global variable");
-                printer.printLoad(matchPCodeType(type), 0, scope.getOffset(name));
+                printer.printLoad(matchPCodeType(type), 0, offset);
 
             }
         }
