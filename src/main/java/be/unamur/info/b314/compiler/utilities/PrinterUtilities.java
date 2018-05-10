@@ -185,10 +185,10 @@ public class PrinterUtilities {
         if(scope.isInFunction() && scope.isGlobal(name)){
             if(storage) {
                 LOG.trace("PC: Storage in function of global variable");
-                printer.printLoad(PCodePrinter.PCodeTypes.Adr, 0, offset-scope.getGlobalNumberOfArray());
+                printer.printLoad(PCodePrinter.PCodeTypes.Adr, 0, offset);
             }else{
                 LOG.trace("PC: Access in function of global variable");
-                printer.printLoad(PCodePrinter.PCodeTypes.Adr, 0, offset-scope.getGlobalNumberOfArray());
+                printer.printLoad(PCodePrinter.PCodeTypes.Adr, 0, offset);
                 printer.printIndexedFetch(matchPCodeType(type));
             }
         }else {

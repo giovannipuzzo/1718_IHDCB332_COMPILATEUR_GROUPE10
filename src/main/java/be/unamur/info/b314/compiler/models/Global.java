@@ -18,10 +18,6 @@ public class Global extends Scope{
     private static final Logger LOG = LoggerFactory.getLogger(Global.class);
 
 
-    public boolean isFunction(String name){
-        return function_scopes.containsKey(name);
-    }
-
     /**
      * Creates an empty Global scope
      */
@@ -88,8 +84,11 @@ public class Global extends Scope{
         if(isInSubScope() && current.isDefined(varName)){
             LOG.trace(varName+" is defined locally");
             return current.getType(varName);
+        }if(isInSubScope()) {
+            LOG.trace(varName + " was not defined locally. Check at global...");
+        }else{
+            LOG.trace("Not in subscope. Variable "+varName + " will be check at global...");
         }
-        LOG.trace(varName+" was not defined locally. Check at global...");
         return super.getType(varName);
     }
 
@@ -333,13 +332,5 @@ public class Global extends Scope{
 
     public Map<String, Integer> getGlobalOffsets(){
         return super.getSymbolTable();
-    }
-
-    public int getNumberOfFunctions() {
-        return function_scopes.size();
-    }
-
-    public int getGlobalNumberOfArray() {
-        return super.getNumberOfArray();
     }
 }

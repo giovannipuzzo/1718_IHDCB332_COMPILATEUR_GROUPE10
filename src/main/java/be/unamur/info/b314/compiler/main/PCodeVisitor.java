@@ -72,7 +72,7 @@ public PCodePrinter getPrinter(){
             visit(exprDContext);
         }
         LOG.trace("Cup detail compute: "+ctx.exprD().size()+" + "+scope.getGlobalSymbolTableSize());
-        printer.printCallUserProcedure(ctx.exprD().size()+scope.getGlobalSymbolTableSize()-scope.getGlobalNumberOfArray(), "function_"+ctx.ID().getText());
+        printer.printCallUserProcedure(ctx.exprD().size()+scope.getGlobalSymbolTableSize(), "function_"+ctx.ID().getText());
         return PrinterUtilities.getInstance().matchPCodeType(scope.getFuncType(ctx.ID().getText()));
     }
     @Override
@@ -80,7 +80,7 @@ public PCodePrinter getPrinter(){
         String name = ctx.ID().getText();
         PrinterUtilities.getInstance().printtFunctionHeader(printer, name);
         scope.loadFunctionScope(name);
-        PrinterUtilities.getInstance().printStackSize(scope.getSymbolTableSize()+5-scope.getPARAMETERS_OFFSET()-scope.getGlobalNumberOfArray(), printer, name); //5 is constant function size
+        PrinterUtilities.getInstance().printStackSize(scope.getSymbolTableSize()+5-scope.getPARAMETERS_OFFSET(), printer, name); //5 is constant function size
         for(B314Parser.VarFuncDeclContext varFuncDeclContext : ctx.varFuncDecl()){
             visit(varFuncDeclContext);
         }

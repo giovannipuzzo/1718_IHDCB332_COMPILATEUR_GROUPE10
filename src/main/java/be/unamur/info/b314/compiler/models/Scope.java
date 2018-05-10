@@ -92,7 +92,10 @@ public class Scope {
      * @param varName the symbol to research
      * @return true if the symbol exists, false if not
      */
-    public boolean isDefined(String varName){ return (varName != null && !varName.isEmpty() && symbolTable.containsKey(varName)); }
+    public boolean isDefined(String varName){
+        LOG.trace("Scope contains: "+symbolTable);
+        return (varName != null && !varName.isEmpty() && (symbolTable.containsKey(varName) || typeTable.containsKey(varName)));
+    }
     /**
      * Register an array with a name, a type and a size.
       * @param varName the name of the array to register
@@ -101,7 +104,12 @@ public class Scope {
      * @throws CompilationException when the array size is not between 1 and 2 and if the name has already been registered
      */
     public void putArray(String varName, Class type, ArrayList<Integer> size) {
-        putType(varName, type);
+        if(typeTable.containsKey(varName)){
+            throwAlreadyUsedException(varName);
+        }else{
+            typeTable.put(varName, type);
+            LOG.trace("TypeTable now contains "+typeTable);
+        }
         if(size==null || size.size() > 2 || size.size() < 1){
             throw new CompilationException("Array size dimension not 1 or 2.");
         }else{
