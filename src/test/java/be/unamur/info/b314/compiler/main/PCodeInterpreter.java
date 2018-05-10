@@ -64,14 +64,7 @@ public class PCodeInterpreter {
 
     private void initMacOSXInterpreter() throws IOException, URISyntaxException, InterruptedException {
         // Get resource
-        try {
-            pgm = new File(PCodeInterpreter.class.getResource(MACOSX_INTERPRETER_NAME).toURI());
-            Preconditions.checkNotNull(pgm, "Resource " + MACOSX_INTERPRETER_NAME + " not found!");
-            LOG.debug("Interpreter is {}", pgm);
-        } catch (URISyntaxException ex) {
-            LOG.error("Should not happen!", ex);
-            throw ex;
-        }
+        validInterpreter(MACOSX_INTERPRETER_NAME);
         // Make external file executable
         LOG.trace("Making {} executable", pgm.getAbsolutePath());
         new ProcessBuilder("chmod", "+x", pgm.getAbsolutePath()).start().waitFor();
@@ -81,19 +74,23 @@ public class PCodeInterpreter {
     
     private void initLinuxInterpreter() throws IOException, URISyntaxException, InterruptedException {
         // Get resource
-        try {
-            pgm = new File(PCodeInterpreter.class.getResource(LINUX_INTERPRETER_NAME).toURI());
-            Preconditions.checkNotNull(pgm, "Resource " + LINUX_INTERPRETER_NAME + " not found!");
-            LOG.debug("Interpreter is {}", pgm);
-        } catch (URISyntaxException ex) {
-            LOG.error("Should not happen!", ex);
-            throw ex;
-        }
+        validInterpreter(LINUX_INTERPRETER_NAME);
         // Make external file executable
         LOG.trace("Making {} executable", pgm.getAbsolutePath());
         new ProcessBuilder("chmod", "+x", pgm.getAbsolutePath()).start().waitFor();
         LOG.trace("Making {} executable: done", pgm.getAbsolutePath());
 
+    }
+
+    private void validInterpreter(String linuxInterpreterName) throws URISyntaxException {
+        try {
+            pgm = new File(PCodeInterpreter.class.getResource(linuxInterpreterName).toURI());
+            Preconditions.checkNotNull(pgm, "Resource " + linuxInterpreterName + " not found!");
+            LOG.debug("Interpreter is {}", pgm);
+        } catch (URISyntaxException ex) {
+            LOG.error("Should not happen!", ex);
+            throw ex;
+        }
     }
 
     private void initWindowsInterpreter() throws URISyntaxException {
@@ -110,7 +107,7 @@ public class PCodeInterpreter {
     public InterpreterResult execute(File pcodeFile, int turnsCount, int... envInputs) throws Exception {
         InterpreterResult result = new InterpreterResult();
         // Initialise command line
-        List<String> command = Lists.newArrayList(pgm.getAbsolutePath(), pcodeFile.getAbsolutePath(), Integer.toString(turnsCount), "-d");
+        List<String> command = Lists.newArrayList(pgm.getAbsolutePath(), pcodeFile.getAbsolutePath(), Integer.toString(turnsCount));
         for (int input : envInputs) {
             command.add(Integer.toString(input));
         }
